@@ -4,7 +4,7 @@
    ========================================================= */
 'use strict';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbyOpESQCmS1DdW7qbP6kbzgCifYBl4eF6hCbfEXxvgykXZC4DZnjFWEeqR5hVyT2MMm/exec',
+  API_URL: 'https://script.google.com/macros/s/AKfycbxSMdP0scn3kBqb3SbMIiosJ-VPvZHZAVw0-8epeuXBQ_CcUex3mJnnjIVefu97VxFl/exec',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência

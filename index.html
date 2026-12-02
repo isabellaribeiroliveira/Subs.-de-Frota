@@ -774,6 +774,24 @@ h1,h2,h3{letter-spacing:.005em}
 .legend{font-size:12px;color:var(--ink-2);display:flex;gap:6px;align-items:center}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}.legend .l1{background:#0F5755}.legend .l2{background:#1ED0C8}.legend .l3{background:#C9D8D7}
 header.sub{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 8px;border-top:1px solid var(--line-2)}header.sub h2{font-size:16px}
 .stackp{display:grid;gap:16px}.stackp>.panel{margin:0}
+
+.hint-det{border-bottom:1px solid var(--line-2)}.hint-det summary{cursor:pointer;list-style:none;padding:12px 20px;font-weight:700;font-size:14px;color:#006C65;display:flex;align-items:center;gap:8px}.hint-det summary::-webkit-details-marker{display:none}.hint-det[open] summary{border-bottom:1px solid var(--line-2)}.hint-det .hint-box{border-bottom:0}
+@media (max-width:820px){
+  .wc .qa-bottom{justify-content:flex-start;overflow-x:auto;gap:0;padding:6px 0 calc(6px + var(--safe-b));scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .wc .qa-bottom::-webkit-scrollbar{display:none}
+  .wc .qa-bottom .bn{flex:0 0 auto;min-width:80px;padding:4px 8px;white-space:normal;text-align:center;line-height:1.1;font-size:11px;scroll-snap-align:center}
+  .wc .qa-bottom .bn em{font-size:11px;white-space:nowrap}
+  .wc-main{padding-bottom:96px}
+  .ikpis{grid-template-columns:1fr 1fr;padding:12px}.ikpi b{font-size:28px}
+  .itw{padding:0 8px 12px}.itbl{font-size:12.5px}.itbl th{padding:7px 6px;font-size:11px}.itbl td{padding:7px 6px}
+  .itbl td:first-child,.itbl th:first-child{position:sticky;left:0;background:#fff;z-index:1}.itbl th:first-child{background:#F1FBFA}.itbl tr.tot td:first-child{background:#E6F4F3}
+  .hmt td.hm{min-width:30px;padding:7px 2px}
+  .mchart{gap:3px;height:150px}.mc{font-size:10px}.mb .b1 em{font-size:10px;top:-14px}
+  .toolbar{flex-wrap:wrap}
+  .legend{flex-wrap:wrap}
+  header.sub{flex-wrap:wrap;gap:8px}
+}
+.who{display:flex;align-items:center;gap:4px;color:var(--ink-2);font-size:12px;font-weight:600;margin-top:2px}.tbl td.c-fil{min-width:130px}
 </style>
 </head>
 <body>
@@ -788,7 +806,7 @@ header.sub{display:flex;justify-content:space-between;align-items:center;padding
    ========================================================= */
 'use strict';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxP_ViuImN9x15BMl2mO6bt8YTEpldUuR5TqDWnja2DtJ_7ikZxdMmWlTh9Whu7IUUQ/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -1830,7 +1848,7 @@ function qaFilter(list, f) {
   const q = (f.q || '').trim().toLowerCase();
   return list.filter(o => {
     if (q) {
-      const hay = [o.protocolo, o.veiculo, o.motorista, o.numero_socorro, o.linha, o.bairro, o.cidade, o.local_especifico].join(' ').toLowerCase();
+      const hay = [o.protocolo, o.veiculo, o.motorista, o.numero_socorro, o.linha, o.bairro, o.cidade, o.local_especifico, o.criado_por, o.matricula_criador, o.filial].join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
     }
     if (f.from && o.data < f.from) return false;
@@ -1870,7 +1888,7 @@ function qaTable(list, opts) {
   // colunas: [classe, rótulo, mostrar?, célula]. Com o detalhe aberto ao lado, o CSS esconde as de apoio (c-apoio).
   const cols = [
     ['c-veic', 'Veículo', true, o => `<td class="c-veic" data-l="Veículo"><b class="veic">${esc(o.veiculo)}</b><small class="mono">${esc(o.protocolo)} · ${fmtDate(o.data)} ${esc(o.hora)}</small></td>`],
-    ['c-fil c-apoio', 'Filial', qual || !opts.queue, o => `<td class="c-fil c-apoio" data-l="Filial">${esc(o.filial)}</td>`],
+    ['c-fil', 'Filial · quem registrou', true, o => `<td class="c-fil" data-l="Filial"><b>${esc(o.filial || '—')}</b><small class="who">${ic('user', 12)} ${esc(o.criado_por || '—')}${o.matricula_criador ? ' · ' + esc(o.matricula_criador) : ''}</small></td>`],
     ['c-mot', 'O que aconteceu', true, o => `<td class="c-mot" data-l="Motivo"><span class="mi">${motivoIcon(o.motivo, 16)}</span> <b>${esc(o.motivo)}</b><small class="desc">${esc(o.descricao_motivo || '')}</small></td>`],
     ['c-sin c-apoio', 'Sinais', !opts.compact, o => `<td class="c-sin c-apoio" data-l="Sinais">${sinaisCob(o).map(x => `<i class="sig ${x[1]}">${esc(x[0])}</i>`).join('')}</td>`],
     ['c-fluig c-apoio', 'Nº Fluig', !opts.compact && !opts.queue, o => `<td class="c-fluig c-apoio mono" data-l="Nº Fluig">${o.numero_socorro ? esc(o.numero_socorro) : '<span class="dash">—</span>'}</td>`],
@@ -1963,7 +1981,7 @@ function qaCobranca() {
     <td data-l="Status">${pill(o.status, true, o)}</td></tr>`).join('');
   const sem = !marcadas.length;
   return `<section class="panel"><header><h2>Cobrança da Manutenção <small>parece socorro e ainda sem lançamento no Fluig</small></h2><span class="count ${todas.length ? 'alert' : ''}">${todas.length}</span></header>
-    <div class="pad hint-box">${ic('info', 18)}<p><b>Como funciona:</b> aqui estão as ocorrências que <b>parecem socorro</b> e ainda <b>sem lançamento no Fluig</b> (a lista é a mesma da aba “Cobrança Manutenção” da planilha). Escolha o <b>negócio</b>, marque o que vai cobrar e: <b>baixe a planilha</b> (as 7 colunas de sempre), <b>copie a tabela</b> para colar onde quiser, ou <b>envie o e-mail</b> para a Manutenção da filial, que já leva as perguntas padrão. Quando a Manutenção responder, abra a ocorrência e registre o <b>veredito final</b> (foi socorro ou não) com o nº do Fluig. O que for preenchido direto na planilha também aparece aqui.</p></div>
+    <details class="hint-det"><summary>${ic('info', 16)} Como funciona esta tela</summary><div class="pad hint-box"><p> aqui estão as ocorrências que <b>parecem socorro</b> e ainda <b>sem lançamento no Fluig</b> (a lista é a mesma da aba “Cobrança Manutenção” da planilha). Escolha o <b>negócio</b>, marque o que vai cobrar e: <b>baixe a planilha</b> (as 7 colunas de sempre), <b>copie a tabela</b> para colar onde quiser, ou <b>envie o e-mail</b> para a Manutenção da filial, que já leva as perguntas padrão. Quando a Manutenção responder, abra a ocorrência e registre o <b>veredito final</b> (foi socorro ou não) com o nº do Fluig. O que for preenchido direto na planilha também aparece aqui.</p></div></details>
     ${todas.length ? `<div class="cchips" role="group" aria-label="Negócio">${chips}</div>
       <div class="toolbar"><span class="muted tiny">${marcadas.length} de ${lista.length} selecionada${marcadas.length === 1 ? '' : 's'}</span>
         <button class="link" data-action="qaCobTodas">Marcar todas</button><button class="link" data-action="qaCobNenhuma">Limpar</button><span class="grow"></span>
@@ -2081,7 +2099,7 @@ function qaIndicadores() {
   if (I.loading && !I.rows) return '<div class="skel big"></div><div class="skel big"></div><div class="skel"></div>';
   if (I.erro) return `<section class="panel"><div class="empty"><span>${ic('triangle-alert', 32)}</span>${esc(I.erro)}<div style="margin-top:12px"><button class="btn btn-primary" data-action="indReload">Tentar de novo</button></div></div></section>`;
   if (!I.rows) return '<div class="skel big"></div>';
-  const todas = I.rows, q = perfil() === 'qualidade';
+  const todas = I.rows, q = perfil() === 'qualidade' || perfil() === 'manutencao';
   const anos = uniqueSorted(todas.map(r => r[0].slice(0, 4))).reverse();
   const anoSel = I.ano === 'todos' ? 'todos' : (anos.includes(I.ano) ? I.ano : (anos[0] || String(new Date().getFullYear())));
   const filiais = uniqueSorted(todas.map(r => r[1]));
@@ -2304,7 +2322,7 @@ function perguntasHtml(o) {
 }
 function qaDrawer(o) {
   return `<div data-ov="drawer:${o.protocolo}" class="scrim right" data-action="closeOverlay" data-self="1"><aside class="drawer" role="dialog" aria-label="Ocorrência ${esc(o.protocolo)}">
-    <header class="drawer-head"><div><small class="os">${ic('wrench', 13)} ORDEM DE SERVIÇO</small><h2>${esc(o.protocolo)}</h2><small class="muted">aberta por ${esc(o.criado_por)}${o.matricula_criador ? ' (' + esc(o.matricula_criador) + ')' : ''}</small></div>
+    <header class="drawer-head"><div><small class="os">${ic('wrench', 13)} ORDEM DE SERVIÇO</small><h2>${esc(o.protocolo)}</h2><small class="muted">registrada por <b>${esc(o.criado_por || '—')}</b>${o.matricula_criador ? ' (' + esc(o.matricula_criador) + ')' : ''} · <b>${esc(o.filial || '—')}</b></small></div>
       <div class="dh-r">${pill(o.status, true, o)}<button class="icon-btn" data-action="closeOverlay" aria-label="Fechar">${ic('x', 20)}</button></div></header>
     <div class="drawer-body">
       ${resumoHtml(o)}

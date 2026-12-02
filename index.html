@@ -806,7 +806,7 @@ header.sub{display:flex;justify-content:space-between;align-items:center;padding
    ========================================================= */
 'use strict';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbyObMkRc8qobFp7R59rLCywrMeveePeubbCVfuOUOZfNJ-PJeXOUh1s0paTascdYXCT/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -2287,8 +2287,7 @@ function actionBox(o) {
     const email = o.cobravel ? `<div class="sub-act"><b>${ic('mail', 16)} ${aguardando ? 'E-mail já enviado à Manutenção' : 'Parece socorro e não foi lançado no Fluig'}</b>
         <p>${aguardando ? `Enviado ${Number(o.cobrancas)}× (último envio ${ago(o.cobrado_em) === 'agora' ? 'agora' : 'há ' + ago(o.cobrado_em)}). Aguarde o retorno e registre o veredito abaixo.` : 'Envie o e-mail de cobrança à Manutenção e aguarde o retorno. Depois você registra o veredito final.'}</p>
         <button class="btn btn-white btn-block" data-action="qaEmailUm" ${busy ? 'disabled' : ''}>${spin}${ic('mail', 18)} ${aguardando ? 'Enviar novo e-mail de cobrança' : 'Enviar e-mail de cobrança'}</button></div>` : '';
-    if (!pronto) return actBox('Você acompanha esta ocorrência', o.status === 'aguardando_manutencao' ? 'A Manutenção ainda vai verificar se foi socorro.' : 'Aguardando a Manutenção.', email + sec);
-    return actBox('Sua etapa: veredito final', aguardando ? 'Retorno recebido da Manutenção? Registre se foi socorro ou não e finalize.' : 'A Manutenção já respondeu. Confira e registre o veredito final.',
+    return actBox(pronto ? 'Sua etapa: veredito final' : 'Finalizar sem a Manutenção', !pronto ? 'A Manutenção ainda não avaliou. Se não se aplica (ou você já sabe o desfecho), registre o veredito mesmo assim: fica anotado que foi sem avaliação da Manutenção.' : aguardando ? 'Retorno recebido da Manutenção? Registre se foi socorro ou não e finalize.' : 'A Manutenção já respondeu. Confira e registre o veredito final.',
       `<div class="duo"><button class="${sim ? 'on' : ''}" data-action="qaFinVer" data-v="sim">${ic('circle-check', 20)} Foi socorro</button><button class="${nao ? 'on' : ''}" data-action="qaFinVer" data-v="nao">${ic('circle-x', 20)} Não foi socorro</button></div>
       ${sim ? `<label class="lbl-w" for="fin-num">Nº do Fluig</label><input id="fin-num" class="inp-w" data-qa="fin_num" value="${esc(d.fin_num == null ? (o.manut_fluig || '') : d.fin_num)}" placeholder="Ex.: 458721" autocomplete="off">` : ''}
       ${sim || nao ? `<label class="lbl-w" for="fin-ret">Retorno da Manutenção <em>(resumo da resposta recebida)</em></label><textarea id="fin-ret" class="inp-w area" data-qa="fin_ret" rows="2" placeholder="Ex.: Manutenção respondeu por e-mail: socorro confirmado.">${esc(d.fin_ret == null ? (o.manut_parecer || '') : d.fin_ret)}</textarea>

@@ -121,7 +121,7 @@ select.inp{appearance:none}
 
 /* ---------- colaborador: layout ---------- */
 .app{max-width:520px;margin:0 auto;min-height:100dvh;position:relative}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-t)) 18px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + var(--safe-t)) 18px 10px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line-2)}
 .topbar .logo{height:32px}
 .avatar-btn{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,162,154,.3)}
 .content{padding:18px 18px calc(110px + var(--safe-b))}
@@ -149,7 +149,7 @@ button.occ:hover{border-color:var(--tq-2);transform:translateY(-1px)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 15px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink-2)}
 .chip.on{background:#00786F;border-color:#00786F;color:#fff}.chip.on b,.chip.on .badge{color:#fff}
-.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:30;display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line-2);padding:8px 24px calc(8px + var(--safe-b));box-shadow:0 -6px 24px rgba(7,90,86,.08)}
+.tabbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;z-index:30;display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.96);border-top:1px solid var(--line-2);padding:8px 24px calc(8px + var(--safe-b));box-shadow:0 -6px 24px rgba(7,90,86,.08)}
 .tab{display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mute);min-width:70px;padding:4px}.tab .ti{display:grid}
 .tab.on{color:var(--dk-2)}
 .tab.fab{margin-top:-30px;min-width:0}.tab.fab span{width:62px;height:62px;border-radius:50%;background:var(--brand);color:#fff;font-size:34px;line-height:1;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,162,154,.45);border:4px solid var(--mint);transition:transform .2s var(--ease)}
@@ -175,15 +175,15 @@ button.occ:hover{border-color:var(--tq-2);transform:translateY(-1px)}
 .ynb.no.on{background:var(--ink);border-color:transparent;color:#fff;box-shadow:0 12px 28px rgba(12,43,42,.3);transform:translateY(-2px)}
 .ynb.on span{background:rgba(255,255,255,.2);color:#fff}
 .choices{display:grid;gap:12px;margin-top:26px}
-.choice{display:flex;align-items:center;gap:14px;padding:18px;border:2px solid var(--line);border-radius:18px;background:#fff;font-size:16.5px;font-weight:600;text-align:left;transition:all .18s var(--ease)}
+.choice{display:flex;align-items:center;gap:14px;padding:18px;border:2px solid var(--line);border-radius:18px;background:#fff;font-size:16.5px;font-weight:600;text-align:left;transition:background-color .18s,border-color .18s,color .18s,transform .18s var(--ease)}
 .choice i{width:22px;height:22px;border-radius:50%;border:2px solid #b9cfcd;flex:none;position:relative;transition:all .18s}
 .choice.on{border-color:var(--dk);background:var(--mint)}.choice.on i{border-color:var(--dk);background:var(--dk);box-shadow:inset 0 0 0 4px #fff}
 .motivos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
-.motivo{display:grid;justify-items:center;align-content:start;gap:8px;padding:22px 8px 18px;border:2px solid var(--line);border-radius:20px;background:#fff;font-weight:600;font-size:14px;text-align:center;transition:all .18s var(--ease)}
+.motivo{display:grid;justify-items:center;align-content:start;gap:8px;padding:22px 8px 18px;border:2px solid var(--line);border-radius:20px;background:#fff;font-weight:600;font-size:14px;text-align:center;transition:background-color .18s,border-color .18s,color .18s,transform .18s var(--ease)}
 .motivo span{display:grid;color:var(--dk-2)}.motivo:hover{border-color:var(--tq-2);transform:translateY(-2px)}
 .motivo.on{border-color:var(--dk);background:var(--mint);box-shadow:0 0 0 4px rgba(30,208,200,.18)}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
-.pillbtn{padding:13px 20px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:15px;transition:all .15s}
+.pillbtn{padding:13px 20px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:15px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 .pillbtn.on{background:var(--dk);border-color:var(--dk);color:#fff}
 .attach{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .attach-btn{display:grid;justify-items:center;gap:6px;padding:18px 8px;border:2px dashed #b4d6d3;border-radius:18px;background:var(--mint);font-weight:600;font-size:14px;color:var(--dk-3)}.attach-btn span{display:grid}
@@ -219,7 +219,7 @@ button.occ:hover{border-color:var(--tq-2);transform:translateY(-1px)}
 .avatar-sm{width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 #toast-layer{position:fixed;top:calc(14px + var(--safe-t));left:0;right:0;z-index:300;display:grid;justify-items:center;gap:8px;pointer-events:none;padding:0 14px}
 .toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;box-shadow:var(--sh-lg);animation:tin .35s var(--ease);max-width:460px}
-.toast.ok{background:var(--dk-3)}.toast.error{background:#B3122A}.toast.out{opacity:0;transform:translateY(-8px);transition:all .3s}
+.toast.ok{background:var(--dk-3)}.toast.error{background:#B3122A}.toast.out{opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .3s}
 @keyframes tin{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 
 /* ---------- Qualidade (desktop) ---------- */
@@ -236,7 +236,7 @@ button.occ:hover{border-color:var(--tq-2);transform:translateY(-1px)}
 .qa-user div{flex:1;min-width:0;display:grid;line-height:1.25}.qa-user b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qa-user small{color:var(--mute);font-size:12px}
 .qa-user .icon-btn{width:34px;height:34px;font-size:15px}
 .qa-main{min-width:0;display:flex;flex-direction:column}
-.qa-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 30px;background:rgba(241,251,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.qa-top{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 30px;background:rgba(241,251,250,.92);border-bottom:1px solid var(--line-2)}
 .qa-top h1{font-size:25px}.qa-top-l{display:flex;align-items:center;gap:12px}.qa-top-r{display:flex;align-items:center;gap:12px}
 .qa-mlogo,.mobile-only,.qa-bottom{display:none}.sync{font-size:12.5px}
 .qa-content{padding:24px 30px 60px;display:grid;gap:20px;align-content:start}
@@ -355,7 +355,7 @@ textarea.inp-w{padding:12px 14px;resize:vertical}.inp-w:disabled{opacity:.6}
 @keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .err-msg{display:flex;align-items:center;gap:6px;color:#B3122A;font-size:13.5px;font-weight:600;margin:8px 2px 0;animation:rise .25s var(--ease)}
 .yn+.err-msg,.choices+.err-msg,.motivos+.err-msg{margin-top:16px}
-.togglebtn{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:13px;border:1.5px dashed #a9d1cd;background:var(--mint);color:var(--dk-3);font-weight:600;font-size:14px;margin:0 0 10px;transition:all .15s}
+.togglebtn{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border-radius:13px;border:1.5px dashed #a9d1cd;background:var(--mint);color:var(--dk-3);font-weight:600;font-size:14px;margin:0 0 10px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 .togglebtn.on{background:var(--mint-2);border-style:solid;border-color:var(--dk)}
 .inp[readonly]{background:var(--mint);color:var(--dk-3);font-weight:600}
 
@@ -427,8 +427,8 @@ textarea.inp-w{padding:12px 14px;resize:vertical}.inp-w:disabled{opacity:.6}
 .pk-item:hover{border-color:var(--tq-2);background:var(--mint)}.pk-item.on{border-color:var(--dk);background:var(--mint-2);color:var(--dk-3)}.pk-item svg{color:var(--dk)}
 .pk-more{text-align:center;padding:8px}
 @media (min-width:821px){.scrim:has(.picker-sheet){align-items:center}.picker-sheet{height:min(640px,86dvh);border-radius:26px}}
-.skel{height:68px;border-radius:16px;background:linear-gradient(90deg,var(--line-2) 25%,#fff 50%,var(--line-2) 75%);background-size:200% 100%;animation:sh 1.3s infinite linear}.skel.big{height:130px}
-@keyframes sh{to{background-position:-200% 0}}
+.skel{height:68px;border-radius:16px;background:var(--line-2);animation:skp 1.2s ease-in-out infinite}.skel.big{height:130px}
+@keyframes skp{0%,100%{opacity:.55}50%{opacity:1}}
 .seg-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px;background:var(--mint);border-bottom:1px solid var(--line-2)}
 .seg-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:13px;font-weight:600;font-size:14px;color:var(--ink-2);padding:0 8px}
 .seg-tabs button b{background:var(--line-2);border-radius:99px;font-size:12px;min-width:24px;height:22px;display:grid;place-items:center;padding:0 7px}
@@ -454,7 +454,7 @@ textarea.inp-w{padding:12px 14px;resize:vertical}.inp-w:disabled{opacity:.6}
 .btn-ghost-w{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.4)}.btn-ghost-w:hover:not(:disabled){background:rgba(255,255,255,.24)}
 .actions.two{grid-template-columns:1fr 1fr}.act .actions{margin-top:12px}.act .actions .btn{margin-top:0;white-space:normal;min-height:48px;line-height:1.2}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.duo button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14.5px;transition:all .15s}
+.duo button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:14.5px;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 .duo button.on{background:#fff;color:var(--dk-3);border-color:#fff}
 .chat .msgs{max-height:300px;overflow:auto;padding:12px 14px;display:grid;gap:10px;background:var(--mint);scroll-behavior:smooth}
 .msg{background:#fff;border:1px solid var(--line-2);border-radius:14px 14px 14px 4px;padding:9px 12px;max-width:92%;justify-self:start}
@@ -479,7 +479,7 @@ textarea.inp-w{padding:12px 14px;resize:vertical}.inp-w:disabled{opacity:.6}
 .kpi.blue::before{background:var(--blue)}
 .sub-act{margin-top:16px;padding:14px;border-radius:16px;background:rgba(255,255,255,.12);border:1.5px dashed rgba(255,255,255,.45)}
 .sub-act b{display:flex;align-items:center;gap:8px;font-size:14.5px}.sub-act p{margin:6px 0 10px;font-size:13px}
-.check-w{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:14.5px;text-align:left;transition:all .15s}
+.check-w{display:flex;align-items:center;gap:10px;width:100%;margin-top:14px;padding:13px 14px;border-radius:14px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-weight:600;font-size:14.5px;text-align:left;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 .check-w.on{background:#fff;color:var(--dk-3);border-color:#fff}
 .msg.cobr{border-color:#F0C089;background:var(--orange-bg)}.msg.cobr b em{background:#FFD9BD;color:var(--orange)}
 
@@ -491,7 +491,7 @@ textarea.inp-w{padding:12px 14px;resize:vertical}.inp-w:disabled{opacity:.6}
 
 /* ---------- cobrança por negócio, veículo novo ---------- */
 .cchips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px 4px}
-.cchip{border:1.5px solid var(--line,#DCEBEA);background:#fff;color:var(--ink2,#3C5654);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.cchip{border:1.5px solid var(--line,#DCEBEA);background:#fff;color:var(--ink2,#3C5654);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s,box-shadow .15s}
 .cchip b{margin-left:6px;background:#E8F4F3;border-radius:999px;padding:1px 8px;font-size:12px}
 .cchip:hover{border-color:#1ED0C8}.cchip.on{background:linear-gradient(135deg,#1ED0C8,#00A29A);border-color:transparent;color:#fff}.cchip.on b{background:rgba(255,255,255,.25)}
 .toolbar .link{margin-left:10px}
@@ -1028,6 +1028,46 @@ html[data-tema=dark] .tp,html[data-tema=dark] .avatar-btn,html[data-tema=dark] .
 @media (max-width:1000px){.pn-kpis{grid-template-columns:1fr 1fr}.pn-row{grid-template-columns:1fr}}
 @media (max-width:700px){.etp{flex-wrap:wrap}.et{flex:1 1 44%}.et-ar{display:none}.ar{grid-template-columns:auto minmax(0,1fr) auto}.ar-s{display:none}.sp12{height:130px;gap:3px}.sp12 em{font-size:10px}.pk b{font-size:28px}}
 .home-grid{grid-template-columns:1fr!important}.home-grid .hero h1{max-width:none}
+
+.wc-tabs .nav.on{background:none!important;border-bottom-color:transparent!important;color:var(--tx)!important;font-weight:800!important}
+.wc-tabs .nav.on svg{color:var(--acd)}
+.wc-tabs .nav{border-bottom-color:transparent!important}
+
+.sp12{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;height:auto;align-items:end}
+.sp12>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:auto}
+.sp12 .bw{display:flex;align-items:flex-end;width:100%}
+.sp12 i{display:block;position:relative;width:100%;height:auto;align-self:flex-end;background:#CFDBDC;border-radius:6px 6px 2px 2px;overflow:hidden}
+.sp12 u{position:absolute;left:0;right:0;bottom:0;background:#00897F;display:block}
+.sp12>div i{align-self:flex-end}
+
+.api-old{display:flex;gap:10px;align-items:flex-start;background:#FFF6E0;border:1px solid #F0D58A;color:#5C4300;border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;line-height:1.45}
+.api-old svg{flex:none;margin-top:2px;color:#A87800}
+.pn-row.one{grid-template-columns:1fr}.pn-row{align-items:start}.pn-row>div>.pn{height:auto}
+.pk.warn{border-color:#F0D58A;background:#FFFBEF}.pk.warn small{color:#8A5A00;font-weight:600}.pk.warn b{color:#8A5A00}
+.why{display:block;color:#8A5A00;font-size:12.5px;margin-top:2px}
+.why-box{background:#FFF8E5;border-radius:8px;padding:6px 9px;margin:6px 0;font-size:13px;color:#5C4300}.why-box b{color:#5C4300}
+.pn-kpis{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+
+/* ---- fluidez: só opacity/transform (GPU), curtas; sem efeitos pesados ---- */
+html{scrollbar-gutter:stable}
+button,.rc,.pk,.et,.tr,.ar,[data-action]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn:active,.icon-btn:active,.rc:active,.pk[data-action]:active,.et[data-action]:active{transform:scale(.975)}
+.btn,.icon-btn,.rc,.pk,.et,.tr,.ar,.wc-tabs .nav{transition:background-color .12s,border-color .12s,color .12s,box-shadow .12s,transform .12s}
+button.ikpi,button.rc{transition:box-shadow .12s,transform .12s,border-color .12s}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(.15);opacity:.4}to{transform:none;opacity:1}}
+.anim .wc-content>*{animation:vin .18s var(--ease) both}
+.anim .wc-content>*:nth-child(2){animation-delay:.03s}.anim .wc-content>*:nth-child(3){animation-delay:.06s}.anim .wc-content>*:nth-child(4){animation-delay:.09s}
+.anim .sp12 i{transform-origin:bottom;animation:grow .35s var(--ease) both}
+.scrim.a{animation-duration:.14s}.scrim.a .drawer{animation-duration:.22s}.scrim.a .modal{animation-duration:.2s}.scrim.a .sheet{animation-duration:.24s}
+@keyframes slideR{from{transform:translateX(36px);opacity:.4}to{transform:none;opacity:1}}
+.drawer,.sheet,.modal{will-change:transform}
+.panel,.pn,.pk{contain:layout style}
+.ring{transition:none}
+@media (hover:none){button.rc:hover,button.ikpi:hover,.et[data-action]:hover,.pk[data-action]:hover{transform:none;box-shadow:none}}
+.us-temp{margin:8px 16px 4px;padding:14px 16px;border:1.5px solid #F0D58A;background:#FFFBEF;border-radius:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.us-temp p{margin:4px 0 0;font-size:13px;color:#5C4300;max-width:520px}.us-temp b{color:#3F2F00}
+.us-temp-pw{display:flex;align-items:center;gap:8px}.us-temp-pw code{font:800 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;background:#fff;border:1px dashed #D9B44A;border-radius:10px;padding:10px 14px;color:#3F2F00;user-select:all}
 </style>
 </head>
 <body>
@@ -1041,15 +1081,16 @@ html[data-tema=dark] .tp,html[data-tema=dark] .avatar-btn,html[data-tema=dark] .
    cole em API_URL o endereço do Web App (termina com /exec).
    ========================================================= */
 'use strict';
+const CODE_VERSAO = '2026-12-08d';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbw9r1inr6mDhZAgQw3Z9_iVtljIPEwnxefjklzwwDe-TQLPWQ9PSLJjT8TGsPUmr1bK/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
 };
 
 /* ---------- Comunicação com o backend ---------- */
-/* Comunicação com o backend ( Apps Script) + sessão local */
+/* Comunicação com o backend (Google Apps Script) + sessão local */
 (function () {
   const KEY = 'univale_auth_v2';
 
@@ -1118,7 +1159,7 @@ function aguardaRetorno(o) { return Number(o.cobrancas || 0) > 0 && (o.status ==
 function stageLabel(o) { return aguardaRetorno(o) ? 'Aguardando retorno (e-mail enviado)' : ((STATUS[o.status] || {}).qa || o.status); }
 
 /* Ícones Lucide (ISC License) — https://lucide.dev */
-const ICONS = {"moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","door-open":"<path d=\"M10 21H2\" /><path d=\"M10 3H7a2 2 0 0 0-2 2v16\" /><path d=\"M14 12h.01\" /><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\" /><path d=\"M22 21h-3\" />","cpu":"<path d=\"M12 20v2\" /><path d=\"M12 2v2\" /><path d=\"M17 20v2\" /><path d=\"M17 2v2\" /><path d=\"M2 12h2\" /><path d=\"M2 17h2\" /><path d=\"M2 7h2\" /><path d=\"M20 12h2\" /><path d=\"M20 17h2\" /><path d=\"M20 7h2\" /><path d=\"M7 20v2\" /><path d=\"M7 2v2\" /><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />","octagon-alert":"<path d=\"M12 16h.01\" /><path d=\"M12 8v4\" /><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","route":"<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><circle cx=\"6\" cy=\"5\" r=\"3\" />","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M12 7v5l4 2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /><path d=\"M21 12H9\" /><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","search":"<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />","sliders-horizontal":"<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />","download":"<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /><path d=\"m2 2 20 20\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /><path d=\"m2 2 20 20\" />","upload":"<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","bus":"<path d=\"M8 6v6\" /><path d=\"M15 6v6\" /><path d=\"M2 12h19.6\" /><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /><circle cx=\"7\" cy=\"18\" r=\"2\" /><path d=\"M9 18h5\" /><circle cx=\"16\" cy=\"18\" r=\"2\" />","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\" /><path d=\"M10 4 8.75 6.5 6 6\" /><path d=\"m14 20 1.25-2.5L18 18\" /><path d=\"m14 4 1.25 2.5L18 6\" /><path d=\"m17 21-3-6h-4\" /><path d=\"m17 3-3 6 1.5 3\" /><path d=\"M2 12h6.5L10 9\" /><path d=\"m20 10-1.5 2 1.5 2\" /><path d=\"M22 12h-6.5L14 15\" /><path d=\"m4 10 1.5 2L4 14\" /><path d=\"m7 21 3-6-1.5-3\" /><path d=\"m7 3 3 6h4\" />","fuel":"<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h13\" /><path d=\"M3 9h11\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M8 12h8\" /><path d=\"M12 8v8\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","calendar":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /><path d=\"M10 12h4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /><path d=\"m16 9-5.5 5.5L8 12\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /><circle cx=\"18\" cy=\"5\" r=\"3\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","file-check":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"m9 15 2 2 4-4\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />","party-popper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />","list-plus":"<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />","clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /><path d=\"M21 12h1\" /><path d=\"M18.5 4.5 18 5\" /><path d=\"M2 12h1\" /><path d=\"M12 2v1\" /><path d=\"m4.929 4.929.707.707\" /><path d=\"M12 12v6\" />","gauge":"<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","construction":"<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /><path d=\"M17 14v7\" /><path d=\"M7 14v7\" /><path d=\"M17 3v3\" /><path d=\"M7 3v3\" /><path d=\"M10 14 2.3 6.3\" /><path d=\"m14 6 7.7 7.7\" /><path d=\"m8 6 8 8\" />"};
+const ICONS = {"settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","door-open":"<path d=\"M10 21H2\" /><path d=\"M10 3H7a2 2 0 0 0-2 2v16\" /><path d=\"M14 12h.01\" /><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\" /><path d=\"M22 21h-3\" />","cpu":"<path d=\"M12 20v2\" /><path d=\"M12 2v2\" /><path d=\"M17 20v2\" /><path d=\"M17 2v2\" /><path d=\"M2 12h2\" /><path d=\"M2 17h2\" /><path d=\"M2 7h2\" /><path d=\"M20 12h2\" /><path d=\"M20 17h2\" /><path d=\"M20 7h2\" /><path d=\"M7 20v2\" /><path d=\"M7 2v2\" /><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />","octagon-alert":"<path d=\"M12 16h.01\" /><path d=\"M12 8v4\" /><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","route":"<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><circle cx=\"6\" cy=\"5\" r=\"3\" />","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M12 7v5l4 2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /><path d=\"M21 12H9\" /><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","search":"<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />","sliders-horizontal":"<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />","download":"<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /><path d=\"m2 2 20 20\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /><path d=\"m2 2 20 20\" />","upload":"<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","bus":"<path d=\"M8 6v6\" /><path d=\"M15 6v6\" /><path d=\"M2 12h19.6\" /><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /><circle cx=\"7\" cy=\"18\" r=\"2\" /><path d=\"M9 18h5\" /><circle cx=\"16\" cy=\"18\" r=\"2\" />","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\" /><path d=\"M10 4 8.75 6.5 6 6\" /><path d=\"m14 20 1.25-2.5L18 18\" /><path d=\"m14 4 1.25 2.5L18 6\" /><path d=\"m17 21-3-6h-4\" /><path d=\"m17 3-3 6 1.5 3\" /><path d=\"M2 12h6.5L10 9\" /><path d=\"m20 10-1.5 2 1.5 2\" /><path d=\"M22 12h-6.5L14 15\" /><path d=\"m4 10 1.5 2L4 14\" /><path d=\"m7 21 3-6-1.5-3\" /><path d=\"m7 3 3 6h4\" />","fuel":"<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h13\" /><path d=\"M3 9h11\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M8 12h8\" /><path d=\"M12 8v8\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","calendar":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /><path d=\"M10 12h4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /><path d=\"m16 9-5.5 5.5L8 12\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /><circle cx=\"18\" cy=\"5\" r=\"3\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","file-check":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"m9 15 2 2 4-4\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />","party-popper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />","list-plus":"<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />","clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /><path d=\"M21 12h1\" /><path d=\"M18.5 4.5 18 5\" /><path d=\"M2 12h1\" /><path d=\"M12 2v1\" /><path d=\"m4.929 4.929.707.707\" /><path d=\"M12 12v6\" />","gauge":"<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","construction":"<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /><path d=\"M17 14v7\" /><path d=\"M7 14v7\" /><path d=\"M17 3v3\" /><path d=\"M7 3v3\" /><path d=\"M10 14 2.3 6.3\" /><path d=\"m14 6 7.7 7.7\" /><path d=\"m8 6 8 8\" />"};
 function ic(name, size, cls) {
   const s = size || 20;
   return `<svg class="ic${cls ? ' ' + cls : ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -1135,7 +1176,7 @@ const state = {
   wiz: null, success: null, sheet: null, modal: null,
   picker: null, loadingData: false, outbox: [], draftInfo: null, loginError: '', loginBusy: false, passError: '', passBusy: false, busy: false,
   qa: {
-    view: 'inicio', detail: null, showFilters: false, limit: 100,
+    view: 'inicio', detail: null, showFilters: false, limit: 50,
     f: { q: '', aba: 'fazer', from: '', to: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '' },
     cad: { tab: 'veiculos', q: '', draft: '' }, cobOff: {}, cobNeg: '',
     rel: { from: '', to: '' }, ind: { rows: null, loading: false, erro: '', ano: '', filial: '', metrica: 'tot', em: '' }, drafts: { socorro: '', obs: '', correcao: '' }, draftFor: null
@@ -1211,7 +1252,8 @@ function toast(msg, type) {
 
 /* ------------------------- Cache local ------------------------- */
 const cacheKey = () => 'univale_cache_v2_' + (state.user ? state.user.matricula : '');
-function saveCache() { if (state.user) lsSet(cacheKey(), { occs: state.occs, listas: state.listas, at: Date.now() }); }
+let cacheT = null;
+function saveCache() { if (!state.user) return; clearTimeout(cacheT); cacheT = setTimeout(() => { try { lsSet(cacheKey(), { occs: state.occs, listas: state.listas, at: Date.now() }); } catch (e) {} }, 1200); }
 function loadCache() {
   const c = lsGet(cacheKey(), null);
   if (c) { state.occs = c.occs || []; state.listas = c.listas || state.listas; state.lastSync = c.at || 0; }
@@ -1442,7 +1484,7 @@ function renderNewPass() {
     <section class="card auth-card">
       <div class="auth-logo">${LOGO}</div>
       <h1>Crie sua senha</h1>
-      <p class="muted">Olá, ${esc(nome)}! Este é seu primeiro acesso. Escolha uma senha só sua, com pelo menos 6 caracteres.</p>
+      <p class="muted">Olá, ${esc(nome)}! Você entrou com uma senha provisória. Escolha agora uma senha só sua, com pelo menos 6 caracteres.</p>
       <label class="lbl" for="np1">Nova senha</label>
       <div class="pin-wrap"><input id="np1" class="inp" type="password" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" />
         <button type="button" class="eye" data-action="togglePin" data-for="np1,np2" aria-label="Mostrar senha">${ic('eye', 20)}</button></div>
@@ -1664,7 +1706,7 @@ function trackSteps(o) {
   return fim ? passos.map(x => Object.assign(x, { st: 'done' })) : passos;
 }
 function trackerHtml(o) {
-  return `<ol class="etp" aria-label="Andamento da ocorrência">${trackSteps(o).map(x => `<li class="${x.st}"><span>${ic(x.st === 'done' ? 'check' : x.st === 'warn' ? 'triangle-alert' : x.i, 18)}</span><b>${x.n}</b></li>`).join('')}</ol>`;
+  return `<ol class="etapas" aria-label="Andamento da ocorrência">${trackSteps(o).map(x => `<li class="${x.st}"><span>${ic(x.st === 'done' ? 'check' : x.st === 'warn' ? 'triangle-alert' : x.i, 18)}</span><b>${x.n}</b></li>`).join('')}</ol>`;
 }
 function sheetHtml() {
   const o = findOcc(state.sheet); if (!o) return '';
@@ -1809,6 +1851,7 @@ async function sync(silent) {
     }
     const mudou = JSON.stringify(novas) !== JSON.stringify(state.occs);
     if (r.data.listas) state.listas = r.data.listas;
+    state.apiOld = r.data.versao !== CODE_VERSAO;
     state.occs = novas; state.lastSync = Date.now(); state.loadingData = false; saveCache();
     if (!silent || mudou) { if (!(silent && (isTyping() || state.route === 'wizard' || state.picker))) render(); }
   } else if (r.code === 'AUTH') { doLogout(r.message || 'Sessão expirada.'); }
@@ -2090,7 +2133,7 @@ function qaNavItems() {
   const nav = [['inicio', 'house', 'Início'], ['ocorrencias', 'clipboard-list', 'Ocorrências']];
   if (q) nav.push(['cobranca', 'siren', 'Cobrança']);
   nav.push(['indicadores', 'trending-up', 'Indicadores']);
-  if (q) nav.push(['cadastros', 'database', 'Cadastros']);
+  if (q) nav.push(['cadastros', 'settings', 'Configurações']);
   return nav;
 }
 function inQueue(o, p) {
@@ -2101,7 +2144,7 @@ function inQueue(o, p) {
 }
 function oldestFirst(list) { return list.slice().sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em))); }
 function myQueue() { return oldestFirst(state.occs.filter(o => inQueue(o, perfil()))); }
-const QA_TITLES = { inicio: 'Início', ocorrencias: 'Ocorrências', cobranca: 'Cobrança da Manutenção', historico: 'Histórico', indicadores: 'Indicadores', cadastros: 'Cadastros' };
+const QA_TITLES = { inicio: 'Início', ocorrencias: 'Ocorrências', cobranca: 'Cobrança da Manutenção', historico: 'Histórico', indicadores: 'Indicadores', cadastros: 'Configurações' };
 
 function qaEmptyFilters() { return { q: '', aba: 'fazer', from: '', to: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '', ver: '', veic: '', st: '', tipo: '', late: '' }; }
 
@@ -2137,6 +2180,14 @@ function qaActiveFilterCount() { const f = state.qa.f; return Object.keys(f).fil
 function uniqueSorted(arr) { return Array.from(new Set(arr.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })); }
 
 /* ------------------------- Componentes ------------------------- */
+function porQueParece(o) {
+  const m = [];
+  if (o.retorno_proprio === 'nao') m.push('não voltou por meios próprios');
+  if (o.houve_remocao === 'sim') m.push('houve remoção/reboque' + (o.tipo_remocao ? ' (' + o.tipo_remocao + ')' : ''));
+  if (o.houve_substituicao === 'sim') m.push('veículo substituído');
+  if (o.manutencao_deslocou === 'sim') m.push('a Manutenção foi até o local');
+  return m;
+}
 function sinaisCob(o) {
   const c = [];
   if (o.retorno_proprio === 'nao') c.push(['Não voltou sozinho', 'r']);
@@ -2251,7 +2302,7 @@ function ocTable(list, vazio) {
     return `<tr class="${o.protocolo === state.qa.detail ? 'sel' : ''} ${aberta && idadeClasse(o) === 'late' ? 'u-late' : ''}" tabindex="0" role="button" data-action="qaOpen" data-id="${esc(o.protocolo)}">
       <td class="c-veic" data-l="Veículo"><b class="veic">${esc(o.veiculo)}</b><small class="mono">${fmtDate(o.data)} · ${esc(hhmm(o.hora))}</small></td>
       <td class="c-fil c-apoio" data-l="Filial"><b>${esc(o.filial || '—')}</b><small class="who">${ic('user', 12)} ${esc(o.criado_por || '—')}${o.matricula_criador ? ' · ' + esc(o.matricula_criador) : ''}</small></td>
-      <td class="c-mot" data-l="Problema">${tipoChip(o, 16)} <b>${esc(o.motivo)}</b>${parece ? ' <em class="ps">parece socorro</em>' : ''}<small class="desc">${esc(o.descricao_motivo || '')}</small></td>
+      <td class="c-mot" data-l="Problema">${tipoChip(o, 16)} <b>${esc(o.motivo)}</b>${parece ? ' <em class="ps">parece socorro</em>' : ''}<small class="desc">${esc(o.descricao_motivo || '')}</small>${parece && porQueParece(o).length ? `<small class="why">↳ ${esc(porQueParece(o).join(' · '))}</small>` : ''}</td>
       <td class="c-st" data-l="Situação">${stPill(o)}${!aberta && o.veredito === 'sim' && o.numero_socorro ? `<small class="sub">Fluig ${esc(o.numero_socorro)}</small>` : ''}</td>
       <td class="c-age ${aberta ? '' : 'fin'}" data-l="Há"><span class="age ${aberta ? idadeClasse(o) : ''}">${aberta ? ago(o.criado_em) : fmtDate(o.data)}</span></td></tr>`;
   }).join('');
@@ -2298,17 +2349,20 @@ function panorama(list, opt) {
   const fluxo = `<section class="pn pn-flow"><h3>Onde estão as ocorrências abertas <small>${abertas.length} no total</small></h3><div class="etp">${etapas}<i class="et-ar">›</i><div class="et ok" ${go('aba', 'final')}><span class="et-i">${ic('circle-check', 18)}</span><b>${finMes.length}</b><small>Finalizadas no mês</small></div></div></section>`;
   // 2) KPIs do mês
   const delta = dAnt.length ? Math.round((dMes.length - dAnt.length) / dAnt.length * 100) : null;
-  const kpis = `<section class="pn-kpis">
-    <div class="pk" ${go('aba', 'todas')}><span>Ocorrências no mês</span><b>${dMes.length}</b><small>${delta === null ? 'sem mês anterior' : (delta > 0 ? '▲ +' : delta < 0 ? '▼ ' : '■ ') + delta + '% vs mês anterior'}</small></div>
-    <div class="pk ring-k" ${go('ver', 'sim')}><div class="ring" style="--p:${pct}"><b>${finMes.length ? pct + '%' : '—'}</b></div><div><span>Foram socorro</span><small>${socMes} de ${finMes.length} avaliadas no mês</small></div></div>
-    <div class="pk ${atrasadas.length ? 'bad' : 'good'}" ${go('late', '1')}><span>Abertas há mais de 24h</span><b>${atrasadas.length}</b><small>${atrasadas.length ? 'precisam de atenção' : 'tudo em dia ✓'}</small></div>
-    <div class="pk"><span>Tempo até finalizar</span><b>${st.media}</b><small>média dos últimos 90 dias</small></div></section>`;
+  const prontos = abertas.filter(o => o.pode_finalizar).length, parecem = abertas.filter(o => o.cobravel).length;
+  const kOcor = `<div class="pk" ${go('aba', 'todas')}><span>Ocorrências no mês</span><b>${dMes.length}</b><small>${delta === null ? 'sem mês anterior' : (delta > 0 ? '▲ +' : delta < 0 ? '▼ ' : '■ ') + delta + '% vs mês anterior'}</small></div>`;
+  const kRing = `<div class="pk ring-k" ${go('ver', 'sim')}><div class="ring" style="--p:${pct}"><b>${finMes.length ? pct + '%' : '—'}</b></div><div><span>Foram socorro</span><small>${socMes} de ${finMes.length} avaliadas no mês</small></div></div>`;
+  const kLate = `<div class="pk ${atrasadas.length ? 'bad' : 'good'}" ${go('late', '1')}><span>Abertas há mais de 24h</span><b>${atrasadas.length}</b><small>${atrasadas.length ? 'precisam de atenção' : 'tudo em dia ✓'}</small></div>`;
+  const kParece = `<div class="pk ${parecem ? 'warn' : 'good'}" ${opt.ro ? '' : 'data-action="qaNav" data-v="cobranca" role="button" tabindex="0"'}><span>Parecem socorro, sem Fluig</span><b>${parecem}</b><small>${parecem ? 'ver cobrança da Manutenção' : 'nada a cobrar ✓'}</small></div>`;
+  const kPronto = `<div class="pk" ${go('fazer', '1')}><span>Prontas para o veredito</span><b>${prontos}</b><small>você já pode finalizar</small></div>`;
+  const kpis = `<section class="pn-kpis">${p === 'qualidade' ? kPronto + kParece + kRing + kLate : kOcor + kRing + kLate}</section>`;
   // 3) tendência 12 meses
   const meses = []; for (let i = 11; i >= 0; i--) meses.push(ymKey(new Date(now.getFullYear(), now.getMonth() - i, 1)));
   const serie = meses.map(m => { const l = list.filter(o => String(o.data).slice(0, 7) === m); return { m, n: l.length, s: l.filter(o => o.veredito === 'sim').length }; });
   const mx = Math.max(1, ...serie.map(x => x.n));
+  const H = opt.compact ? 100 : 130;
   const tend = `<section class="pn pn-trend"><h3>Últimos 12 meses <span class="legend"><i class="l1"></i>Ocorrências <i class="l2"></i>Foram socorro</span></h3>
-    <div class="sp12">${serie.map(x => `<div class="${x.m === cur ? 'now' : ''}" title="${MESES[+x.m.slice(5, 7) - 1]}/${x.m.slice(0, 4)}: ${x.n} ocorrências, ${x.s} socorros"><em>${x.n || ''}</em><i style="height:${Math.round(x.n / mx * 100)}%"><u style="height:${x.n ? Math.round(x.s / x.n * 100) : 0}%"></u></i><span>${MESES[+x.m.slice(5, 7) - 1]}</span></div>`).join('')}</div></section>`;
+    <div class="sp12">${serie.map(x => { const h = Math.round(x.n / mx * H), hs = x.n ? Math.round(x.s / x.n * h) : 0; return `<div class="${x.m === cur ? 'now' : ''}" title="${MESES[+x.m.slice(5, 7) - 1]}/${x.m.slice(0, 4)}: ${x.n} ocorrências, ${x.s} socorros"><em>${x.n || ''}</em><div class="bw" style="height:${H}px"><i style="height:${Math.max(h, x.n ? 3 : 1)}px"><u style="height:${hs}px"></u></i></div><span>${MESES[+x.m.slice(5, 7) - 1]}</span></div>`; }).join('')}</div></section>`;
   // 4) tipos de problema (90 dias)
   const tc = {}; r90.forEach(o => { const t = tipoDe(o); const e = tc[t[0]] = tc[t[0]] || { t, n: 0 }; e.n++; });
   const tipos = Object.values(tc).sort((a, b) => b.n - a.n).slice(0, 6);
@@ -2326,13 +2380,12 @@ function panorama(list, opt) {
   const vm = {}; r90.forEach(o => { const k = normVeic(o.veiculo); if (!k || !/\d/.test(k)) return; const e = vm[k] = vm[k] || { n: 0, nome: o.veiculo, s: 0 }; e.n++; if (o.veredito === 'sim') e.s++; });
   const vl = Object.entries(vm).filter(x => x[1].n >= 2).sort((a, b) => b[1].n - a[1].n).slice(0, 5);
   const vHtml = `<section class="pn pn-veic"><h3>Veículos que mais voltam <small>90 dias</small></h3>${vl.length ? vl.map(x => `<div class="tr" ${go('veic', x[0])}><span class="tr-n w"><b>${esc(x[1].nome)}</b></span><span class="vv">${x[1].s} socorro${x[1].s === 1 ? '' : 's'}</span><b class="hotn">${x[1].n}×</b></div>`).join('') : '<p class="muted tiny">Nenhum veículo se repetiu. ✓</p>'}</section>`;
-  return `<div class="pano">${fluxo}${kpis}<div class="pn-row"><div class="c-trend">${tend}</div><div class="c-tipos">${tipoHtml}</div></div>
-    <div class="pn-row r3"><div>${atenHtml}</div><div>${vHtml}</div>${filHtml ? `<div>${filHtml}</div>` : ''}</div></div>`;
+  const ehQ = p === 'qualidade';
+  const atenGrid = ehQ ? `<div class="pn-row"><div>${atenHtml}</div><div>${tipoHtml}</div></div><div class="pn-row one"><div>${tend}</div></div>`
+    : `<div class="pn-row"><div>${atenHtml}</div><div>${vHtml}</div></div><div class="pn-row"><div>${tend}</div><div>${tipoHtml}</div></div>`;
+  return `<div class="pano">${fluxo}${kpis}${atenGrid}</div>`;
 }
-function qaInicio() {
-  const ev = qaEvents(4);
-  return `${panorama(state.occs)}${ev.length ? `<section class="pn pn-ev"><h3>Atividade recente <button class="lnk" data-action="qaNav" data-v="historico">Ver tudo</button></h3><ol class="events">${ev.map(eventItem).join('')}</ol></section>` : ''}`;
-}
+function qaInicio() { return panorama(state.occs); }
 function qaResumo(base) {
   const defs = qaAbaDefs(), f = state.qa.f, p = perfil();
   const get = k => base.filter(defs.find(a => a[0] === k)[2]);
@@ -2498,7 +2551,7 @@ function qaIndicadores() {
   return `${topo}${mensal}${dupla}${veic}${prob}${imp}<p class="tiny muted pad">"Foram socorro" conta só as ocorrências com veredito final da Qualidade. "% socorro" considera as já avaliadas.</p>`;
 }
 
-const CAD_TABS = [['veiculos', 'Veículos', 'bus', 'veículo'], ['logins', 'Logins', 'users', 'login']];
+const CAD_TABS = [['veiculos', 'Veículos', 'bus', 'veículo'], ['logins', 'Logins', 'users', 'login'], ['atividade', 'Atividade (log)', 'history', 'atividade']];
 function cadItems() {
   const c = state.qa.cad, q = normTxt(c.q).trim();
   const lista = (state.listas[c.tab] || []).filter(x => !q || normTxt(x).includes(q));
@@ -2514,7 +2567,7 @@ async function carregarUsuarios(force) {
   U.loading = true; U.erro = ''; render();
   const r = await API.call('usuarios');
   U.loading = false;
-  if (r.ok) U.rows = r.data.usuarios || []; else if (r.code === 'AUTH') return doLogout(r.message); else U.erro = r.message || 'Não foi possível carregar os logins.';
+  if (r.ok) U.rows = r.data.usuarios || []; else if (r.code === 'AUTH') return doLogout(r.message); else U.erro = /desconhecida/i.test(r.message || '') ? 'O Code.gs publicado está desatualizado. Cole o Code.gs novo no Apps Script e crie uma nova versão da implantação (Implantar → Gerenciar implantações → lápis → Nova versão).' : (r.message || 'Não foi possível carregar os logins.');
   if (state.qa.view === 'cadastros') render();
 }
 function usFiltrados() {
@@ -2527,12 +2580,29 @@ function usLista() {
   const pl = p => (PERFIS.find(x => x[0] === p) || [0, 'Sem perfil'])[1];
   return l.map(u => `<div class="ul ${u.ativo ? '' : 'off'}"><div class="ul-id"><b>${esc(u.matricula)}</b><small>${esc(u.nome)}</small></div>
     <span class="ul-pf pf-${u.perfil || 'x'}">${esc(pl(u.perfil))}</span><span class="ul-fl">${esc(u.filial || (u.perfil === 'qualidade' ? 'Todas' : u.perfil === 'manutencao' ? 'Todas (central)' : '—'))}</span>
-    <span class="ul-st"><span>${u.ativo ? '<i class="dot on"></i>Ativo' : '<i class="dot"></i>Inativo'}</span>${u.temSenha ? '' : '<small>1º acesso</small>'}</span>
+    <span class="ul-st"><span>${u.ativo ? '<i class="dot on"></i>Ativo' : '<i class="dot"></i>Inativo'}</span>${u.temporaria ? '<small>senha temporária</small>' : u.temSenha ? '' : '<small>1º acesso</small>'}</span>
     <span class="ul-ac"><button class="icon-btn sm" data-action="usEdit" data-v="${esc(u.matricula)}" title="Editar" aria-label="Editar">${ic('pencil', 16)}</button>
-    <button class="icon-btn sm" data-action="usSenha" data-v="${esc(u.matricula)}" title="Zerar senha (volta ao primeiro acesso)" aria-label="Zerar senha">${ic('key-round', 16)}</button></span></div>`).join('');
+    <button class="icon-btn sm" data-action="usSenha" data-v="${esc(u.matricula)}" title="Gerar senha temporária (esqueceu a senha)" aria-label="Gerar senha temporária">${ic('key-round', 16)}</button></span></div>`).join('');
+}
+function usSlug(t) { return normTxt(String(t || '')).replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, ''); }
+function usSugere(e) {   // login novo: sugere usuário e nome a partir de filial + perfil (a pessoa pode trocar)
+  if (!e.novo || e.par || !e.filial.trim() || e.perfil === 'qualidade') return;
+  const pf = (PERFIS.find(x => x[0] === e.perfil) || [0, ''])[1];
+  if (!e.mUser) e.matricula = usSlug(e.filial) + '.' + e.perfil;
+  if (!e.mNome) e.nome = pf + ' ' + e.filial.trim();
+}
+function usTempBox() {
+  const t = usState().temp; if (!t) return '';
+  return `<div class="us-temp"><div><b>Senha temporária de ${esc(t.matricula)}</b><p>Passe para a pessoa. Ela entra com o usuário <b>${esc(t.matricula)}</b> e esta senha, e será obrigada a criar uma nova. Vale por ${t.horas} horas e <b>só aparece agora</b>.</p></div>
+    <div class="us-temp-pw"><code>${esc(t.senha)}</code><button class="btn btn-ghost btn-sm" data-action="usCopia">${ic('clipboard-list', 16)} Copiar</button><button class="btn btn-text btn-sm" data-action="usFechaTemp">Fechar</button></div></div>`;
 }
 function usForm() {
   const U = usState(), e = U.edit; if (!e) return '';
+  if (e.par) return `<div class="us-form"><h3>Criar os logins de uma filial</h3><div class="us-grid">
+    <label class="fl"><span>Filial</span><input class="inp" data-us="filial" value="${esc(e.filial)}" placeholder="Ex.: Varginha" autocomplete="off"></label>
+    <div class="fl"><span>Criar</span><label class="ck"><input type="checkbox" data-us="t" ${e.t ? 'checked' : ''}> Transportes (${esc(usSlug(e.filial) || 'filial')}.transportes)</label><label class="ck"><input type="checkbox" data-us="m" ${e.m ? 'checked' : ''}> Manutenção (${esc(usSlug(e.filial) || 'filial')}.manutencao)</label></div></div>
+    <p class="tiny muted">Cada login entra pela primeira vez digitando o próprio usuário como senha e cria uma senha nova. Depois você pode editar nome ou filial na lista.</p>
+    <div class="us-act"><button class="btn btn-ghost" data-action="usCancel">Cancelar</button><button class="btn btn-primary" data-action="usSalvarPar" ${state.busy ? 'disabled' : ''}>${ic('check', 18)} Criar logins</button></div></div>`;
   const filiais = uniqueSorted([].concat(state.listas.filiais || [], state.occs.map(o => o.filial), (U.rows || []).map(u => u.filial)));
   return `<div class="us-form"><h3>${e.novo ? 'Novo login' : 'Editar ' + esc(e.matricula)}</h3><div class="us-grid">
     <label class="fl"><span>Usuário (login)</span><input class="inp" data-us="matricula" value="${esc(e.matricula)}" ${e.novo ? '' : 'disabled'} placeholder="Ex.: varginha.transportes" autocapitalize="off" autocomplete="off"></label>
@@ -2540,7 +2610,7 @@ function usForm() {
     <label class="fl"><span>Perfil</span><select class="inp" data-us="perfil">${PERFIS.map(x => `<option value="${x[0]}" ${e.perfil === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
     <label class="fl"><span>Filial ${e.perfil === 'qualidade' ? '<em>(vazio = todas)</em>' : e.perfil === 'manutencao' ? '<em>(vazio = todas)</em>' : ''}</span><input class="inp" data-us="filial" list="us-filiais" value="${esc(e.filial)}" placeholder="Ex.: Varginha" autocomplete="off"><datalist id="us-filiais">${filiais.map(f => `<option value="${esc(f)}">`).join('')}</datalist></label>
     <label class="ck"><input type="checkbox" data-us="ativo" ${e.ativo ? 'checked' : ''}> Acesso ativo</label></div>
-    <p class="tiny muted">${e.novo ? 'No primeiro acesso a pessoa digita o próprio usuário como senha e cria uma senha nova.' : 'Para trocar a senha, use o botão da chave na lista (volta ao primeiro acesso).'}</p>
+    <p class="tiny muted">${e.novo ? 'No primeiro acesso a pessoa digita o próprio usuário como senha e cria uma senha nova.' : 'Se a pessoa esquecer a senha, use o botão da chave na lista: ele gera uma senha temporária.'}</p>
     <div class="us-act"><button class="btn btn-ghost" data-action="usCancel">Cancelar</button><button class="btn btn-primary" data-action="usSalvar" ${state.busy ? 'disabled' : ''}>${ic('check', 18)} Salvar</button></div></div>`;
 }
 function qaLogins() {
@@ -2550,10 +2620,11 @@ function qaLogins() {
   const rows = U.rows || [], at = rows.filter(u => u.ativo).length;
   return `<div class="us-top"><div class="us-sum"><b>${rows.length}</b> logins · <b>${at}</b> ativos</div>
     <div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="us-q" data-us="q" value="${esc(U.q)}" placeholder="Buscar usuário, nome ou filial…" autocomplete="off"></div>
-    <button class="btn btn-primary" data-action="usNovo">${ic('user-plus', 16)}<span class="lbl-d"> Novo login</span></button></div></div>
-    ${usForm()}<div id="us-list" class="us-list">${usLista()}</div>`;
+    <button class="btn btn-ghost" data-action="usPar" title="Cria o login de Transportes e o de Manutenção de uma filial">${ic('users', 16)}<span class="lbl-d"> Logins da filial</span></button><button class="btn btn-primary" data-action="usNovo">${ic('user-plus', 16)}<span class="lbl-d"> Novo login</span></button></div></div>
+    ${usTempBox()}${usForm()}<div id="us-list" class="us-list">${usLista()}</div>`;
 }
 function qaCadastros() {
+  if (state.qa.cad.tab === 'atividade') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div></section>${qaHistorico()}`;
   if (state.qa.cad.tab === 'logins') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div>${qaLogins()}</section>`;
   const c = state.qa.cad, tab = CAD_TABS.find(t => t[0] === c.tab), total = (state.listas[c.tab] || []).length;
   return `<section class="panel">
@@ -2572,6 +2643,7 @@ function renderQualidade() {
   if (['dashboard', 'pendencias', 'relatorios'].includes(state.qa.view)) state.qa.view = 'inicio';
   const v = state.qa.view, pend = myQueue().length, cobrar = perfil() === 'qualidade' ? state.occs.filter(o => o.cobravel).length : 0;
   const navBtn = (n, cls) => `<button class="${cls} ${v === n[0] ? 'on' : ''}" data-action="qaNav" data-v="${n[0]}"><span class="ti">${ic(n[1], 20)}</span><em>${n[2]}</em>${n[0] === 'ocorrencias' && pend ? `<i class="nb">${pend}</i>` : ''}${n[0] === 'cobranca' && cobrar ? `<i class="nb">${cobrar}</i>` : ''}</button>`;
+  const aviso = (state.apiOld && perfil() === 'qualidade') ? `<div class="api-old">${ic('triangle-alert', 18)}<div><b>O Code.gs publicado está desatualizado.</b> Por isso "Logins" e "finalizar com o nº do Fluig antes da Manutenção" não funcionam. Cole o <b>Code.gs novo</b> no Apps Script e vá em <b>Implantar → Gerenciar implantações → lápis → Nova versão → Implantar</b>.</div></div>` : '';
   const content = state.loadingData ? '<div class="skel big"></div><div class="skel big"></div><div class="skel"></div>' : v === 'inicio' ? qaInicio() : v === 'ocorrencias' ? qaOcorrencias() : v === 'historico' ? qaHistorico() : v === 'cadastros' ? qaCadastros() : v === 'cobranca' ? qaCobranca() : qaIndicadores();
   const sync = state.lastSync ? `Atualizado há ${ago(new Date(state.lastSync).toISOString())}` : '';
   return `<div class="wc"><header class="wc-top"><div class="wc-brand">${LOGO}</div>
@@ -2579,7 +2651,7 @@ function renderQualidade() {
       <div class="wc-user"><small class="muted sync">${sync}</small><button class="btn btn-ghost btn-sm ${state.syncing ? 'spin' : ''}" data-action="refreshNow" title="Atualizar agora">${ic('refresh-cw', 16)}<span class="lbl-d"> Atualizar</span></button>
         <div class="wc-who"><span class="avatar-sm">${esc(initials(state.user.nome))}</span><div><b>${esc(state.user.nome)}</b><small>${ROLE_LABEL[state.user.perfil]}${state.user.filial ? ' · ' + esc(state.user.filial) : ''}</small></div></div>
         <button class="icon-btn" data-action="logout" title="Sair" aria-label="Sair">${ic('log-out', 18)}</button></div></header>
-    <main class="wc-main"><div class="qa-content wc-content">${content}</div></main>
+    <main class="wc-main"><div class="qa-content wc-content">${aviso}${content}</div></main>
     <nav class="qa-bottom">${qaNavItems().map(n => navBtn(n, 'bn')).join('')}</nav></div>`;
 }
 
@@ -2625,7 +2697,7 @@ function actionBox(o) {
       ? `<div class="sub-act"><b>${ic('truck', 16)} Lançamento no Fluig pendente</b><p>Depois de lançar, marque aqui. Se já tiver o número do Fluig, pode informar (a Qualidade confere no final).</p>
          <input id="man-fluig2" class="inp-w" data-qa="man_fluig" value="${esc(d.man_fluig)}" placeholder="Nº do Fluig (opcional)" autocomplete="off">
          <button class="btn btn-white btn-block" data-action="qaManLancar" ${busy ? 'disabled' : ''}>${spin}${ic('circle-check', 18)} Marcar lançamento como realizado</button></div>` : '';
-    return actBox('Sua etapa: foi socorro?', 'Verifique se esta ocorrência foi mesmo um socorro e comunique a Qualidade. Se foi, faça o lançamento no Fluig. Se o cadastro estiver errado, devolva ao Transportes.',
+    return actBox('Sua etapa: foi socorro?', (o.cobravel && porQueParece(o).length ? '<b>Por que parece socorro:</b> ' + esc(porQueParece(o).join('; ')) + '. ' : '') + 'Verifique se esta ocorrência foi mesmo um socorro e comunique a Qualidade. Se foi, faça o lançamento no Fluig. Se o cadastro estiver errado, devolva ao Transportes.',
       `<div class="duo"><button class="${sim ? 'on' : ''}" data-action="qaManSocorro" data-v="sim">${ic('circle-check', 20)} Foi socorro</button><button class="${nao ? 'on' : ''}" data-action="qaManSocorro" data-v="nao">${ic('circle-x', 20)} Não foi socorro</button></div>
       ${sim && o.status !== 'aguardando_lancamento' ? `<button type="button" class="check-w ${lanc ? 'on' : ''}" data-action="qaManLancadoToggle">${ic(lanc ? 'circle-check' : 'circle', 20)} Lançamento no Fluig já realizado</button>
         ${lanc ? `<label class="lbl-w" for="man-fluig">Nº do Fluig <em>(opcional)</em></label><input id="man-fluig" class="inp-w" data-qa="man_fluig" value="${esc(d.man_fluig)}" placeholder="Ex.: 458721" autocomplete="off">` : ''}` : ''}
@@ -2639,7 +2711,7 @@ function actionBox(o) {
     const ver = d.fin_ver == null ? (o.manut_socorro || '') : d.fin_ver, sim = ver === 'sim', nao = ver === 'nao';
     const sec = `<div class="actions"><button class="btn btn-ghost-w" data-action="qaCorrecaoOpen" ${busy ? 'disabled' : ''}>${ic('pencil', 18)} Pedir correção</button></div>`;
     const email = o.cobravel ? `<div class="sub-act"><b>${ic('mail', 16)} ${aguardando ? 'E-mail já enviado à Manutenção' : 'Parece socorro e não foi lançado no Fluig'}</b>
-        <p>${aguardando ? `Enviado ${Number(o.cobrancas)}× (último envio ${ago(o.cobrado_em) === 'agora' ? 'agora' : 'há ' + ago(o.cobrado_em)}). Aguarde o retorno e registre o veredito abaixo.` : 'Envie o e-mail de cobrança à Manutenção e aguarde o retorno. Depois você registra o veredito final.'}</p>
+        <p class="why-box"><b>Por que parece socorro:</b> ${esc(porQueParece(o).join('; ') || 'sinais no cadastro')}.</p><p>${aguardando ? `Enviado ${Number(o.cobrancas)}× (último envio ${ago(o.cobrado_em) === 'agora' ? 'agora' : 'há ' + ago(o.cobrado_em)}). Aguarde o retorno e registre o veredito abaixo.` : 'Envie o e-mail de cobrança à Manutenção e aguarde o retorno. Depois você registra o veredito final.'}</p>
         <button class="btn btn-white btn-block" data-action="qaEmailUm" ${busy ? 'disabled' : ''}>${spin}${ic('mail', 18)} ${aguardando ? 'Enviar novo e-mail de cobrança' : 'Enviar e-mail de cobrança'}</button></div>` : '';
     return actBox(pronto ? 'Sua etapa: veredito final' : 'Finalizar sem a Manutenção', !pronto ? 'A Manutenção ainda não avaliou. Se não se aplica (ou você já sabe o desfecho), registre o veredito mesmo assim: fica anotado que foi sem avaliação da Manutenção.' : aguardando ? 'Retorno recebido da Manutenção? Registre se foi socorro ou não e finalize.' : 'A Manutenção já respondeu. Confira e registre o veredito final.',
       `<div class="duo"><button class="${sim ? 'on' : ''}" data-action="qaFinVer" data-v="sim">${ic('circle-check', 20)} Foi socorro</button><button class="${nao ? 'on' : ''}" data-action="qaFinVer" data-v="nao">${ic('circle-x', 20)} Não foi socorro</button></div>
@@ -2718,15 +2790,23 @@ function qaRefreshResults() {
   const el = document.getElementById('qa-results'); if (el) el.innerHTML = qaResults();
 }
 function qaOnInput(t) {
-  if (t.dataset.us) { const U = usState(), k = t.dataset.us, v = t.type === 'checkbox' ? t.checked : t.value; if (k === 'q') { U.q = v; const l = document.getElementById('us-list'); if (l) l.innerHTML = usLista(); } else if (U.edit) { U.edit[k] = v; if (k === 'perfil') render(); } return; }
+  if (t.dataset.us) {
+    const U = usState(), k = t.dataset.us, v = t.type === 'checkbox' ? t.checked : t.value;
+    if (k === 'q') { U.q = v; const l = document.getElementById('us-list'); if (l) l.innerHTML = usLista(); return; }
+    const e = U.edit; if (!e) return; e[k] = v;
+    if (e.par) { if (k === 'filial') { const ck = document.querySelectorAll('.us-form .ck'); const sl = usSlug(v) || 'filial'; if (ck[0]) ck[0].lastChild.textContent = ' Transportes (' + sl + '.transportes)'; if (ck[1]) ck[1].lastChild.textContent = ' Manutenção (' + sl + '.manutencao)'; } return; }
+    if (k === 'matricula') e.mUser = true; if (k === 'nome') e.mNome = true;
+    if (k === 'perfil' || k === 'filial') { usSugere(e); if (k === 'perfil') render(); else { const m = document.querySelector('[data-us=matricula]'), n = document.querySelector('[data-us=nome]'); if (m && !e.mUser) m.value = e.matricula; else if (m && e.novo && !e.mUser) m.value = e.matricula; if (n && !e.mNome) n.value = e.nome; } }
+    return;
+  }
   if (t.dataset.cad) { state.qa.cad[t.dataset.cad] = t.value; if (t.dataset.cad === 'q') { const l = document.getElementById('cad-list'); if (l) l.innerHTML = cadItems(); } return; }
   if (t.dataset.qa) { state.qa.drafts[t.dataset.qa] = t.value; return; }
-  if (t.dataset.filter && t.type !== 'date') { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 100; qaRefreshResults(); }
+  if (t.dataset.filter && t.type !== 'date') { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 50; clearTimeout(window.__qT); window.__qT = setTimeout(qaRefreshResults, 140); }
 }
 function qaOnChange(t) {
   if (t.dataset.qa) { state.qa.drafts[t.dataset.qa] = t.value; return; }
-  if (t.dataset.filter === 'filial') { state.qa.f.filial = t.value; state.qa.limit = 100; render(); return; }
-  if (t.dataset.filter) { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 100; qaRefreshResults(); const b = document.querySelector('[data-action="qaToggleFilters"]'); if (b) b.innerHTML = ic('sliders-horizontal', 16) + ' Filtros' + (qaActiveFilterCount() ? ` <span class="badge">${qaActiveFilterCount()}</span>` : ''); return; }
+  if (t.dataset.filter === 'filial') { state.qa.f.filial = t.value; state.qa.limit = 50; render(); return; }
+  if (t.dataset.filter) { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 50; qaRefreshResults(); const b = document.querySelector('[data-action="qaToggleFilters"]'); if (b) b.innerHTML = ic('sliders-horizontal', 16) + ' Filtros' + (qaActiveFilterCount() ? ` <span class="badge">${qaActiveFilterCount()}</span>` : ''); return; }
   if (t.dataset.ind) { state.qa.ind[t.dataset.ind] = t.value; render(); return; }
   if (t.dataset.rel) { state.qa.rel[t.dataset.rel] = t.value; render(); }
 }
@@ -2774,6 +2854,7 @@ function exportCsv(list, nome) {
 Object.assign(ACTIONS, {
   cadTab(ds) { state.qa.cad.tab = ds.v; state.qa.cad.q = ''; state.qa.cad.draft = ''; render(); if (ds.v === 'logins') carregarUsuarios(); },
   usReload() { carregarUsuarios(true); },
+  usPar() { usState().edit = { novo: true, par: true, filial: '', t: true, m: true, matricula: '', nome: '', perfil: 'transportes', ativo: true }; render(); },
   usNovo() { usState().edit = { novo: true, matricula: '', nome: '', perfil: 'transportes', filial: '', ativo: true }; render(); },
   usEdit(ds) { const u = (usState().rows || []).find(x => x.matricula === ds.v); if (u) { usState().edit = { novo: false, matricula: u.matricula, nome: u.nome, perfil: u.perfil || 'transportes', filial: u.filial || '', ativo: u.ativo }; render(); window.scrollTo && window.scrollTo(0, 0); } },
   usCancel() { usState().edit = null; render(); },
@@ -2788,12 +2869,29 @@ Object.assign(ACTIONS, {
     else if (r.code === 'AUTH') return doLogout(r.message); else toast(r.message || 'Não foi possível salvar.', 'error');
     render();
   },
+  async usSalvarPar() {
+    const U = usState(), e = U.edit; if (!e || state.busy) return;
+    const f = e.filial.trim(); if (!f) return toast('Informe a filial.', 'error');
+    const lista = []; if (e.t) lista.push(['transportes', 'Transportes']); if (e.m) lista.push(['manutencao', 'Manutenção']);
+    if (!lista.length) return toast('Marque pelo menos um perfil.', 'error');
+    state.busy = true; render(); let ok = 0, erros = [];
+    for (const pf of lista) {
+      const r = await API.call('usuarioSalvar', { matricula: usSlug(f) + '.' + pf[0], nome: pf[1] + ' ' + f, perfil: pf[0], filial: f, ativo: true, novo: true });
+      if (r.ok) { ok++; U.rows = r.data.usuarios; } else if (r.code === 'AUTH') { state.busy = false; return doLogout(r.message); } else erros.push(r.message || 'erro');
+    }
+    state.busy = false; if (ok) U.edit = null;
+    toast(ok ? `${ok} login(s) criado(s).` + (erros.length ? ' ' + erros.join(' ') : '') : (erros[0] || 'Não foi possível criar.'), ok ? 'ok' : 'error'); render();
+  },
   async usSenha(ds) {
-    if (!window.confirm('Zerar a senha de ' + ds.v + '? No próximo acesso a pessoa entra com o próprio usuário como senha e cria uma nova.')) return;
-    const r = await API.call('usuarioSenha', { matricula: ds.v });
-    if (r.ok) { usState().rows = r.data.usuarios; toast('Senha zerada. Primeiro acesso liberado.'); } else toast(r.message || 'Não foi possível zerar.', 'error');
+    if (state.busy) return;
+    if (!window.confirm('Gerar uma senha temporária para ' + ds.v + '? A senha atual deixa de valer.')) return;
+    state.busy = true; const r = await API.call('usuarioSenha', { matricula: ds.v }); state.busy = false;
+    if (r.ok) { const U = usState(); U.rows = r.data.usuarios; U.temp = { matricula: r.data.matricula, senha: r.data.senhaTemp, horas: r.data.validadeHoras }; }
+    else if (r.code === 'AUTH') return doLogout(r.message); else toast(r.message || 'Não foi possível gerar a senha.', 'error');
     render();
   },
+  async usCopia() { const t = usState().temp; if (!t) return; try { await navigator.clipboard.writeText(t.senha); toast('Senha copiada.'); } catch (e) { toast('Não deu para copiar. Selecione e copie a senha manualmente.', 'error'); } },
+  usFechaTemp() { usState().temp = null; render(); },
   async cadAdd() {
     const c = state.qa.cad;
     const itens = String(c.draft || '').split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
@@ -2834,7 +2932,8 @@ Object.assign(ACTIONS, {
   },
   inGo(ds) {
     const f = qaEmptyFilters(); f.aba = 'todas'; const k = ds.f, v = ds.v;
-    if (k === 'aba') { f.aba = v; if (v === 'final') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } else if (v === 'todas') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } }
+    if (k === 'fazer') { f.aba = 'fazer'; }
+    else if (k === 'aba') { f.aba = v; if (v === 'final') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } else if (v === 'todas') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } }
     else if (k === 'ver') { f.ver = v; const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; }
     else if (k === 'st') { f.st = v; f.aba = 'andamento'; }
     else if (k === 'late') { f.late = '1'; f.aba = 'andamento'; }
@@ -2843,11 +2942,11 @@ Object.assign(ACTIONS, {
   },
   qaLimpaChips() { const f = state.qa.f; f.ver = ''; f.veic = ''; f.st = ''; f.tipo = ''; f.late = ''; f.motivo = ''; f.from = ''; f.to = ''; f.aba = 'fazer'; render(); },
   qaNav(ds) { state.qa.view = ds.v; state.qa.detail = null; render(); if (ds.v === 'cadastros' && state.qa.cad.tab === 'logins') carregarUsuarios(); if (ds.v === 'indicadores') carregarIndicadores(); window.scrollTo && window.scrollTo(0, 0); },
-  qaAba(ds) { state.qa.f.aba = ds.v; state.qa.limit = 100; render(); },
+  qaAba(ds) { state.qa.f.aba = ds.v; state.qa.limit = 50; render(); },
   qaToggleFilters() { state.qa.showFilters = !state.qa.showFilters; render(); },
   indReload() { state.qa.ind.rows = null; carregarIndicadores(true); },
-  qaClear() { const a = state.qa.f.aba, fi = state.qa.f.filial; state.qa.f = qaEmptyFilters(); state.qa.f.aba = a; state.qa.f.filial = fi; state.qa.limit = 100; render(); },
-  qaMore() { state.qa.limit += 100; qaRefreshResults(); },
+  qaClear() { const a = state.qa.f.aba, fi = state.qa.f.filial; state.qa.f = qaEmptyFilters(); state.qa.f.aba = a; state.qa.f.filial = fi; state.qa.limit = 50; render(); },
+  qaMore() { state.qa.limit += 50; qaRefreshResults(); },
   qaExport() { exportCsv(sortRecent(qaFilter(state.occs, state.qa.f)), 'univale-ocorrencias'); },
   indExport() { const c = state.qa.ind.cur || {}; exportCsv(sortRecent(state.occs.filter(o => (!c.ano || c.ano === 'todos' || String(o.data).slice(0, 4) === c.ano) && (!c.filial || o.filial === c.filial))), 'univale-ocorrencias-' + (c.ano || 'todos')); },
   qaOpen(ds) { const o = findOcc(ds.id); if (!o) return; state.qa.detail = o.protocolo; state.modal = null; qaResetDrafts(o); renderOverlays(); },

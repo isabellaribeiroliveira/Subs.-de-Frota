@@ -1153,16 +1153,14 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;z-index
 .trn .banner{margin:0}
 @media (max-width:1099px){.wc .tabbar{display:flex}.wc.trn .wc-main{padding-bottom:110px}.tr-cta{display:none}.wc.trn .cab{padding:0 12px}}
 @media (max-width:600px){.trow{padding:12px 14px;gap:10px}.trow .plt{min-width:84px;font-size:17px}.tr-h{padding:12px 14px 6px}.tr-tabs{padding:0 12px 10px}}
-.kp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.kp-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}.kp-row>.kp{flex:1 1 170px;min-width:0}
 .kp{display:grid;gap:4px;align-content:start;text-align:left;background:#fff;border:0;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(12,43,42,.06),0 6px 20px rgba(12,43,42,.05);border-top:4px solid #DDE6E7;font:inherit;color:inherit}
 button.kp{cursor:pointer}button.kp:hover{box-shadow:0 2px 4px rgba(12,43,42,.1),0 10px 24px rgba(12,43,42,.09)}
 .kp.warn{border-top-color:#FFB020}.kp.bad{border-top-color:#E8112D}
 .kp-t{font-size:13px;font-weight:600;color:#5A6D6F}.kp-v{font:800 38px/1 var(--f-display);color:#10201F;letter-spacing:-.02em}
 .kp small{font-size:12.5px;color:#6B7C7E;line-height:1.3}
 .kp .dl{font:600 12px/1.25 var(--f-body);font-style:normal;color:#6B7C7E}.kp .dl.up{color:#C42B1C}.kp .dl.down{color:#12804F}
-@media (max-width:700px){.kp-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp{padding:12px 13px}.kp-v{font-size:30px}}
-@media (max-width:700px){.kp:last-child:nth-child(odd){grid-column:1/-1}}
-body.has-detail .kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:700px){.kp-row{gap:10px}.kp-row>.kp{flex:1 1 calc(50% - 10px)}.kp{padding:12px 13px}.kp-v{font-size:30px}}
 .tr-content{max-width:1240px!important}
 .tr-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:14px;align-items:start}
 .tr-side{display:grid;gap:14px}
@@ -1175,6 +1173,49 @@ body.has-detail .kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tr-none{padding:6px 0 4px;font-size:13.5px}
 .trn .kp-row{margin:0}
 @media (max-width:1099px){.tr-grid{grid-template-columns:1fr}}
+.kp-row>.kp-wide{flex:1.8 1 300px}
+.kp-sp{display:flex;align-items:flex-end;gap:10px;height:96px;padding-top:4px}
+.kp-sp>div{flex:1;display:grid;justify-items:center;align-content:end;gap:2px;min-width:0}
+.kp-sp u{display:flex;align-items:flex-end;height:58px;text-decoration:none}
+.kp-sp i{display:block;width:26px;min-height:3px;background:#C9D8D7;border-radius:4px 4px 2px 2px;position:relative;overflow:hidden}
+.kp-sp i em{position:absolute;left:0;right:0;bottom:0;background:#1ED0C8;display:block}
+.kp-sp span{font-size:11.5px;color:#6B7C7E;text-transform:capitalize}.kp-sp b{font-size:12px;font-weight:700}
+.kp-k{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.kp-k.a{background:#C9D8D7;margin-left:0}.kp-k.b{background:#1ED0C8}
+@media (max-width:700px){.kp-row>.kp-wide{flex:1 1 100%}}
+.kp.ok{border-top-color:#2BB673}
+.kp-fx{display:flex;align-items:flex-end;gap:8px;margin-top:4px;height:50px}
+.kp-fx>div{flex:1;display:grid;justify-items:center;align-content:end;gap:1px;min-width:0}
+.kp-fx i{display:block;width:100%;max-width:34px;border-radius:4px 4px 2px 2px}.kp-fx i.f0{background:#CBD7D8}.kp-fx i.f1{background:#F5C451}.kp-fx i.f2{background:#F08A3C}.kp-fx i.f3{background:#E8112D}
+.kp-fx b{font-size:12px}.kp-fx span{font-size:10.5px;color:#6B7C7E;white-space:nowrap}
+.kp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.9fr);gap:12px;margin-bottom:12px;align-items:start}
+.kp-pn{padding:6px 0 8px}
+.kp-tw{overflow-x:auto;padding:0 8px 8px}
+.kp-t2{width:100%;border-collapse:collapse;font-size:14px}
+.kp-t2 th{text-align:right;font-size:12px;font-weight:700;color:#6B7C7E;padding:6px 12px}.kp-t2 th:first-child,.kp-t2 td:first-child{text-align:left}
+.kp-t2 td{text-align:right;padding:9px 12px;border-top:1px solid #EAF0F0}
+.kp-t2 tbody tr{cursor:pointer}.kp-t2 tbody tr:hover td{background:#F4FAF9}
+.kp-t2 td.bad{color:#C42B1C;font-weight:800}.kp-t2 td.zero{color:#9AA9AB}
+.tr-bar.tp{grid-template-columns:minmax(110px,1.2fr) minmax(0,1fr) 28px 34px}
+.tr-bar .dl{font:700 12px var(--f-body);font-style:normal;text-align:right}.tr-bar .dl.up{color:#C42B1C}.tr-bar .dl.down{color:#12804F}.tr-bar .dl.eq{color:#8A9A9C}
+button.tr-bar.rv{background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;border-radius:8px}button.tr-bar.rv:hover{background:#F4FAF9}
+@media (max-width:1250px){.kp-grid{grid-template-columns:1fr 1fr}.kp-grid>:first-child{grid-column:1/-1}}
+@media (max-width:760px){.kp-grid{grid-template-columns:1fr}}
+/* KPIs compactos: 4 cartões + 2 painéis, tudo encaixado */
+.kp-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.kp-row>.kp{flex:none}
+.kp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px;align-items:stretch}
+.kp{padding:12px 14px;gap:3px}.kp-v{font-size:34px}
+.kp-pn{padding:2px 0 4px;display:flex;flex-direction:column}
+.kp-pn .tr-h{padding:11px 16px 6px}.kp-pn .tr-h h2{font-size:15.5px}
+.kp-t2 td{padding:7px 12px}.kp-tw{padding:0 6px 4px}
+.kp-pn .tr-bars{padding:2px 16px 10px;gap:8px}
+body.has-detail .kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}body.has-detail .kp-grid{grid-template-columns:1fr}
+@media (max-width:1100px){.kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}.kp-grid{grid-template-columns:1fr}}
+@media (max-width:700px){.kp-row,.kp-grid{gap:8px}.kp-v{font-size:28px}}
+.kp-b{position:relative}.kp-b small{max-width:42%}
+.kp-b .kp-fx{position:absolute;right:14px;top:30px;width:50%;height:48px;margin:0;gap:6px}
+.kp-fx span{font-size:10px}
+@media (max-width:700px){.kp-b small{max-width:none}.kp-b .kp-fx{position:static;width:100%;margin-top:4px}}
 /* ==DARK-START== tema escuro (gerado a partir das cores claras da folha de estilo) */
 html[data-tema=dark]{color-scheme:dark;--ink:#E6F1EF;--ink-2:#B9CFCC;--mute:#93ADAA;--line:#2A4240;--line-2:#223735;--mint:#0D1716;--mint-2:#193230;--white:#fff;
 --amber:#F2C15A;--amber-bg:#3A2B08;--blue:#7DB8EE;--blue-bg:#13304A;--orange:#F5A06B;--orange-bg:#3D2110;--green:#5EDB9F;--green-bg:#0F3320;--gray:#A5BBB8;--gray-bg:#223130;--dk-2:#4FD8D0;
@@ -1518,6 +1559,19 @@ html[data-tema=dark] .kp .dl{color:#A1AEAF}
 html[data-tema=dark] .kp .dl.up{color:#E97367}
 html[data-tema=dark] .kp .dl.down{color:#88EEC1}
 html[data-tema=dark] .tr-bt{background:#202929}
+html[data-tema=dark] .kp-sp i{background:#191F1E}
+html[data-tema=dark] .kp-sp span{color:#A1AEAF}
+html[data-tema=dark] .kp-k.a{background:#191F1E}
+html[data-tema=dark] .kp-fx i.f0{background:#1A1E1F}
+html[data-tema=dark] .kp-fx span{color:#A1AEAF}
+html[data-tema=dark] .kp-t2 th{color:#A1AEAF}
+html[data-tema=dark] .kp-t2 td{border-top:1px solid #364242}
+html[data-tema=dark] .kp-t2 tbody tr:hover td{background:#20322F}
+html[data-tema=dark] .kp-t2 td.bad{color:#E97367}
+html[data-tema=dark] .tr-bar .dl.up{color:#E97367}
+html[data-tema=dark] .tr-bar .dl.down{color:#88EEC1}
+html[data-tema=dark] .tr-bar .dl.eq{color:#A1AEB0}
+html[data-tema=dark] button.tr-bar.rv:hover{background:#20322F}
 /* ==DARK-END== */
 </style>
 </head>
@@ -1534,7 +1588,7 @@ html[data-tema=dark] .tr-bt{background:#202929}
 'use strict';
 const CODE_VERSAO = '2026-12-08e';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxIgMZK5GF1UwhiAZ_EEmClFuLbfgkhtq-Z0BZr9STRxn2zOLYOyzS_7NsnzWMmXrA9/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -2959,42 +3013,63 @@ function cobStrip() {
 function fmtDur(h) { if (h === null || h === undefined || isNaN(h)) return '—'; if (h < 1) return Math.max(1, Math.round(h * 60)) + ' min'; if (h < 48) return (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h'; return (Math.round(h / 24 * 10) / 10).toString().replace('.', ',') + ' dias'; }
 function mediana(a) { if (!a.length) return null; const x = a.slice().sort((p, q) => p - q), m = x.length >> 1; return x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2; }
 function kpiStrip(list) {
-  const p = perfil(), now = Date.now(), DIA = 864e5;
+  const p = perfil(), now = Date.now(), DIA = 864e5, H = 36e5;
   const abertas = list.filter(o => o.status !== 'encerrada');
   const go = (f, v) => `data-action="inGo" data-f="${f}" data-v="${v}"`;
-  /* tempo de resposta da Manutenção: mediana (criação → resposta), 30 dias atuais x 30 anteriores */
-  const resp = (ini, fim) => mediana(list.filter(o => o.manut_em && o.criado_em).map(o => ({ t: new Date(o.criado_em).getTime(), r: new Date(o.manut_em).getTime() }))
-    .filter(x => x.r >= now - fim * DIA && x.r < now - ini * DIA && x.r > x.t).map(x => (x.r - x.t) / 36e5));
-  const rAtual = resp(0, 30), rAnt = resp(30, 60);
-  const dRes = (rAtual !== null && rAnt !== null && rAnt > 0) ? Math.round((rAtual - rAnt) / rAnt * 100) : null;
-  const dResHtml = dRes === null ? '<em class="dl eq">sem base para comparar</em>' : `<em class="dl ${dRes > 5 ? 'up' : dRes < -5 ? 'down' : 'eq'}">${dRes > 5 ? '▲ ' + dRes + '% mais lento' : dRes < -5 ? '▼ ' + (-dRes) + '% mais rápido' : '= igual'} que nos 30 dias anteriores</em>`;
-  const cur = ymKey(new Date()), pd = new Date(); pd.setDate(1); pd.setMonth(pd.getMonth() - 1); const ant = ymKey(pd), hoje = new Date().getDate();
-  const fin = (k, ate) => list.filter(o => o.status === 'encerrada' && String(o.data).slice(0, 7) === k && (!ate || Number(String(o.data).slice(8, 10)) <= ate)).length;
-  const finMes = fin(cur), finAnt = fin(ant, hoje), dFin = finMes - finAnt;
-  const mesAnt = pd.toLocaleDateString('pt-BR', { month: 'long' });
-  const dFinHtml = (finMes || finAnt) ? `<em class="dl ${dFin > 0 ? 'down' : dFin < 0 ? 'up' : 'eq'}">${dFin > 0 ? '▲ ' + dFin + ' a mais' : dFin < 0 ? '▼ ' + (-dFin) + ' a menos' : '= igual'} que em ${mesAnt} (até o dia ${hoje})</em>` : '';
-  /* veículos que voltam: 2 ou mais ocorrências nos últimos 90 dias */
+  const pct = (a, b) => b ? Math.round(a / b * 100) : null;
+  const ageH = o => (now - new Date(o.criado_em).getTime()) / H;
+  const mk = ymKey(new Date()), pd = new Date(); pd.setDate(1); pd.setMonth(pd.getMonth() - 1); const ak = ymKey(pd);
+  const nomeMes = d => d.toLocaleDateString('pt-BR', { month: 'long' }), mesAtual = nomeMes(new Date()), mesAnt = nomeMes(pd);
+
+  /* 1) socorros sem Fluig = dinheiro e prazo parados */
+  const semFluig = abertas.filter(o => o.cobravel); const velhaSF = semFluig.length ? oldestFirst(semFluig)[0] : null;
+
+  /* 2) quanto tempo as abertas estão paradas */
+  const faixas = [['até 1 dia', 0, 24], ['1 a 3 dias', 24, 72], ['3 a 7 dias', 72, 168], ['mais de 7 dias', 168, 1e9]].map(f => ({ t: f[0], n: abertas.filter(o => ageH(o) >= f[1] && ageH(o) < f[2]).length }));
+  const mxF = Math.max(1, ...faixas.map(f => f.n)), parados = faixas[1].n + faixas[2].n + faixas[3].n;
+
+  /* 3) taxa de socorro: últimos 90 dias x 90 dias anteriores */
+  const dec = l => l.filter(o => o.veredito === 'sim' || o.veredito === 'nao');
+  const janela = (ini, fim) => dec(list.filter(o => { const t = new Date(o.criado_em).getTime(); return t >= now - fim * DIA && t < now - ini * DIA; }));
+  const txJ = (ini, fim) => { const l = janela(ini, fim); return { n: l.length, p: pct(l.filter(o => o.veredito === 'sim').length, l.length) }; };
+  const tMes = txJ(0, 90), tAnt = txJ(90, 180);
+  const dTx = (tMes.p !== null && tAnt.p !== null) ? tMes.p - tAnt.p : null;
+  const dTxHtml = dTx === null ? `<em class="dl eq">${tAnt.p === null ? 'sem base nos 90 dias anteriores' : 'sem decididas nos últimos 90 dias'}</em>` : `<em class="dl ${dTx > 0 ? 'up' : dTx < 0 ? 'down' : 'eq'}">${dTx > 0 ? '▲ ' + dTx + ' pontos' : dTx < 0 ? '▼ ' + (-dTx) + ' pontos' : '= igual'} vs 90 dias anteriores (${tAnt.p}%)</em>`;
+
+  /* 4) a Manutenção lançou no Fluig o que disse ser socorro? (90 dias) */
+  const confSoc = list.filter(o => o.manut_socorro === 'sim' && new Date(o.criado_em).getTime() >= now - 90 * DIA);
+  const lanc = confSoc.filter(o => o.manut_lancado === 'sim').length, pendLanc = confSoc.length - lanc, pLanc = pct(lanc, confSoc.length);
+
+  /* 5) tempo de resposta da Manutenção (mediana, 90 dias) */
+  const respW = (l, ini, fim) => mediana(l.filter(o => o.manut_em && o.criado_em && new Date(o.criado_em).getTime() >= now - fim * DIA && new Date(o.criado_em).getTime() < now - ini * DIA).map(o => (new Date(o.manut_em) - new Date(o.criado_em)) / H).filter(h => h > 0));
+  const respH = l => respW(l, 0, 90);
+
+  const card = (cls, titulo, valor, sub, extra, attr) => `<${attr ? 'button type="button"' : 'div'} class="kp ${cls || ''}" ${attr || ''}><span class="kp-t">${titulo}</span>${valor !== null ? `<b class="kp-v">${valor}</b>` : ''}<small>${sub}</small>${extra || ''}</${attr ? 'button' : 'div'}>`;
+  const cards = [];
+  cards.push(card(semFluig.length ? 'bad' : 'ok', 'Socorros sem Fluig', semFluig.length, semFluig.length ? 'parecem socorro e ninguém lançou · a mais antiga há ' + ago(velhaSF.criado_em) : 'nenhum socorro esperando lançamento', '', 'data-action="qaNav" data-v="cobranca"'));
+  cards.push(card((parados ? 'warn' : 'ok') + ' kp-b', 'Abertas por tempo parado', abertas.length, parados ? parados + ' com mais de 1 dia' : 'nenhuma parada há mais de 1 dia', `<div class="kp-fx">${faixas.map((f, i) => `<div title="${f.t}: ${f.n}"><i class="f${i}" style="height:${Math.max(3, Math.round(f.n / mxF * 16))}px"></i><b>${f.n}</b><span>${f.t.replace('mais de ', '> ').replace(' dias', ' d').replace(' dia', ' d')}</span></div>`).join('')}</div>`, go('late', '1')));
+  { const r0 = respW(list, 0, 90), r1 = respW(list, 90, 180), dr = (r0 !== null && r1 !== null && r1 > 0) ? Math.round((r0 - r1) / r1 * 100) : null;
+    cards.push(card('', p === 'qualidade' ? 'Resposta da Manutenção' : 'Meu tempo de resposta', fmtDur(r0), 'tempo típico (mediana) · 90 dias', dr === null ? '' : `<em class="dl ${dr > 5 ? 'up' : dr < -5 ? 'down' : 'eq'}">${dr > 5 ? '▲ ' + dr + '% mais lento' : dr < -5 ? '▼ ' + (-dr) + '% mais rápido' : '= igual'} que nos 90 dias anteriores</em>`)); }
+  cards.push(card(pLanc !== null && pLanc < 80 ? 'warn' : '', 'Socorros lançados no Fluig', pLanc !== null ? pLanc + '%' : '—', confSoc.length ? lanc + ' de ' + confSoc.length + ' confirmados pela Manutenção (90 dias)' : 'nenhum socorro confirmado em 90 dias', pendLanc ? `<em class="dl up">${pendLanc} ainda sem lançamento</em>` : (confSoc.length ? '<em class="dl down">todos lançados</em>' : ''), go('aba', 'andamento')));
+
+  /* painéis: onde agir */
+  const painelFilial = (() => {
+    const g = {}; list.forEach(o => { const f = o.filial || 'sem filial'; (g[f] = g[f] || []).push(o); });
+    const rows = Object.entries(g).map(([f, l]) => { const ab = l.filter(o => o.status !== 'encerrada'); return { f, ab: ab.length, late: ab.filter(o => idadeClasse(o) === 'late').length, sf: ab.filter(o => o.cobravel).length, r: respH(l), tot: l.filter(o => new Date(o.criado_em).getTime() >= now - 90 * DIA).length }; })
+      .filter(x => x.ab || x.tot).sort((a, b) => (b.late - a.late) || (b.sf - a.sf) || (b.ab - a.ab) || (b.tot - a.tot)).slice(0, 5);
+    if (rows.length < 2) return '';
+    return `<section class="panel oc kp-pn"><header class="tr-h"><h2>${p === 'qualidade' ? 'Filiais que precisam de atenção' : 'Minhas filiais'}</h2><small class="muted">ordenado por atrasos</small></header>
+      <div class="kp-tw"><table class="kp-t2"><thead><tr><th>Filial</th><th>Abertas</th><th>> 24 h</th><th>Sem Fluig</th><th>Resposta</th></tr></thead><tbody>${rows.map(x => `<tr data-action="inGo" data-f="filial" data-v="${esc(x.f)}" tabindex="0"><td><b>${esc(x.f)}</b></td><td>${x.ab}</td><td class="${x.late ? 'bad' : 'zero'}">${x.late}</td><td class="${x.sf ? 'bad' : 'zero'}">${x.sf}</td><td>${fmtDur(x.r)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">Sem dados.</td></tr>'}</tbody></table></div></section>`;
+  })();
+  const porTipo = (ini, fim) => { const m = {}; list.filter(o => { const t = new Date(o.criado_em).getTime(); return t >= now - fim * DIA && t < now - ini * DIA; }).forEach(o => { const t = tipoDe(o); (m[t[0]] = m[t[0]] || { n: 0, t, o }).n++; }); return m; };
+  const tm = porTipo(0, 30), ta = porTipo(30, 60), tops = Object.values(tm).sort((a, b) => b.n - a.n).slice(0, 5), mxT = tops.length ? tops[0].n : 1;
+  const painelTipo = `<section class="panel oc kp-pn"><header class="tr-h"><h2>O que mais acontece</h2><small class="muted">30 dias · vs 30 anteriores</small></header>
+    <div class="tr-bars">${tops.map(x => { const d = x.n - ((ta[x.t[0]] || {}).n || 0); return `<div class="tr-bar tp"><span class="tr-bl">${tipoChip(x.o, 14)} ${esc(x.t[2])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x.n / mxT * 100))}%"></i></span><b>${x.n}</b><em class="dl ${d > 0 ? 'up' : d < 0 ? 'down' : 'eq'}">${d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '='}</em></div>`; }).join('') || '<p class="muted tr-none">Nenhuma ocorrência nos últimos 30 dias.</p>'}</div></section>`;
   const porV = {}; list.filter(o => o.veiculo && new Date(o.criado_em).getTime() >= now - 90 * DIA).forEach(o => { porV[o.veiculo] = (porV[o.veiculo] || 0) + 1; });
-  const reinc = Object.entries(porV).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]);
-  const aguM = abertas.filter(o => o.status === 'aguardando_manutencao' || o.status === 'aguardando_lancamento');
-  const velhaM = aguM.length ? oldestFirst(aguM)[0] : null;
-  const semFluig = abertas.filter(o => o.cobravel).length;
-  const card = (cls, titulo, valor, sub, extra, attr) => `<${attr ? 'button type="button"' : 'div'} class="kp ${cls || ''}" ${attr || ''}><span class="kp-t">${titulo}</span><b class="kp-v">${valor}</b><small>${sub}</small>${extra || ''}</${attr ? 'button' : 'div'}>`;
-  let cards;
-  if (p === 'qualidade') cards = [
-    card(aguM.length ? 'warn' : '', 'Com a Manutenção', aguM.length, velhaM ? 'a mais antiga está há ' + ago(velhaM.criado_em) : 'nada esperando resposta', '', go('aba', 'andamento')),
-    card(semFluig ? 'bad' : '', 'Parecem socorro, sem Fluig', semFluig, semFluig ? 'cobrar a Manutenção' : 'nenhuma pendente', '', 'data-action="qaNav" data-v="cobranca"'),
-    card('', 'Resposta da Manutenção', fmtDur(rAtual), 'tempo típico (mediana) · últimos 30 dias', dResHtml),
-    card('', 'Finalizadas em ' + new Date().toLocaleDateString('pt-BR', { month: 'long' }), finMes, 'com veredito da Qualidade', dFinHtml, go('aba', 'final')),
-    card(reinc.length ? 'warn' : '', 'Veículos que voltam', reinc.length, reinc.length ? 'mais frequente: ' + esc(reinc[0][0]) + ' (' + reinc[0][1] + 'x em 90 dias)' : '2 ou mais ocorrências em 90 dias', '', 'data-action="qaNav" data-v="indicadores"')
-  ];
-  else cards = [
-    card(aguM.length ? 'warn' : '', 'Sem resposta ou sem Fluig', aguM.length, velhaM ? 'a mais antiga está há ' + ago(velhaM.criado_em) : 'tudo respondido', '', go('fazer', '1')),
-    card('', 'Meu tempo de resposta', fmtDur(rAtual), 'tempo típico (mediana) · últimos 30 dias', dResHtml),
-    card('', 'Finalizadas em ' + new Date().toLocaleDateString('pt-BR', { month: 'long' }), finMes, 'com veredito da Qualidade', dFinHtml, go('aba', 'final')),
-    card(reinc.length ? 'warn' : '', 'Veículos que voltam', reinc.length, reinc.length ? 'mais frequente: ' + esc(reinc[0][0]) + ' (' + reinc[0][1] + 'x em 90 dias)' : '2 ou mais ocorrências em 90 dias', '', 'data-action="qaNav" data-v="indicadores"')
-  ];
-  return `<section class="kp-row" aria-label="Indicadores">${cards.join('')}</section>`;
+  const reinc = Object.entries(porV).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const painelVeic = `<section class="panel oc kp-pn"><header class="tr-h"><h2>Veículos que voltam</h2><small class="muted">2 ou mais em 90 dias</small></header>
+    <div class="tr-bars">${reinc.map(x => `<button type="button" class="tr-bar rv" data-action="inGo" data-f="veic" data-v="${esc(x[0])}"><span class="plt">${esc(x[0])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x[1] / reinc[0][1] * 100))}%"></i></span><b>${x[1]}x</b></button>`).join('') || '<p class="muted tr-none">Nenhum veículo repetiu ocorrência. Ótimo!</p>'}</div></section>`;
+  return `<section class="kp-row" aria-label="Indicadores">${cards.join('')}</section><div class="kp-grid">${painelFilial || painelVeic}${painelTipo}</div>`;
 }
 function qaInicio() { return kpiStrip(state.occs) + cobStrip() + qaOcorrencias(); }
 function qaResumo(base) {
@@ -3545,7 +3620,7 @@ Object.assign(ACTIONS, {
   inGo(ds) {
     const f = qaEmptyFilters(); f.aba = 'todas'; const k = ds.f, v = ds.v;
     if (k === 'fazer') { f.aba = 'fazer'; }
-    else if (k === 'aba') { f.aba = v; if (v === 'final') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } else if (v === 'todas') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } }
+    else if (k === 'aba') { f.aba = v === 'todas_total' ? 'todas' : v; if (v === 'todas_total') { /* sem período */ } else if (v === 'final') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } else if (v === 'todas') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } }
     else if (k === 'ver') { f.ver = v; const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; }
     else if (k === 'st') { f.st = v; f.aba = 'andamento'; }
     else if (k === 'late') { f.late = '1'; f.aba = 'andamento'; }

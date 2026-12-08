@@ -1153,6 +1153,28 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:6px;z-index
 .trn .banner{margin:0}
 @media (max-width:1099px){.wc .tabbar{display:flex}.wc.trn .wc-main{padding-bottom:110px}.tr-cta{display:none}.wc.trn .cab{padding:0 12px}}
 @media (max-width:600px){.trow{padding:12px 14px;gap:10px}.trow .plt{min-width:84px;font-size:17px}.tr-h{padding:12px 14px 6px}.tr-tabs{padding:0 12px 10px}}
+.kp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.kp{display:grid;gap:4px;align-content:start;text-align:left;background:#fff;border:0;border-radius:16px;padding:14px 16px;box-shadow:0 1px 2px rgba(12,43,42,.06),0 6px 20px rgba(12,43,42,.05);border-top:4px solid #DDE6E7;font:inherit;color:inherit}
+button.kp{cursor:pointer}button.kp:hover{box-shadow:0 2px 4px rgba(12,43,42,.1),0 10px 24px rgba(12,43,42,.09)}
+.kp.warn{border-top-color:#FFB020}.kp.bad{border-top-color:#E8112D}
+.kp-t{font-size:13px;font-weight:600;color:#5A6D6F}.kp-v{font:800 38px/1 var(--f-display);color:#10201F;letter-spacing:-.02em}
+.kp small{font-size:12.5px;color:#6B7C7E;line-height:1.3}
+.kp .dl{font:600 12px/1.25 var(--f-body);font-style:normal;color:#6B7C7E}.kp .dl.up{color:#C42B1C}.kp .dl.down{color:#12804F}
+@media (max-width:700px){.kp-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kp{padding:12px 13px}.kp-v{font-size:30px}}
+@media (max-width:700px){.kp:last-child:nth-child(odd){grid-column:1/-1}}
+body.has-detail .kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tr-content{max-width:1240px!important}
+.tr-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:14px;align-items:start}
+.tr-side{display:grid;gap:14px}
+.tr-h small{font-size:12.5px}
+.tr-bars{display:grid;gap:11px;padding:4px 20px 16px}
+.tr-bar{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,1.4fr) 34px;gap:10px;align-items:center;font-size:14px}
+.tr-bl{display:flex;align-items:center;gap:8px;font-weight:600;min-width:0}
+.tr-bt{height:10px;border-radius:99px;background:#E6EEEE;overflow:hidden}.tr-bt i{display:block;height:100%;border-radius:99px;background:#1ED0C8}
+.tr-bar b{text-align:right}.tr-bar .plt{justify-self:start;font-size:16px}
+.tr-none{padding:6px 0 4px;font-size:13.5px}
+.trn .kp-row{margin:0}
+@media (max-width:1099px){.tr-grid{grid-template-columns:1fr}}
 /* ==DARK-START== tema escuro (gerado a partir das cores claras da folha de estilo) */
 html[data-tema=dark]{color-scheme:dark;--ink:#E6F1EF;--ink-2:#B9CFCC;--mute:#93ADAA;--line:#2A4240;--line-2:#223735;--mint:#0D1716;--mint-2:#193230;--white:#fff;
 --amber:#F2C15A;--amber-bg:#3A2B08;--blue:#7DB8EE;--blue-bg:#13304A;--orange:#F5A06B;--orange-bg:#3D2110;--green:#5EDB9F;--green-bg:#0F3320;--gray:#A5BBB8;--gray-bg:#223130;--dk-2:#4FD8D0;
@@ -1488,6 +1510,14 @@ html[data-tema=dark] .tr-tabs .ftab{border:1.5px solid #353F40;background:#2B2B2
 html[data-tema=dark] .tr-tabs .ftab b{background:#232B2B}
 html[data-tema=dark] .trow{border-top:1px solid #364242}
 html[data-tema=dark] .trow:hover{background:#20322F}
+html[data-tema=dark] .kp{background:#2B2B2B;border-top:4px solid #343F40}
+html[data-tema=dark] .kp-t{color:#9FB0B1}
+html[data-tema=dark] .kp-v{color:#E4F1F1}
+html[data-tema=dark] .kp small{color:#A1AEAF}
+html[data-tema=dark] .kp .dl{color:#A1AEAF}
+html[data-tema=dark] .kp .dl.up{color:#E97367}
+html[data-tema=dark] .kp .dl.down{color:#88EEC1}
+html[data-tema=dark] .tr-bt{background:#202929}
 /* ==DARK-END== */
 </style>
 </head>
@@ -1502,9 +1532,9 @@ html[data-tema=dark] .trow:hover{background:#20322F}
    cole em API_URL o endereço do Web App (termina com /exec).
    ========================================================= */
 'use strict';
-const CODE_VERSAO = '2026-12-08d';
+const CODE_VERSAO = '2026-12-08e';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbwvrVRzxkRtmeyVugkEu8FsG28R7aDiwPqTvuim9q1-avRw4ATUo1yxjX3afYp4p73P/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -1987,6 +2017,7 @@ function painelTransportes(mine) {
   const reg = mine.filter(o => String(o.data).slice(0, 7) === cur).length;
   const regAnt = mine.filter(o => String(o.data).slice(0, 7) === ant && Number(String(o.data).slice(8, 10)) <= hoje).length;
   const conc = mine.filter(o => CONCLUIDAS.includes(o.status) && String(o.data).slice(0, 7) === cur).length;
+  const hojeN = mine.filter(o => String(o.data).slice(0, 10) === now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0')).length;
   const d = reg - regAnt;
   const dl = (reg || regAnt) ? `<em class="dl ${d > 0 ? 'up' : d < 0 ? 'down' : 'eq'}">${d > 0 ? '▲ ' + d + ' a mais' : d < 0 ? '▼ ' + (-d) + ' a menos' : '= igual'} que em ${mesAnt} (até o dia ${hoje})</em>` : '';
   const mini = (num, txt, act, cls, x) => `<button type="button" class="bd-mini ${cls || ''}" data-action="trFiltro" data-v="${act}"><span class="led led-s">${num}</span><small>${txt}</small>${x || ''}</button>`;
@@ -1994,19 +2025,50 @@ function painelTransportes(mine) {
   const velha = and.length ? 'aguardando retorno da Manutenção e da Qualidade' : 'nada esperando retorno';
   return `<section class="board" aria-label="Resumo"><div class="bd-top"><b>${saudacao()}, ${esc(String(state.user.nome || '').split(' ')[0])}</b><span>${esc(dia)}</span></div>
     <div class="bd-main"><button type="button" class="bd-big" data-action="trFiltro" data-v="andamento"><span class="led led-b">${and.length}</span><span class="bd-cap"><b>em andamento</b><small>${velha}</small></span></button>
-    <div class="bd-minis">${mini(corr.length, 'para você corrigir', 'corrigir', corr.length ? 'bad' : '', '')}${mini(reg, 'registradas em ' + mes, 'todas', '', dl)}${mini(conc, 'concluídas em ' + mes, 'concluidas', '')}</div></div></section>`;
+    <div class="bd-minis">${mini(hojeN, 'registradas hoje', 'todas', '', '')}${mini(reg, 'registradas em ' + mes, 'todas', '', dl)}${mini(conc, 'concluídas em ' + mes, 'concluidas', '')}</div></div></section>`;
+}
+
+function trKpis(mine) {
+  const now = Date.now(), DIA = 864e5;
+  const corr = mine.filter(o => o.status === 'correcao_solicitada');
+  const comM = mine.filter(o => o.status === 'aguardando_manutencao' || o.status === 'aguardando_lancamento').length, comQ = mine.filter(o => o.status === 'aguardando_qualidade').length;
+  const velhaC = corr.length ? oldestFirst(corr)[0] : null;
+  const dur = mine.filter(o => o.status === 'encerrada' && o.atualizado_em && o.criado_em && now - new Date(o.atualizado_em).getTime() < 30 * DIA)
+    .map(o => (new Date(o.atualizado_em) - new Date(o.criado_em)) / 36e5).filter(h => h > 0.05);
+  const med = mediana(dur);
+  const rec = mine.filter(o => new Date(o.criado_em).getTime() >= now - 90 * DIA);
+  const porV = {}; rec.forEach(o => { if (o.veiculo) porV[o.veiculo] = (porV[o.veiculo] || 0) + 1; });
+  const reinc = Object.entries(porV).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]);
+  const card = (cls, t, v, sub, attr) => `<${attr ? 'button type="button"' : 'div'} class="kp ${cls}" ${attr || ''}><span class="kp-t">${t}</span><b class="kp-v">${v}</b><small>${sub}</small></${attr ? 'button' : 'div'}>`;
+  const f = v => `data-action="trFiltro" data-v="${v}"`;
+  const row = `<section class="kp-row" aria-label="Indicadores">
+    ${card(corr.length ? 'bad' : '', 'Para corrigir', corr.length, corr.length ? 'a mais antiga está há ' + ago(velhaC.criado_em) : 'nada pendente com você', f('corrigir'))}
+    ${card(comM ? 'warn' : '', 'Com a Manutenção', comM, comM ? 'aguardando resposta ou lançamento' : 'nada esperando a Manutenção', f('andamento'))}
+    ${card('', 'Com a Qualidade', comQ, comQ ? 'aguardando o veredito final' : 'nada esperando a Qualidade', f('andamento'))}
+    ${card('', 'Tempo até finalizar', fmtDur(med), 'tempo típico (mediana) · últimos 30 dias')}
+  </section>`;
+  /* painel lateral: principais problemas e veículos que mais aparecem (90 dias) */
+  const porT = {}; rec.forEach(o => { const t = tipoDe(o); (porT[t[0]] = porT[t[0]] || { n: 0, t, o }).n++; });
+  const tops = Object.values(porT).sort((a, b) => b.n - a.n).slice(0, 5), mx = tops.length ? tops[0].n : 1;
+  const side = `<aside class="tr-side"><section class="panel oc tr-panel"><header class="tr-h"><h2>Principais problemas</h2><small class="muted">90 dias</small></header>
+    <div class="tr-bars">${tops.map(x => `<div class="tr-bar"><span class="tr-bl">${tipoChip(x.o, 14)} ${esc(x.t[2])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x.n / mx * 100))}%"></i></span><b>${x.n}</b></div>`).join('') || '<p class="muted tr-none">Sem ocorrências nos últimos 90 dias.</p>'}</div></section>
+    <section class="panel oc tr-panel"><header class="tr-h"><h2>Veículos que voltam</h2><small class="muted">2 ou mais em 90 dias</small></header>
+    <div class="tr-bars">${reinc.slice(0, 5).map(x => `<div class="tr-bar"><span class="plt">${esc(x[0])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x[1] / reinc[0][1] * 100))}%"></i></span><b>${x[1]}x</b></div>`).join('') || '<p class="muted tr-none">Nenhum veículo repetiu ocorrência. Ótimo!</p>'}</div></section></aside>`;
+  return { row, side };
 }
 
 function renderHome() {
   const mine = myOccs();
   const corrigir = mine.filter(o => o.status === 'correcao_solicitada');
-  const ob = pendingOutbox(); const d = state.draftInfo;
+  const ob = pendingOutbox(); const d = state.draftInfo; const K = trKpis(mine);
   const body = `${d ? `<section class="banner info"><span class="b-ic">${ic('pencil', 20)}</span><div><b>Registro em andamento</b><small>Você parou no meio de uma ocorrência (${esc(d.data.veiculo || 'sem veículo')}).</small></div>
         <div class="banner-actions"><button class="btn btn-ghost btn-sm" data-action="discardDraft">Descartar</button><button class="btn btn-primary btn-sm" data-action="resumeDraft">Continuar</button></div></section>` : ''}
       ${corrigir.length ? `<section class="banner warn"><span class="b-ic">${ic('triangle-alert', 20)}</span><div><b>${corrigir.length === 1 ? '1 ocorrência precisa de correção' : corrigir.length + ' ocorrências precisam de correção'}</b>
         <small>${esc(corrigir[0].correcao_por || 'Uma equipe')} pediu um ajuste.</small></div><button class="btn btn-primary btn-sm" data-action="openSheet" data-id="${esc(corrigir[0].protocolo)}">Ver</button></section>` : ''}
-      <section class="panel oc tr-panel"><header class="tr-h"><h2>Últimas ocorrências</h2><button class="link" data-action="goMinhas">Ver todas</button></header>
-      <div class="tr-list">${ob.map(outboxItem).join('')}${mine.slice(0, 8).map(trow).join('') || (ob.length ? '' : state.loadingData ? '<div class="skel"></div><div class="skel"></div><div class="skel"></div>' : emptyBox('inbox', 'Você ainda não registrou nenhuma ocorrência.'))}</div></section>`;
+      ${state.loadingData ? '' : K.row}
+      <div class="tr-grid"><section class="panel oc tr-panel"><header class="tr-h"><h2>Últimas ocorrências</h2><button class="link" data-action="goMinhas">Ver todas</button></header>
+      <div class="tr-list">${ob.map(outboxItem).join('')}${mine.slice(0, 8).map(trow).join('') || (ob.length ? '' : state.loadingData ? '<div class="skel"></div><div class="skel"></div><div class="skel"></div>' : emptyBox('inbox', 'Você ainda não registrou nenhuma ocorrência.'))}</div></section>
+      ${state.loadingData ? '' : K.side}</div>`;
   return tShell('home', state.loadingData ? '' : painelTransportes(mine), body);
 }
 
@@ -2894,7 +2956,47 @@ function cobStrip() {
     <div class="cs-ch">${Object.entries(por).sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => `<span>${esc(x[0])} <b>${x[1]}</b></span>`).join('')}</div>
     <button class="btn btn-primary btn-sm" data-action="qaNav" data-v="cobranca">Abrir cobrança</button></section>`;
 }
-function qaInicio() { return cobStrip() + qaOcorrencias(); }
+function fmtDur(h) { if (h === null || h === undefined || isNaN(h)) return '—'; if (h < 1) return Math.max(1, Math.round(h * 60)) + ' min'; if (h < 48) return (Math.round(h * 10) / 10).toString().replace('.', ',') + ' h'; return (Math.round(h / 24 * 10) / 10).toString().replace('.', ',') + ' dias'; }
+function mediana(a) { if (!a.length) return null; const x = a.slice().sort((p, q) => p - q), m = x.length >> 1; return x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2; }
+function kpiStrip(list) {
+  const p = perfil(), now = Date.now(), DIA = 864e5;
+  const abertas = list.filter(o => o.status !== 'encerrada');
+  const go = (f, v) => `data-action="inGo" data-f="${f}" data-v="${v}"`;
+  /* tempo de resposta da Manutenção: mediana (criação → resposta), 30 dias atuais x 30 anteriores */
+  const resp = (ini, fim) => mediana(list.filter(o => o.manut_em && o.criado_em).map(o => ({ t: new Date(o.criado_em).getTime(), r: new Date(o.manut_em).getTime() }))
+    .filter(x => x.r >= now - fim * DIA && x.r < now - ini * DIA && x.r > x.t).map(x => (x.r - x.t) / 36e5));
+  const rAtual = resp(0, 30), rAnt = resp(30, 60);
+  const dRes = (rAtual !== null && rAnt !== null && rAnt > 0) ? Math.round((rAtual - rAnt) / rAnt * 100) : null;
+  const dResHtml = dRes === null ? '<em class="dl eq">sem base para comparar</em>' : `<em class="dl ${dRes > 5 ? 'up' : dRes < -5 ? 'down' : 'eq'}">${dRes > 5 ? '▲ ' + dRes + '% mais lento' : dRes < -5 ? '▼ ' + (-dRes) + '% mais rápido' : '= igual'} que nos 30 dias anteriores</em>`;
+  const cur = ymKey(new Date()), pd = new Date(); pd.setDate(1); pd.setMonth(pd.getMonth() - 1); const ant = ymKey(pd), hoje = new Date().getDate();
+  const fin = (k, ate) => list.filter(o => o.status === 'encerrada' && String(o.data).slice(0, 7) === k && (!ate || Number(String(o.data).slice(8, 10)) <= ate)).length;
+  const finMes = fin(cur), finAnt = fin(ant, hoje), dFin = finMes - finAnt;
+  const mesAnt = pd.toLocaleDateString('pt-BR', { month: 'long' });
+  const dFinHtml = (finMes || finAnt) ? `<em class="dl ${dFin > 0 ? 'down' : dFin < 0 ? 'up' : 'eq'}">${dFin > 0 ? '▲ ' + dFin + ' a mais' : dFin < 0 ? '▼ ' + (-dFin) + ' a menos' : '= igual'} que em ${mesAnt} (até o dia ${hoje})</em>` : '';
+  /* veículos que voltam: 2 ou mais ocorrências nos últimos 90 dias */
+  const porV = {}; list.filter(o => o.veiculo && new Date(o.criado_em).getTime() >= now - 90 * DIA).forEach(o => { porV[o.veiculo] = (porV[o.veiculo] || 0) + 1; });
+  const reinc = Object.entries(porV).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]);
+  const aguM = abertas.filter(o => o.status === 'aguardando_manutencao' || o.status === 'aguardando_lancamento');
+  const velhaM = aguM.length ? oldestFirst(aguM)[0] : null;
+  const semFluig = abertas.filter(o => o.cobravel).length;
+  const card = (cls, titulo, valor, sub, extra, attr) => `<${attr ? 'button type="button"' : 'div'} class="kp ${cls || ''}" ${attr || ''}><span class="kp-t">${titulo}</span><b class="kp-v">${valor}</b><small>${sub}</small>${extra || ''}</${attr ? 'button' : 'div'}>`;
+  let cards;
+  if (p === 'qualidade') cards = [
+    card(aguM.length ? 'warn' : '', 'Com a Manutenção', aguM.length, velhaM ? 'a mais antiga está há ' + ago(velhaM.criado_em) : 'nada esperando resposta', '', go('aba', 'andamento')),
+    card(semFluig ? 'bad' : '', 'Parecem socorro, sem Fluig', semFluig, semFluig ? 'cobrar a Manutenção' : 'nenhuma pendente', '', 'data-action="qaNav" data-v="cobranca"'),
+    card('', 'Resposta da Manutenção', fmtDur(rAtual), 'tempo típico (mediana) · últimos 30 dias', dResHtml),
+    card('', 'Finalizadas em ' + new Date().toLocaleDateString('pt-BR', { month: 'long' }), finMes, 'com veredito da Qualidade', dFinHtml, go('aba', 'final')),
+    card(reinc.length ? 'warn' : '', 'Veículos que voltam', reinc.length, reinc.length ? 'mais frequente: ' + esc(reinc[0][0]) + ' (' + reinc[0][1] + 'x em 90 dias)' : '2 ou mais ocorrências em 90 dias', '', 'data-action="qaNav" data-v="indicadores"')
+  ];
+  else cards = [
+    card(aguM.length ? 'warn' : '', 'Sem resposta ou sem Fluig', aguM.length, velhaM ? 'a mais antiga está há ' + ago(velhaM.criado_em) : 'tudo respondido', '', go('fazer', '1')),
+    card('', 'Meu tempo de resposta', fmtDur(rAtual), 'tempo típico (mediana) · últimos 30 dias', dResHtml),
+    card('', 'Finalizadas em ' + new Date().toLocaleDateString('pt-BR', { month: 'long' }), finMes, 'com veredito da Qualidade', dFinHtml, go('aba', 'final')),
+    card(reinc.length ? 'warn' : '', 'Veículos que voltam', reinc.length, reinc.length ? 'mais frequente: ' + esc(reinc[0][0]) + ' (' + reinc[0][1] + 'x em 90 dias)' : '2 ou mais ocorrências em 90 dias', '', 'data-action="qaNav" data-v="indicadores"')
+  ];
+  return `<section class="kp-row" aria-label="Indicadores">${cards.join('')}</section>`;
+}
+function qaInicio() { return kpiStrip(state.occs) + cobStrip() + qaOcorrencias(); }
 function qaResumo(base) {
   const defs = qaAbaDefs(), f = state.qa.f, p = perfil();
   const get = k => base.filter(defs.find(a => a[0] === k)[2]);

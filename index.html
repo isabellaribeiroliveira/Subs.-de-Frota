@@ -792,6 +792,242 @@ header.sub{display:flex;justify-content:space-between;align-items:center;padding
   header.sub{flex-wrap:wrap;gap:8px}
 }
 .who{display:flex;align-items:center;gap:4px;color:var(--ink-2);font-size:12px;font-weight:600;margin-top:2px}.tbl td.c-fil{min-width:130px}
+
+/* =====================================================================
+   TEMA LEVE · painel da Manutenção e da Qualidade (neutro, poucas cores)
+   Regra: cinza para o que é rotina, verde-água só para "minha vez" e ação,
+   vermelho só para atraso. ===================================================== */
+.wc{background:#F6F8F9;--ln:#E3E9EB;--tx:#1F2D2E;--mu:#6B7C7E;--ac:#0E8F89;--acd:#0A6D68}
+.wc-title{display:none}
+.wc-main{padding-top:16px}
+.wc-top{background:#fff;border-bottom:1px solid var(--ln);box-shadow:none}
+.wc-top::after,.drawer-head::after,.topbar::after{display:none!important}
+.wc-brand .logo{background-color:transparent;padding:0 6px 0 0;height:30px}
+.wc-tabs .nav{font:600 14.5px var(--f-body);letter-spacing:0;text-transform:none;color:#5A6D6F;border-bottom:3px solid transparent;padding:0 16px}
+.wc-tabs .nav:hover{background:#F3F7F7;color:var(--tx)}
+.wc-tabs .nav.on{background:none;color:var(--acd);border-bottom-color:var(--ac)}
+.wc-tabs .nav svg{display:inline-block!important;width:18px;height:18px}
+.wc-tabs .nb{background:var(--ac);color:#fff;border:0;height:20px;min-width:20px;font-size:12px}
+.wc-user .btn-ghost,.wc-user .icon-btn{background:#fff;color:#3B4F51;border:1px solid #D5DDDF}
+.wc-user .btn-ghost:hover,.wc-user .icon-btn:hover{background:#F3F7F7;border-color:#BFCBCD}
+.wc-who{border-left-color:var(--ln)}.wc-who b{color:var(--tx)}.wc-who small{color:var(--mu)}
+.wc-who>div{display:block!important}
+.wc .panel{border:1px solid var(--ln);border-top:1px solid var(--ln);border-radius:14px;background:#fff;box-shadow:none}
+.wc .panel>header{background:#fff;border-bottom:1px solid #EEF2F3}
+.wc .panel>header h2{font:700 15.5px var(--f-body);text-transform:none;letter-spacing:0;color:var(--tx)}
+.wc .panel>header small{color:var(--mu)}
+.wc .toolbar{border-bottom:1px solid #EEF2F3}
+.wc .btn{font-weight:600}
+.wc .btn-primary,.wc .btn-primary:hover{background:var(--ac);color:#fff;background-image:none;box-shadow:none}
+.wc .btn-primary:hover{background:var(--acd)}
+.wc .btn-ghost{background:#fff;border:1px solid #D5DDDF;color:#2D4143}
+.wc .btn-ghost:hover{background:#F3F7F7;border-color:#BFCBCD}
+.wc .search input,.wc select,.wc .inp{border:1px solid #D5DDDF;border-radius:10px;background:#fff;min-height:42px;font-size:14.5px}
+.wc select{padding:0 12px}
+.wc .search input:focus,.wc select:focus{border-color:var(--ac);outline:3px solid rgba(14,143,137,.14)}
+/* abas "Minha vez / Em andamento / Finalizadas / Todas" */
+.oc-top{padding:14px 16px 4px}
+.ocs{display:flex;gap:4px;padding:4px;background:#EEF2F3;border-radius:12px;overflow-x:auto;scrollbar-width:none;width:max-content;max-width:100%}
+.ocs button{border:0;background:none;padding:9px 16px;border-radius:9px;font:600 14.5px var(--f-body);color:#5A6D6F;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:8px}
+.ocs button b{font-weight:700;color:#8A9A9C;font-size:13.5px}
+.ocs button.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(20,41,42,.14)}
+.ocs button.on b{color:var(--acd)}
+.ocs button.mine:not(.on) b{background:var(--ac);color:#fff;border-radius:99px;padding:1px 8px}
+.sel-filial{max-width:200px}
+.res-head{padding:10px 18px 2px;color:var(--mu);font-size:13.5px}.res-head b{color:var(--tx)}
+/* lista */
+.wtbl.oc th{background:#fff;color:var(--mu);font:600 12.5px var(--f-body);text-transform:none;letter-spacing:0;border-bottom:1px solid var(--ln);padding:10px 14px}
+.wtbl.oc td{padding:13px 14px;border-top:1px solid #F0F4F5;vertical-align:middle}
+.wtbl.oc tbody tr{border-left:3px solid transparent;cursor:pointer}
+.wtbl.oc tbody tr:hover{background:#F8FBFB}
+.wtbl.oc tbody tr.sel{background:#EEF8F7;border-left-color:var(--ac)}
+.wtbl.oc tbody tr.u-late{border-left-color:#E0524A}
+.wc .wtbl .veic{display:inline;border:0;border-radius:0;padding:0;background:none;color:var(--tx);font:700 16px var(--f-body);letter-spacing:0;margin:0}
+.wtbl.oc .mono{display:block;color:var(--mu);font-size:12.5px;margin-top:1px}
+.wtbl.oc .c-mot b{font-size:14.5px;font-weight:600}
+.wtbl.oc .c-mot .desc{-webkit-line-clamp:1;color:var(--mu);font-size:13.5px}
+.wtbl.oc .c-fil b{font-weight:600;color:var(--tx);display:block}
+.who{display:flex;align-items:center;gap:4px;color:var(--mu);font-size:12.5px;font-weight:500;margin-top:1px}
+.ps{font-style:normal;font-size:12px;font-weight:600;color:#A6312B;margin-left:6px}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:99px;background:#F0F3F4;color:#4A5D5F;white-space:nowrap}
+.st i{width:7px;height:7px;border-radius:50%;background:#9AA9AB}
+.st.mine{background:#E3F4F2;color:var(--acd)}.st.mine i{background:var(--ac)}
+.st.yes{background:#E8F4EC;color:#1E6B45}.st.yes i{background:#2F9E65}
+.st.no{background:#F0F3F4;color:#4A5D5F}
+.wtbl .sub{display:block;margin-top:3px;color:var(--mu);font-size:12.5px}
+.wc .age{background:none;padding:0;border-radius:0;font:500 13.5px var(--f-body);letter-spacing:0;color:var(--mu)}
+.wc .age.warn{color:var(--mu)}.wc .age.late{color:#C2362E;font-weight:700}
+/* etiquetas bem discretas */
+.sig,.sig.a,.sig.b,.sig.g{border-radius:99px;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;padding:3px 10px;background:#F0F3F4;color:#4A5D5F}
+.sig.r{background:#FBEDEC;color:#A6312B}
+/* indicadores */
+.ikpis{padding:16px 18px 18px;gap:12px}
+.ikpi{border:1px solid var(--ln);border-top:1px solid var(--ln);border-radius:12px;background:#fff;padding:14px 16px}
+.ikpi span{text-transform:none;letter-spacing:0;font:600 13.5px var(--f-body);color:var(--mu)}
+.ikpi b{font:700 30px/1.15 var(--f-body);color:var(--tx)}
+.ikpi small{color:var(--mu);min-height:16px}
+.dl.up{color:#B3261E}.dl.down{color:#1E6B45}
+.itbl th{background:#fff;color:var(--mu);text-transform:none;letter-spacing:0;font-weight:600;font-size:12.5px;border-bottom:1px solid var(--ln)}
+.itbl td{border-bottom:1px solid #F0F4F5}.itbl td.wrap{white-space:normal}
+.itbl tr.tot td{background:#F6F8F9;border-top:1px solid var(--ln)}.itbl tr.cur td{background:#F1F9F8}
+.hot{color:#B3261E}
+.mb .b1{background:#B8C7C9}.mb .b2{background:var(--ac)}
+.mb .b1 em{color:var(--mu);font-weight:600}
+.legend .l1{background:#B8C7C9}.legend .l2{background:var(--ac)}
+.more-det{border-top:1px solid #EEF2F3}
+.more-det summary{cursor:pointer;list-style:none;padding:12px 18px;font-weight:600;font-size:14px;color:var(--acd)}
+.more-det summary::-webkit-details-marker{display:none}
+.more-det summary::before{content:"＋";margin-right:8px}.more-det[open] summary::before{content:"－"}
+.stats{padding:6px 12px 14px}
+.stat b{font-weight:700}
+.bars .track{background:#EEF2F3}.bars .track i{background:#7FB9B5}
+.hint-det summary{color:var(--acd)}
+/* detalhe da ocorrência, mais leve */
+.drawer,.drawer-body{background:#F6F8F9}
+.drawer-head{background:#fff;color:var(--tx);border-bottom:1px solid var(--ln)}
+.drawer-head h2{font:700 20px var(--f-body);letter-spacing:0;color:var(--tx)}
+.drawer-head .os{color:var(--mu);font:600 11.5px var(--f-body);letter-spacing:.08em}
+.drawer-head .muted{color:var(--mu)}
+.drawer-head .icon-btn{background:#fff;color:#3B4F51;border-color:#D5DDDF}
+.drawer-body{padding-top:16px}
+.drawer .rv{border:1px solid var(--ln);border-radius:12px}
+.drawer .rv>header{background:#fff;border-left:0;border-bottom:1px solid #EEF2F3;padding:11px 16px}
+.drawer .rv>header h3{font:700 14px var(--f-body);letter-spacing:0;text-transform:none;color:var(--tx)}
+.drawer .act{background:#F2FAF9;border:1px solid #BFE3E0;border-radius:12px;box-shadow:none}
+.drawer .act h3{background:none;color:var(--acd);font:700 16px var(--f-body);letter-spacing:0;text-transform:none;padding:16px 16px 0}
+.drawer .act .duo button{font:600 15px var(--f-body);text-transform:none;letter-spacing:0;border:1px solid #BFCBCD;box-shadow:none;border-radius:10px}
+.drawer .act .duo button.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:none}
+.drawer .act .btn-white,.drawer .act .btn-white:hover{background:var(--ac);color:#fff;background-image:none;box-shadow:none;filter:none}
+.drawer .act .btn-white:hover{background:var(--acd)}
+.drawer .act .btn-white:disabled{background:#BBCBCD;color:#fff}
+.drawer .act .btn-ghost-w{border:1px solid #BFCBCD;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-weight:600}
+.drawer .etapas{border-radius:12px}
+/* celular */
+.wc .qa-bottom{background:#fff;border-top:1px solid var(--ln);box-shadow:none;justify-content:space-around;overflow:visible}
+.wc .qa-bottom .bn{flex:1 1 0;min-width:0;color:#6B7C7E;background:none}
+.wc .qa-bottom .bn.on{color:var(--acd)}
+.wc .qa-bottom .bn em{font-style:normal;font-weight:600}
+.wtbl.oc tbody tr{border-left:1px solid var(--ln)}
+@media (max-width:820px){
+  .wc-top{padding:0 12px}.wc-brand .logo{height:26px}
+  .wtbl.oc tbody tr{border:1px solid var(--ln);border-radius:12px;margin-bottom:10px;background:#fff;padding:12px 14px}
+  .wtbl.oc tbody tr.u-late{border-left:4px solid #E0524A}
+  .wtbl.oc td.c-fil{order:6;flex:1 1 100%;font-weight:400;color:var(--mu)}
+  .wtbl.oc td.c-fil b{display:inline;margin-right:6px}.wtbl.oc td.c-fil .who{display:inline-flex}
+  .wtbl.oc td.c-age::before{content:"há "!important;color:var(--mu)}
+  .wtbl.oc td.c-age.fin::before{content:none!important}
+  .oc-top{padding:12px 12px 2px}.ocs button{padding:9px 12px}
+  .sel-filial{max-width:none;flex:1 1 100%}
+  .wc .toolbar .btn .lbl-d{display:none}
+  .wc-who>div{display:none!important}
+}
+.sub-act .btn-white,.drawer .sub-act .btn-white{background:#fff;color:#006C65;border:1.5px solid #00897F;box-shadow:none;background-image:none}.sub-act .btn-white:hover{background:#E6F4F3}
+
+/* ---- faixa zebrada (fina) + KPIs clicáveis + chips ---- */
+.wc-top::after,.topbar::after{display:block!important;content:"";position:absolute;left:0;right:0;bottom:-5px;height:5px;background:var(--hazard);opacity:.9;pointer-events:none}
+.drawer-head::after{display:block!important;content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--hazard);pointer-events:none}
+.wc-top{position:sticky}
+button.ikpi{font:inherit;text-align:left;cursor:pointer;width:100%;transition:box-shadow .15s,transform .15s,border-color .15s;border-left:4px solid #CFDBDC}
+button.ikpi:hover{box-shadow:0 4px 14px rgba(7,49,47,.10);transform:translateY(-1px);border-color:#00A29A}
+button.ikpi:focus-visible{outline:2px solid #00897F;outline-offset:2px}
+.ikpi.k-yes{border-left-color:#00A29A}.ikpi.k-no{border-left-color:#8FA3A5}.ikpi.k-open{border-left-color:#E0A100}.ikpi.k-all{border-left-color:#3B6F6C}
+.ikpi.k-open small{color:#8A5A00;font-weight:600}
+tr.clk{cursor:pointer}tr.clk:hover td{background:#EAF6F5}
+.mc{cursor:pointer}.mc:hover .b1{filter:brightness(.92)}
+.chips-on{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid #E2E9EA;font-size:13px;color:#5B6E70}
+.chips-on em{font-style:normal;font-weight:600;background:#E6F4F3;color:#006C65;border-radius:999px;padding:3px 10px}
+.chips-on .lnk{background:none;border:0;color:#006C65;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 6px}
+.zebra-row,.ocs-t tbody tr:nth-child(even) td{background:rgba(0,137,127,.03)}
+
+/* ---- resumo (cartões que também são as abas) ---- */
+.rsm-wrap{padding:16px 16px 6px}
+.rsm-hello{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 12px}.rsm-hello b{font:700 19px var(--f-body);color:var(--tx)}.rsm-hello span{font-size:13.5px;color:var(--mu)}
+.rsm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.35fr);gap:12px}
+.rc{font:inherit;text-align:left;border:1px solid #DCE5E6;background:#fff;border-radius:16px;padding:14px 16px;display:grid;gap:2px;align-content:start;cursor:pointer;transition:box-shadow .15s,transform .15s,border-color .15s;position:relative;color:var(--tx)}
+button.rc:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(7,49,47,.10)}
+.rc .rc-t{display:flex;align-items:center;gap:7px;font:600 13.5px var(--f-body);color:#5A6D6F}
+.rc b{font:800 38px/1.1 var(--f-body);letter-spacing:-.02em;color:var(--tx)}
+.rc small{font-size:12.5px;color:#5A6D6F;min-height:16px}
+.rc.on{border-color:#00897F;box-shadow:0 0 0 2px rgba(0,137,127,.22);background:#F2FAF9}
+.rc.hot{background:linear-gradient(135deg,#00897F,#006C65);border-color:#006C65}
+.rc.hot .rc-t,.rc.hot b,.rc.hot small{color:#fff}.rc.hot small{opacity:.92}
+.rc.hot.on{box-shadow:0 0 0 3px rgba(0,137,127,.30)}
+.rc.ok small{color:#00756D;font-weight:600}
+.rc.spark{cursor:default;background:#FBFCFC}
+.sp{display:flex;align-items:flex-end;gap:7px;height:62px;margin-top:6px}
+.sp>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.sp i{display:flex;align-items:flex-end;width:100%;max-width:26px;background:#CFDBDC;border-radius:5px 5px 2px 2px;min-height:2px}
+.sp u{display:block;width:100%;background:#00897F;border-radius:5px 5px 2px 2px}
+.sp em{font-style:normal;font-size:10.5px;color:#6B7D7F}
+@media (max-width:1100px){.rsm{grid-template-columns:repeat(4,minmax(0,1fr))}.rc.spark{display:none}}
+@media (max-width:700px){.rsm-wrap{padding:12px 12px 4px}.rsm{grid-template-columns:1fr 1fr;gap:10px}.rc{padding:12px 13px}.rc b{font-size:30px}.rsm-hello b{font-size:17px}}
+
+.tp{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:9px;vertical-align:middle;flex:none;background:#EEF1F3;color:#5A6D6F}
+.occ-ic .tp{width:40px;height:40px;border-radius:12px}
+.rs-mot .tp{width:30px;height:30px;border-radius:10px;margin-right:4px}
+.t-pneu{background:#FFF0DD;color:#A85A00}.t-freio,.t-acid{background:#FDE8E8;color:#B42318}.t-eletrica{background:#FFF6CC;color:#7F6200}
+.t-ar{background:#E1F5FA;color:#0A7391}.t-porta{background:#F0E8FA;color:#6A3E9E}.t-comb{background:#E6F4E7;color:#2B7430}
+.t-mec{background:#E4EEF7;color:#285F8C}.t-susp{background:#E8EDF5;color:#3C4F82}.t-equip{background:#E9EEF0;color:#3B4F51}.t-log,.t-outro{background:#EEF1F3;color:#5A6D6F}
+.c-mot .mi{display:none}
+
+.tb-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+html[data-tema=dark]{filter:invert(.92) hue-rotate(180deg);background:#fff}
+html[data-tema=dark] img,html[data-tema=dark] video,html[data-tema=dark] canvas{filter:invert(1) hue-rotate(180deg)}
+html[data-tema=dark] .tp,html[data-tema=dark] .avatar-btn,html[data-tema=dark] .avatar-sm{filter:none}
+@media print{html[data-tema=dark]{filter:none}}
+
+.us-top{padding:14px 18px 4px}.us-sum{font-size:13.5px;color:var(--mu);margin-bottom:8px}.us-sum b{color:var(--tx)}
+.us-list{padding:6px 12px 16px}
+.ul{display:grid;grid-template-columns:minmax(150px,1.4fr) 130px minmax(110px,1fr) 110px 84px;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid #E6ECED}
+.ul.off{opacity:.55}.ul-id b{display:block;font-size:14.5px}.ul-id small{color:var(--mu);font-size:12.5px}
+.ul-pf{justify-self:start;font:600 12.5px var(--f-body);padding:3px 10px;border-radius:999px;background:#EEF1F3;color:#4A5D5F}
+.pf-qualidade{background:#E1F2F0;color:#006C65}.pf-manutencao{background:#E4EEF7;color:#285F8C}.pf-transportes{background:#EEF1F3}
+.ul-fl{font-size:13.5px}.ul-st{font-size:13px;display:flex;flex-direction:column}.ul-st small{color:#8A5A00;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#B7C4C6;margin-right:6px}.dot.on{background:#00A29A}
+.ul-ac{display:flex;gap:6px;justify-self:end}
+.us-form{margin:8px 16px 12px;padding:16px;border:1px solid #CFE3E1;border-radius:14px;background:#F6FBFA}.us-form h3{margin:0 0 12px;font-size:16px}
+.us-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.us-grid .fl{display:grid;gap:4px}.us-grid .fl span{font:600 13px var(--f-body);color:var(--mu)}.us-grid em{font-style:normal;font-weight:400}
+.ck{display:flex;align-items:center;gap:8px;font-size:14px;align-self:end}
+.us-act{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+@media (max-width:760px){.ul{grid-template-columns:1fr auto;gap:6px 10px}.ul-pf{grid-column:1}.ul-fl{grid-column:1}.ul-st{grid-column:1}.ul-ac{grid-column:2;grid-row:1/4;align-self:start}.us-grid{grid-template-columns:1fr}}
+
+/* ---- panorama ---- */
+.pano{display:grid;gap:14px}
+.pn,.pk{background:#fff;border:1px solid #DCE5E6;border-radius:16px}
+.pn{padding:14px 16px}.pn h3{margin:0 0 10px;font:700 15px var(--f-body);color:var(--tx);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pn h3 small{font-weight:500;color:var(--mu);font-size:12.5px}
+.pn h3 .legend,.pn h3 .lnk{margin-left:auto;font-size:12px;font-weight:500}.pn h3 .lnk{background:none;border:0;color:#006C65;font-weight:700;cursor:pointer}
+.etp{display:flex;align-items:stretch;gap:6px}
+.et{flex:1;min-width:0;border:1px solid #DCE5E6;border-radius:14px;padding:12px;display:grid;gap:1px;position:relative;background:#FAFCFC}
+.et[data-action],.pk[data-action],.tr[data-action]{cursor:pointer}.et[data-action]:hover,.pk[data-action]:hover{box-shadow:0 5px 14px rgba(7,49,47,.10)}
+.et-i{color:#5A6D6F}.et b{font:800 30px/1.1 var(--f-body);letter-spacing:-.02em}.et small{font-size:12.5px;color:var(--mu)}
+.et.zero{opacity:.55}.et.mine{background:linear-gradient(135deg,#00897F,#006C65);border-color:#006C65}.et.mine .et-i,.et.mine b,.et.mine small{color:#fff}
+.et em{position:absolute;top:8px;right:10px;font:700 10.5px var(--f-body);font-style:normal;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:#006C65;border-radius:99px;padding:2px 8px}
+.et.ok{background:#F0F8F7}.et.ok b{color:#006C65}
+.et-ar{align-self:center;color:#9FB3B5;font-size:22px;font-style:normal}
+.pn-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pk{padding:14px 16px;display:grid;gap:2px;align-content:center}.pk span{font:600 13px var(--f-body);color:var(--mu)}.pk b{font:800 34px/1.1 var(--f-body);letter-spacing:-.02em}.pk small{font-size:12.5px;color:var(--mu)}
+.pk.bad{border-color:#F2B8B5;background:#FFF6F5}.pk.bad b{color:#B42318}.pk.bad small{color:#B42318;font-weight:600}.pk.good small{color:#00756D;font-weight:600}
+.ring-k{grid-template-columns:auto 1fr;gap:14px;align-items:center}.ring-k>div:last-child{display:grid;gap:2px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;background:conic-gradient(#00897F calc(var(--p)*1%),#E3ECEC 0);display:grid;place-items:center}
+.ring b{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 17px var(--f-body)}
+.pn-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}.pn-row.r3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.pn-row>div>.pn{height:100%}
+.sp12{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;height:170px;align-items:end}
+.sp12>div{display:grid;grid-template-rows:auto 1fr auto;height:100%;text-align:center;gap:3px}
+.sp12 em{font-style:normal;font-size:11.5px;font-weight:700;color:#5A6D6F;min-height:14px}.sp12 i{display:flex;align-items:flex-end;background:#CFDBDC;border-radius:6px 6px 2px 2px;min-height:2px;align-self:end;width:100%}
+.sp12 u{width:100%;background:#00897F;border-radius:6px 6px 2px 2px}.sp12 span{font-size:11.5px;color:#6B7D7F}.sp12 .now i{background:#9FC9C6}.sp12 .now span{font-weight:700;color:var(--tx)}
+.sp12>div{position:relative}.sp12>div i{align-self:stretch;height:auto}
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;padding:6px 4px;border-radius:10px}.tr:hover[data-action]{background:#F1F7F7}
+.tr-n{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tr-n.w{grid-column:span 2}
+.tr-b{height:8px;background:#E6EDEE;border-radius:99px;overflow:hidden}.tr-b i{display:block;height:100%;background:#4DB5AE;border-radius:99px}
+.tr b{font-size:14px}.vv{font-size:12.5px;color:var(--mu);justify-self:end}.hotn{color:#B42318}
+.pn-veic .tr{grid-template-columns:minmax(0,1fr) auto auto}.pn-veic .tr-n.w{grid-column:auto}
+.pn-fil .tr{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) auto}.pn-fil .tr-n.w{grid-column:auto}
+.ar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid #EAF0F0;padding:8px 4px;cursor:pointer;color:var(--tx)}.ar:last-child{border-bottom:0}.ar:hover{background:#F1F7F7}
+.ar-v b{display:block;font-size:14px}.ar-v small{color:var(--mu);font-size:12.5px}.ar-t{font:700 13px var(--f-body);color:#5A6D6F}.ar.u-late .ar-t{color:#B42318}.ar.u-warn .ar-t{color:#8A5A00}
+.pn-ev .events{margin:0}
+@media (max-width:1000px){.pn-kpis{grid-template-columns:1fr 1fr}.pn-row{grid-template-columns:1fr}}
+@media (max-width:700px){.etp{flex-wrap:wrap}.et{flex:1 1 44%}.et-ar{display:none}.ar{grid-template-columns:auto minmax(0,1fr) auto}.ar-s{display:none}.sp12{height:130px;gap:3px}.sp12 em{font-size:10px}.pk b{font-size:28px}}
+.home-grid{grid-template-columns:1fr!important}.home-grid .hero h1{max-width:none}
 </style>
 </head>
 <body>
@@ -806,7 +1042,7 @@ header.sub{display:flex;justify-content:space-between;align-items:center;padding
    ========================================================= */
 'use strict';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbw9r1inr6mDhZAgQw3Z9_iVtljIPEwnxefjklzwwDe-TQLPWQ9PSLJjT8TGsPUmr1bK/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -882,7 +1118,7 @@ function aguardaRetorno(o) { return Number(o.cobrancas || 0) > 0 && (o.status ==
 function stageLabel(o) { return aguardaRetorno(o) ? 'Aguardando retorno (e-mail enviado)' : ((STATUS[o.status] || {}).qa || o.status); }
 
 /* Ícones Lucide (ISC License) — https://lucide.dev */
-const ICONS = {"trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M12 7v5l4 2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /><path d=\"M21 12H9\" /><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","search":"<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />","sliders-horizontal":"<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />","download":"<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /><path d=\"m2 2 20 20\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /><path d=\"m2 2 20 20\" />","upload":"<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","bus":"<path d=\"M8 6v6\" /><path d=\"M15 6v6\" /><path d=\"M2 12h19.6\" /><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /><circle cx=\"7\" cy=\"18\" r=\"2\" /><path d=\"M9 18h5\" /><circle cx=\"16\" cy=\"18\" r=\"2\" />","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\" /><path d=\"M10 4 8.75 6.5 6 6\" /><path d=\"m14 20 1.25-2.5L18 18\" /><path d=\"m14 4 1.25 2.5L18 6\" /><path d=\"m17 21-3-6h-4\" /><path d=\"m17 3-3 6 1.5 3\" /><path d=\"M2 12h6.5L10 9\" /><path d=\"m20 10-1.5 2 1.5 2\" /><path d=\"M22 12h-6.5L14 15\" /><path d=\"m4 10 1.5 2L4 14\" /><path d=\"m7 21 3-6-1.5-3\" /><path d=\"m7 3 3 6h4\" />","fuel":"<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h13\" /><path d=\"M3 9h11\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M8 12h8\" /><path d=\"M12 8v8\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","calendar":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /><path d=\"M10 12h4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /><path d=\"m16 9-5.5 5.5L8 12\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /><circle cx=\"18\" cy=\"5\" r=\"3\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","file-check":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"m9 15 2 2 4-4\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />","party-popper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />","list-plus":"<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />","clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /><path d=\"M21 12h1\" /><path d=\"M18.5 4.5 18 5\" /><path d=\"M2 12h1\" /><path d=\"M12 2v1\" /><path d=\"m4.929 4.929.707.707\" /><path d=\"M12 12v6\" />","gauge":"<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","construction":"<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /><path d=\"M17 14v7\" /><path d=\"M7 14v7\" /><path d=\"M17 3v3\" /><path d=\"M7 3v3\" /><path d=\"M10 14 2.3 6.3\" /><path d=\"m14 6 7.7 7.7\" /><path d=\"m8 6 8 8\" />"};
+const ICONS = {"moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\" /><path d=\"M12 2v2\" /><path d=\"M12 20v2\" /><path d=\"m4.93 4.93 1.41 1.41\" /><path d=\"m17.66 17.66 1.41 1.41\" /><path d=\"M2 12h2\" /><path d=\"M20 12h2\" /><path d=\"m6.34 17.66-1.41 1.41\" /><path d=\"m19.07 4.93-1.41 1.41\" />","door-open":"<path d=\"M10 21H2\" /><path d=\"M10 3H7a2 2 0 0 0-2 2v16\" /><path d=\"M14 12h.01\" /><path d=\"M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z\" /><path d=\"M22 21h-3\" />","cpu":"<path d=\"M12 20v2\" /><path d=\"M12 2v2\" /><path d=\"M17 20v2\" /><path d=\"M17 2v2\" /><path d=\"M2 12h2\" /><path d=\"M2 17h2\" /><path d=\"M2 7h2\" /><path d=\"M20 12h2\" /><path d=\"M20 17h2\" /><path d=\"M20 7h2\" /><path d=\"M7 20v2\" /><path d=\"M7 2v2\" /><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\" /><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\" />","octagon-alert":"<path d=\"M12 16h.01\" /><path d=\"M12 8v4\" /><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\" />","user-plus":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><circle cx=\"9\" cy=\"7\" r=\"4\" /><line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /><line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","route":"<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" /><circle cx=\"18\" cy=\"19\" r=\"3\" /><circle cx=\"6\" cy=\"5\" r=\"3\" />","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","house":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />","plus":"<path d=\"M5 12h14\" /><path d=\"M12 5v14\" />","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"M12 11h4\" /><path d=\"M12 16h4\" /><path d=\"M8 11h.01\" /><path d=\"M8 16h.01\" />","layout-dashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\" /><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\" /><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\" />","hourglass":"<path d=\"M5 22h14\" /><path d=\"M5 2h14\" /><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\" /><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\" />","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /><path d=\"M3 3v5h5\" /><path d=\"M12 7v5l4 2\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" /><path d=\"M18 17V9\" /><path d=\"M13 17V5\" /><path d=\"M8 17v-3\" />","log-out":"<path d=\"m16 17 5-5-5-5\" /><path d=\"M21 12H9\" /><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\" />","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /><path d=\"M21 3v5h-5\" /><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /><path d=\"M8 16H3v5\" />","search":"<path d=\"m21 21-4.34-4.34\" /><circle cx=\"11\" cy=\"11\" r=\"8\" />","sliders-horizontal":"<path d=\"M10 5H3\" /><path d=\"M12 19H3\" /><path d=\"M14 3v4\" /><path d=\"M16 17v4\" /><path d=\"M21 12h-9\" /><path d=\"M21 19h-5\" /><path d=\"M21 5h-7\" /><path d=\"M8 10v4\" /><path d=\"M8 12H3\" />","download":"<path d=\"M12 15V3\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /><path d=\"m7 10 5 5 5-5\" />","x":"<path d=\"M18 6 6 18\" /><path d=\"m6 6 12 12\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\" /><circle cx=\"12\" cy=\"12\" r=\"3\" />","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\" /><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\" /><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\" /><path d=\"m2 2 20 20\" />","paperclip":"<path d=\"m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551\" />","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"M10 9H8\" /><path d=\"M16 13H8\" /><path d=\"M16 17H8\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" /><circle cx=\"9\" cy=\"9\" r=\"2\" /><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /><path d=\"M12 9v4\" /><path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 16v-4\" /><path d=\"M12 8h.01\" />","send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\" /><path d=\"m21.854 2.147-10.94 10.939\" />","user":"<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" />","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /><path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\" /><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\" />","cloud-off":"<path d=\"M10.94 5.274A7 7 0 0 1 15.71 10h1.79a4.5 4.5 0 0 1 4.222 6.057\" /><path d=\"M18.796 18.81A4.5 4.5 0 0 1 17.5 19H9A7 7 0 0 1 5.79 5.78\" /><path d=\"m2 2 20 20\" />","upload":"<path d=\"M12 3v12\" /><path d=\"m17 8-5-5-5 5\" /><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />","bus":"<path d=\"M8 6v6\" /><path d=\"M15 6v6\" /><path d=\"M2 12h19.6\" /><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\" /><circle cx=\"7\" cy=\"18\" r=\"2\" /><path d=\"M9 18h5\" /><circle cx=\"16\" cy=\"18\" r=\"2\" />","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"12\" cy=\"12\" r=\"10\" />","snowflake":"<path d=\"m10 20-1.25-2.5L6 18\" /><path d=\"M10 4 8.75 6.5 6 6\" /><path d=\"m14 20 1.25-2.5L18 18\" /><path d=\"m14 4 1.25 2.5L18 6\" /><path d=\"m17 21-3-6h-4\" /><path d=\"m17 3-3 6 1.5 3\" /><path d=\"M2 12h6.5L10 9\" /><path d=\"m20 10-1.5 2 1.5 2\" /><path d=\"M22 12h-6.5L14 15\" /><path d=\"m4 10 1.5 2L4 14\" /><path d=\"m7 21 3-6-1.5-3\" /><path d=\"m7 3 3 6h4\" />","fuel":"<path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" /><path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" /><path d=\"M2 21h13\" /><path d=\"M3 9h11\" />","monitor":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\" /><line x1=\"8\" x2=\"16\" y1=\"21\" y2=\"21\" /><line x1=\"12\" x2=\"12\" y1=\"17\" y2=\"21\" />","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M8 12h8\" /><path d=\"M12 8v8\" />","cog":"<path d=\"M11 10.27 7 3.34\" /><path d=\"m11 13.73-4 6.93\" /><path d=\"M12 22v-2\" /><path d=\"M12 2v2\" /><path d=\"M14 12h8\" /><path d=\"m17 20.66-1-1.73\" /><path d=\"m17 3.34-1 1.73\" /><path d=\"M2 12h2\" /><path d=\"m20.66 17-1.73-1\" /><path d=\"m20.66 7-1.73 1\" /><path d=\"m3.34 17 1.73-1\" /><path d=\"m3.34 7 1.73 1\" /><circle cx=\"12\" cy=\"12\" r=\"2\" /><circle cx=\"12\" cy=\"12\" r=\"8\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" /><circle cx=\"12\" cy=\"10\" r=\"3\" />","calendar":"<path d=\"M8 2v3\" /><path d=\"M16 2v3\" /><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /><path d=\"M3 9h18\" />","clock":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M12 6v6l4 2\" />","users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /><path d=\"M16 3.128a4 4 0 0 1 0 7.744\" /><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\" /><circle cx=\"9\" cy=\"7\" r=\"4\" />","repeat":"<path d=\"m17 2 4 4-4 4\" /><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /><path d=\"m7 22-4-4 4-4\" /><path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />","truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\" /><path d=\"M15 18H9\" /><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\" /><circle cx=\"17\" cy=\"18\" r=\"2\" /><circle cx=\"7\" cy=\"18\" r=\"2\" />","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m16 9-5.5 5.5L8 12\" />","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" /><path d=\"m15 5 4 4\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" /><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" /><path d=\"M10 12h4\" />","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\" /><path d=\"m16 9-5.5 5.5L8 12\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" /><path d=\"m9 12 2 2 4-4\" />","id-card":"<path d=\"M13 19a4 4 0 00-8 0\" /><path d=\"M16 10h2\" /><path d=\"M16 14h2\" /><circle cx=\"9\" cy=\"12\" r=\"3\" /><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\" />","route":"<circle cx=\"6\" cy=\"19\" r=\"3\" /><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\" /><circle cx=\"18\" cy=\"5\" r=\"3\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\" /><path d=\"M12 17h.01\" />","sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /><path d=\"M20 2v4\" /><path d=\"M22 4h-4\" /><circle cx=\"4\" cy=\"20\" r=\"2\" />","car-front":"<path d=\"m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8\" /><path d=\"M7 14h.01\" /><path d=\"M17 14h.01\" /><rect width=\"18\" height=\"8\" x=\"3\" y=\"10\" rx=\"2\" /><path d=\"M5 18v2\" /><path d=\"M19 18v2\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" /><circle cx=\"19\" cy=\"12\" r=\"1\" /><circle cx=\"5\" cy=\"12\" r=\"1\" />","arrow-right":"<path d=\"M5 12h14\" /><path d=\"m12 5 7 7-7 7\" />","circle-x":"<circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"m15 9-6 6\" /><path d=\"m9 9 6 6\" />","file-check":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" /><path d=\"M14 2v5a1 1 0 0 0 1 1h5\" /><path d=\"m9 15 2 2 4-4\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /><circle cx=\"12\" cy=\"14\" r=\"8\" />","party-popper":"<path d=\"M5.8 11.3 2 22l10.7-3.79\" /><path d=\"M4 3h.01\" /><path d=\"M22 8h.01\" /><path d=\"M15 2h.01\" /><path d=\"M22 20h.01\" /><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\" /><path d=\"m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17\" /><path d=\"m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7\" /><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\" />","inbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\" /><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\" />","trash-2":"<path d=\"M10 11v6\" /><path d=\"M14 11v6\" /><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\" /><path d=\"M3 6h18\" /><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\" /><path d=\"M3 5V19A9 3 0 0 0 21 19V5\" /><path d=\"M3 12A9 3 0 0 0 21 12\" />","list-plus":"<path d=\"M16 5H3\" /><path d=\"M11 12H3\" /><path d=\"M16 19H3\" /><path d=\"M18 9v6\" /><path d=\"M21 12h-6\" />","undo-2":"<path d=\"M9 14 4 9l5-5\" /><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\" />","circle":"<circle cx=\"12\" cy=\"12\" r=\"10\" />","mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" /><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />","clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" />","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\" /><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\" /><path d=\"M21 12h1\" /><path d=\"M18.5 4.5 18 5\" /><path d=\"M2 12h1\" /><path d=\"M12 2v1\" /><path d=\"m4.929 4.929.707.707\" /><path d=\"M12 12v6\" />","gauge":"<path d=\"m12 14 4-4\" /><path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","hard-hat":"<path d=\"M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5\" /><path d=\"M14 6a6 6 0 0 1 6 6v3\" /><path d=\"M4 15v-3a6 6 0 0 1 6-6\" /><rect x=\"2\" y=\"15\" width=\"20\" height=\"4\" rx=\"1\" />","construction":"<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" /><path d=\"M17 14v7\" /><path d=\"M7 14v7\" /><path d=\"M17 3v3\" /><path d=\"M7 3v3\" /><path d=\"M10 14 2.3 6.3\" /><path d=\"m14 6 7.7 7.7\" /><path d=\"m8 6 8 8\" />"};
 function ic(name, size, cls) {
   const s = size || 20;
   return `<svg class="ic${cls ? ' ' + cls : ''}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -899,8 +1135,8 @@ const state = {
   wiz: null, success: null, sheet: null, modal: null,
   picker: null, loadingData: false, outbox: [], draftInfo: null, loginError: '', loginBusy: false, passError: '', passBusy: false, busy: false,
   qa: {
-    view: 'dashboard', detail: null, showFilters: false, limit: 100,
-    f: { q: '', from: '', to: '', status: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '' },
+    view: 'inicio', detail: null, showFilters: false, limit: 100,
+    f: { q: '', aba: 'fazer', from: '', to: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '' },
     cad: { tab: 'veiculos', q: '', draft: '' }, cobOff: {}, cobNeg: '',
     rel: { from: '', to: '' }, ind: { rows: null, loading: false, erro: '', ano: '', filial: '', metrica: 'tot', em: '' }, drafts: { socorro: '', obs: '', correcao: '' }, draftFor: null
   }
@@ -930,6 +1166,29 @@ function lsGet(k, def) { try { const v = localStorage.getItem(k); return v === n
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function yn(v) { return v === 'sim' ? 'Sim' : v === 'nao' ? 'Não' : '—'; }
+/* ---- classificação do problema: ícone + cor suave por tipo (motivo + palavras da descrição) ---- */
+const TIPOS = [
+  ['pneu', 'circle-dot', 'Pneu', /pneu|furou|furado|estoura|calibr|roda\b|estepe/],
+  ['freio', 'octagon-alert', 'Freio', /freio|pastilha|lona|abs\b/],
+  ['eletrica', 'zap', 'Elétrica / bateria', /bateria|eletric|partida|alternador|fus[ií]vel|lampada|farol|luz\b|chave geral|painel apag/],
+  ['ar', 'snowflake', 'Ar-condicionado', /ar.?condicion|climatiz|\bar\b.*(frio|quebr|nao gela)/],
+  ['porta', 'door-open', 'Porta / acessibilidade', /porta|elevador|plataforma|cadeirante|rampa|catraca|vidro|janela/],
+  ['comb', 'fuel', 'Combustível', /combust|abastec|diesel|arla|tanque|sem gasolina|acabou.*(diesel|combust)/],
+  ['mec', 'cog', 'Motor / mecânica', /motor|superaquec|temperatura|[oó]leo|cambio|c[aâ]mbio|embreagem|transmiss|turbo|vazamento|radiador|correia|mangueira|pane/],
+  ['susp', 'gauge', 'Direção / suspensão', /dire[cç][aã]o|suspens|mola|amortecedor|balan[cç]a|barra/],
+  ['equip', 'cpu', 'Equipamento de bordo', /validador|camera|c[aâ]mera|tablet|rastread|wi.?fi|som\b|painel eletr|bilhet|cobrador/],
+  ['acid', 'triangle-alert', 'Acidente', /acident|colis|batida|bateu|abalro|atropel/],
+  ['log', 'truck', 'Logística', /logistic|escala|falta de motorista|sem motorista|atraso na sa/]
+];
+const TIPO_MOTIVO = { 'Falha do equipamento': ['equip', 'wrench', 'Falha do equipamento'], 'Logística do transportes': ['log', 'truck', 'Logística'], 'Acidente': ['acid', 'triangle-alert', 'Acidente'], 'Abastecimento': ['comb', 'fuel', 'Abastecimento'] };
+function tipoDe(o) {
+  const txt = normTxt(String(o.descricao_motivo || '') + ' ' + String(o.motivo || '')).replace(/\s+/g, ' ');
+  if (o.motivo !== 'Acidente') for (const t of TIPOS) if (t[0] !== 'acid' && t[3].test(txt)) return t;
+  const m = TIPO_MOTIVO[o.motivo]; if (m) return [m[0], m[1], m[2]];
+  for (const t of TIPOS) if (t[3].test(txt)) return t;
+  return ['outro', 'circle-help', o.motivo || 'Outro'];
+}
+function tipoChip(o, size) { const t = tipoDe(o); return `<span class="tp t-${t[0]}" title="${esc(t[2])}">${ic(t[1], size || 16)}</span>`; }
 function motivoIcon(v, size) { const m = MOTIVOS.find(x => x.v === v); return ic(m ? m.i : 'circle-help', size || 20); }
 function statusLabel(s, qa) { const m = STATUS[s]; return m ? (qa ? m.qa : m.colab) : s; }
 function perfil() { return state.user ? state.user.perfil : ''; }
@@ -966,6 +1225,7 @@ function loadCache() {
 const FLOW = [
   { id: 'veic_mot', sec: 'Identificação', type: 'fields', title: 'Qual é o veículo e quem estava dirigindo?', sub: 'Escolha o veículo na lista e digite o nome do motorista.',
     fields: [
+      { k: 'registrado_por', label: 'Quem está registrando', kind: 'text', ph: 'Seu nome' },
       { k: 'veiculo', label: 'Veículo', kind: 'combo', list: 'veiculos', novo: true, ph: 'Ex.: 1234' },
       { k: 'motorista', label: 'Motorista', kind: 'text', ph: 'Nome do motorista' }] },
   { id: 'linha', sec: 'Identificação', type: 'fields', title: 'Em qual linha?',
@@ -1013,7 +1273,7 @@ const FLOW = [
   { id: 'review', sec: 'Fechamento', type: 'review', title: 'Confira sua ocorrência', sub: 'Se estiver tudo certo, é só enviar.' }
 ];
 
-const FORM_KEYS = ['data', 'hora', 'veiculo', 'setor', 'linha', 'motorista', 'cidade', 'bairro', 'local_especifico',
+const FORM_KEYS = ['data', 'hora', 'veiculo', 'setor', 'linha', 'motorista', 'cidade', 'bairro', 'local_especifico', 'registrado_por',
   'possui_passageiros', 'houve_baldeio', 'houve_impacto_horario', 'tipo_impacto', 'descricao_impacto',
   'houve_substituicao', 'substituicao_fora_ponto_apoio', 'local_substituicao', 'detalhamento_substituicao',
   'veiculo_substituto', 'motorista_substituto', 'manutencao_acionada', 'manutencao_deslocou',
@@ -1024,6 +1284,7 @@ function blankData() {
   d.data = todayISO(); d.hora = nowHM();
   d.setor = (state.user && state.user.filial) || '';   // setor = filial
   d.cidade = lsGet('univale_last_cidade', '') || '';
+  d.registrado_por = lsGet('univale_last_quem', '') || '';
   return d;
 }
 function screenKeys(s) { return s.type === 'fields' ? s.fields.map(f => f.k) : s.type === 'obs' ? ['observacoes'] : s.k ? [s.k] : []; }
@@ -1163,15 +1424,15 @@ function renderLogin() {
       <div class="auth-logo">${LOGO}</div>
       <p class="auth-kicker">${ic('wrench', 15)} Central de ocorrências da frota</p>
       <h1>Registro de Ocorrências</h1>
-      <p class="muted">Entre com sua matrícula e sua senha.</p>
-      <label class="lbl" for="lg-m">Matrícula</label>
-      <input id="lg-m" class="inp" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(last)}" placeholder="Sua matrícula" />
+      <p class="muted">Entre com o usuário da sua filial e a senha.</p>
+      <label class="lbl" for="lg-m">Usuário</label>
+      <input id="lg-m" class="inp" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(last)}" placeholder="Usuário da filial" />
       <label class="lbl" for="lg-p">Senha</label>
       <div class="pin-wrap"><input id="lg-p" class="inp" type="password" autocomplete="current-password" placeholder="Sua senha" />
         <button type="button" class="eye" data-action="togglePin" data-for="lg-p" aria-label="Mostrar senha">${ic('eye', 20)}</button></div>
       ${state.loginError ? `<div class="alert err" role="alert">${esc(state.loginError)}</div>` : ''}
       <button class="btn btn-primary btn-lg btn-block" data-action="login" ${state.loginBusy ? 'disabled' : ''}>${state.loginBusy ? '<span class="spinner sm"></span> Entrando…' : 'Entrar'}</button>
-      <p class="tiny muted center">Primeiro acesso? Digite sua matrícula também no campo senha. Em seguida você cria uma nova senha.</p>
+      <p class="tiny muted center">Primeiro acesso? Digite o usuário também no campo senha. Em seguida você cria uma nova senha.</p>
       <p class="tiny muted center">Esqueceu a senha? Procure a Qualidade para redefinir.</p>
     </section></main>`;
 }
@@ -1208,7 +1469,7 @@ function cside(active) {
     <button class="btn btn-primary btn-block cside-cta" data-action="novaOcorrencia">${ic('plus', 20)} Nova ocorrência</button>
     <nav>${item('home', 'house', 'Início', 'goHome')}${item('minhas', 'clipboard-list', 'Minhas ocorrências', 'goMinhas')}</nav>
     <div class="qa-user"><span class="avatar-sm">${esc(initials(state.user.nome))}</span><div><b>${esc(state.user.nome)}</b><small>${state.user.filial ? 'Filial ' + esc(state.user.filial) : 'Matrícula ' + esc(state.user.matricula)}</small></div>
-    <button class="icon-btn" data-action="logout" title="Sair" aria-label="Sair">${ic('log-out', 16)}</button></div></aside>`;
+    ${temaBtn()}<button class="icon-btn" data-action="logout" title="Sair" aria-label="Sair">${ic('log-out', 16)}</button></div></aside>`;
 }
 function tabbar(active) {
   return `<nav class="tabbar" aria-label="Navegação">
@@ -1217,15 +1478,18 @@ function tabbar(active) {
     <button class="tab ${active === 'minhas' ? 'on' : ''}" data-action="goMinhas"><span class="ti">${ic('clipboard-list', 22)}</span>Minhas</button>
   </nav>`;
 }
+function temaBtn() { const d = document.documentElement.dataset.tema === 'dark'; return `<button class="icon-btn" data-action="tema" title="${d ? 'Tema claro' : 'Tema escuro'}" aria-label="Alternar tema">${ic(d ? 'sun' : 'moon', 18)}</button>`; }
+function aplicaTema(t) { document.documentElement.dataset.tema = t === 'dark' ? 'dark' : 'light'; try { localStorage.setItem('univale_tema', t === 'dark' ? 'dark' : 'light'); } catch (e) {} }
+try { aplicaTema(localStorage.getItem('univale_tema') || 'light'); } catch (e) {}
 function topbar() {
   return `<header class="topbar">${LOGO}
-    <button class="avatar-btn" data-action="openPerfil" aria-label="Perfil e sair">${esc(initials(state.user.nome))}</button></header>`;
+    <span class="tb-r">${temaBtn()}<button class="avatar-btn" data-action="openPerfil" aria-label="Perfil e sair">${esc(initials(state.user.nome))}</button></span></header>`;
 }
 const SHORT = { aguardando_manutencao: 'Aguardando', correcao_solicitada: 'Corrigir', aguardando_lancamento: 'Em andamento', aguardando_qualidade: 'Em andamento', encerrada: 'Finalizada' };
 function pillShort(s) { const m = STATUS[s] || { tone: 'gray' }; return `<span class="pill tone-${m.tone}"><i></i>${esc(SHORT[s] || s)}</span>`; }
 function occItem(o) {
   return `<button class="occ" data-action="openSheet" data-id="${esc(o.protocolo)}">
-    <span class="occ-ic">${motivoIcon(o.motivo, 22)}</span>
+    <span class="occ-ic">${tipoChip(o, 22)}</span>
     <span class="occ-main"><b>${esc(o.protocolo)}</b><small>Veículo ${esc(o.veiculo)} · ${fmtDate(o.data)} ${esc(o.hora)}</small></span>
     ${pillShort(o.status)}</button>`;
 }
@@ -1255,12 +1519,9 @@ function renderHome() {
           <p class="muted">Registre o ocorrido em poucos toques. Só perguntamos o que é necessário.</p>
           <button class="btn btn-primary btn-lg" data-action="novaOcorrencia">${ic('plus', 22)} Nova ocorrência</button>
         </section>
-        <section class="tiles">
-          <div class="tile"><span class="t-ic">${ic('hourglass', 20)}</span><b>${andamento}</b><span>Em andamento</span></div>
-          <div class="tile ${corrigir.length ? 'alert' : ''}"><span class="t-ic">${ic('pencil', 20)}</span><b>${corrigir.length}</b><span>Para corrigir</span></div>
-          <div class="tile"><span class="t-ic">${ic('circle-check', 20)}</span><b>${ok}</b><span>Concluídas</span></div>
-        </section>
+
       </div>
+      ${mine.length ? panorama(mine, { ro: true }) : ''}
       <h2 class="sec-title">Últimas ocorrências <button class="link" data-action="goMinhas">Ver todas</button></h2>
       <div class="list">${ob.map(outboxItem).join('')}${mine.slice(0, 6).map(occItem).join('') || (ob.length ? '' : state.loadingData ? '<div class="skel"></div><div class="skel"></div><div class="skel"></div>' : emptyBox('inbox', 'Você ainda não registrou nenhuma ocorrência.'))}</div>
     </main>${tabbar('home')}</div></div>`;
@@ -1403,7 +1664,7 @@ function trackSteps(o) {
   return fim ? passos.map(x => Object.assign(x, { st: 'done' })) : passos;
 }
 function trackerHtml(o) {
-  return `<ol class="etapas" aria-label="Andamento da ocorrência">${trackSteps(o).map(x => `<li class="${x.st}"><span>${ic(x.st === 'done' ? 'check' : x.st === 'warn' ? 'triangle-alert' : x.i, 18)}</span><b>${x.n}</b></li>`).join('')}</ol>`;
+  return `<ol class="etp" aria-label="Andamento da ocorrência">${trackSteps(o).map(x => `<li class="${x.st}"><span>${ic(x.st === 'done' ? 'check' : x.st === 'warn' ? 'triangle-alert' : x.i, 18)}</span><b>${x.n}</b></li>`).join('')}</ol>`;
 }
 function sheetHtml() {
   const o = findOcc(state.sheet); if (!o) return '';
@@ -1424,7 +1685,7 @@ function sheetHtml() {
 function perfilHtml() {
   return `<div data-ov="perfil" class="scrim center-modal" data-action="closeOverlay" data-self="1"><div class="modal">
     <div class="avatar-lg">${esc(initials(state.user.nome))}</div><h2>${esc(state.user.nome)}</h2>
-    <p class="muted">Matrícula ${esc(state.user.matricula)} · ${ROLE_LABEL[state.user.perfil] || 'Colaborador'}</p>
+    <p class="muted">Usuário ${esc(state.user.matricula)} · ${ROLE_LABEL[state.user.perfil] || 'Colaborador'}</p>
     <div class="stack"><button class="btn btn-ghost btn-block" data-action="refreshNow">Atualizar dados</button>
     <button class="btn btn-danger btn-block" data-action="logout">Sair</button><button class="btn btn-text btn-block" data-action="closeOverlay">Fechar</button></div></div></div>`;
 }
@@ -1599,6 +1860,7 @@ async function submitWizard() {
     return;
   }
   const client_id = uuid();
+  if (dados.registrado_por) lsSet('univale_last_quem', String(dados.registrado_por).trim());
   const r = await API.call('criar', { dados, anexos, client_id });
   if (r.ok) {
     lsSet('univale_last_cidade', dados.cidade);
@@ -1672,7 +1934,7 @@ const ACTIONS = {
     if (state.loginBusy) return;
     const m = (document.getElementById('lg-m') || {}).value || '', p = (document.getElementById('lg-p') || {}).value || '';
     state.loginMat = m.trim();   // não perde a matrícula digitada se errar a senha
-    if (!m.trim() || !p.trim()) { state.loginError = 'Informe matrícula e senha.'; return render(); }
+    if (!m.trim() || !p.trim()) { state.loginError = 'Informe usuário e senha.'; return render(); }
     state.loginBusy = true; state.loginError = ''; render();
     const r = await API.call('login', { matricula: m.trim(), senha: p.trim() });
     state.loginBusy = false;
@@ -1690,7 +1952,7 @@ const ACTIONS = {
     const fail = m => { state.passError = m; render(); };
     if (a.length < 6) return fail('A senha precisa ter pelo menos 6 caracteres.');
     if (a !== b) return fail('As duas senhas não são iguais.');
-    if (a.toLowerCase() === String(state.user.matricula).toLowerCase()) return fail('A nova senha não pode ser igual à matrícula.');
+    if (a.toLowerCase() === String(state.user.matricula).toLowerCase()) return fail('A nova senha não pode ser igual ao usuário.');
     state.passBusy = true; state.passError = ''; render();
     const r = await API.call('definirSenha', { nova: a });
     state.passBusy = false;
@@ -1699,6 +1961,7 @@ const ACTIONS = {
     enterApp(r.data);
   },
   logout() { doLogout(); },
+  tema() { aplicaTema(document.documentElement.dataset.tema === 'dark' ? 'light' : 'dark'); render(); },
   goHome() { state.route = 'home'; state.sheet = null; state.modal = null; refreshDraftInfo(); render(); },
   goMinhas() { state.route = 'minhas'; state.sheet = null; state.modal = null; render(); sync(true); },
   setMinhasFiltro(ds) { state.minhasFiltro = ds.v; render(); },
@@ -1718,7 +1981,7 @@ const ACTIONS = {
   openSheetAfter(ds) { state.route = 'minhas'; state.sheet = ds.id; render(); },
   fixOcc(ds) {
     const o = findOcc(ds.id); if (!o) return;
-    const data = {}; FORM_KEYS.forEach(k => { data[k] = o[k] || ''; });
+    const data = {}; FORM_KEYS.forEach(k => { data[k] = o[k] || ''; }); data.registrado_por = o.criado_por || lsGet('univale_last_quem', '') || '';
     startWizard({ data, current: 'veic_mot', editing: o.protocolo, anexosExistentes: o.anexos || [] });
     state.wiz.returnToReview = false;
   },
@@ -1737,7 +2000,7 @@ const ACTIONS = {
 
 function enterApp(data) {
   applySession(data); loadOutbox(); state.boot = 'app'; state.route = 'home';
-  state.qa.view = state.user.perfil === 'manutencao' ? 'pendencias' : 'dashboard'; state.qa.filaTab = ''; state.qa.filaQ = ''; render(); startPolling(); flushOutbox();
+  state.qa.view = 'ocorrencias'; state.qa.f = qaEmptyFilters(); render(); startPolling(); flushOutbox();
 }
 
 function doLogout(msg) {
@@ -1746,7 +2009,7 @@ function doLogout(msg) {
   API.Auth.clear();
   state.user = null; state.occs = []; state.wiz = null; state.sheet = null; state.modal = null; state.success = null;
   state.route = 'home'; state.boot = 'login'; state.loginError = typeof msg === 'string' ? msg : '';
-  state.qa.detail = null; state.qa.view = 'dashboard';
+  state.qa.detail = null; state.qa.view = 'ocorrencias';
   render();
 }
 
@@ -1824,10 +2087,9 @@ document.addEventListener('DOMContentLoaded', init);
 
 function qaNavItems() {
   const q = perfil() === 'qualidade';
-  const nav = q ? [['dashboard', 'gauge', 'Painel']] : [];
-  nav.push(['pendencias', 'wrench', 'Fila de trabalho'], ['ocorrencias', 'clipboard-list', 'Ocorrências']);
+  const nav = [['inicio', 'house', 'Início'], ['ocorrencias', 'clipboard-list', 'Ocorrências']];
   if (q) nav.push(['cobranca', 'siren', 'Cobrança']);
-  nav.push(['historico', 'history', 'Histórico'], ['indicadores', 'trending-up', 'Indicadores'], ['relatorios', 'chart-column', 'Relatórios']);
+  nav.push(['indicadores', 'trending-up', 'Indicadores']);
   if (q) nav.push(['cadastros', 'database', 'Cadastros']);
   return nav;
 }
@@ -1839,13 +2101,14 @@ function inQueue(o, p) {
 }
 function oldestFirst(list) { return list.slice().sort((a, b) => String(a.criado_em).localeCompare(String(b.criado_em))); }
 function myQueue() { return oldestFirst(state.occs.filter(o => inQueue(o, perfil()))); }
-const QA_TITLES = { dashboard: 'Painel', ocorrencias: 'Todas as ocorrências', pendencias: 'Fila de trabalho', cobranca: 'Cobrança da Manutenção', historico: 'Histórico', indicadores: 'Indicadores', relatorios: 'Relatórios', cadastros: 'Cadastros' };
+const QA_TITLES = { inicio: 'Início', ocorrencias: 'Ocorrências', cobranca: 'Cobrança da Manutenção', historico: 'Histórico', indicadores: 'Indicadores', cadastros: 'Cadastros' };
 
-function qaEmptyFilters() { return { q: '', from: '', to: '', status: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '' }; }
+function qaEmptyFilters() { return { q: '', aba: 'fazer', from: '', to: '', setor: '', linha: '', motivo: '', impacto: '', subst: '', filial: '', ver: '', veic: '', st: '', tipo: '', late: '' }; }
 
 /* ------------------------- Filtros ------------------------- */
 function qaFilter(list, f) {
   const q = (f.q || '').trim().toLowerCase();
+  const abaFn = (!q && f.aba) ? (qaAbaDefs().find(a => a[0] === f.aba) || [])[2] : null;   // buscando, procura em todas as abas
   return list.filter(o => {
     if (q) {
       const hay = [o.protocolo, o.veiculo, o.motorista, o.numero_socorro, o.linha, o.bairro, o.cidade, o.local_especifico, o.criado_por, o.matricula_criador, o.filial].join(' ').toLowerCase();
@@ -1853,20 +2116,24 @@ function qaFilter(list, f) {
     }
     if (f.from && o.data < f.from) return false;
     if (f.to && o.data > f.to) return false;
-    if (f.status === 'concluidas') { if (!CONCLUIDAS.includes(o.status)) return false; }
-    else if (f.status === 'todas') { /* tudo */ }
-    else if (f.status) { if (o.status !== f.status) return false; }
-    else if (!q && o.status === 'encerrada') return false; /* padrão: só em aberto */
+    if (abaFn && !abaFn(o)) return false;
     if (f.filial && o.filial !== f.filial) return false;
     if (f.setor && o.setor !== f.setor) return false;
     if (f.linha && o.linha !== f.linha) return false;
     if (f.motivo && o.motivo !== f.motivo) return false;
     if (f.impacto && o.houve_impacto_horario !== f.impacto) return false;
     if (f.subst && o.houve_substituicao !== f.subst) return false;
+    if (f.ver === 'sim' && !(o.status === 'encerrada' && o.veredito === 'sim')) return false;
+    if (f.ver === 'nao' && !(o.status === 'encerrada' && o.veredito !== 'sim')) return false;
+    if (f.ver === 'aberto' && o.status === 'encerrada') return false;
+    if (f.veic && normVeic(o.veiculo) !== f.veic) return false;
+    if (f.st && o.status !== f.st) return false;
+    if (f.tipo && tipoDe(o)[0] !== f.tipo) return false;
+    if (f.late && !(o.status !== 'encerrada' && idadeClasse(o) === 'late')) return false;
     return true;
   });
 }
-function qaActiveFilterCount() { const f = state.qa.f; return Object.keys(f).filter(k => k !== 'q' && f[k]).length; }
+function qaActiveFilterCount() { const f = state.qa.f; return Object.keys(f).filter(k => k !== 'q' && k !== 'aba' && k !== 'filial' && k !== 'ver' && k !== 'veic' && k !== 'st' && k !== 'tipo' && k !== 'late' && f[k]).length; }
 function uniqueSorted(arr) { return Array.from(new Set(arr.filter(Boolean))).sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })); }
 
 /* ------------------------- Componentes ------------------------- */
@@ -1889,7 +2156,7 @@ function qaTable(list, opts) {
   const cols = [
     ['c-veic', 'Veículo', true, o => `<td class="c-veic" data-l="Veículo"><b class="veic">${esc(o.veiculo)}</b><small class="mono">${esc(o.protocolo)} · ${fmtDate(o.data)} ${esc(o.hora)}</small></td>`],
     ['c-fil', 'Filial · quem registrou', true, o => `<td class="c-fil" data-l="Filial"><b>${esc(o.filial || '—')}</b><small class="who">${ic('user', 12)} ${esc(o.criado_por || '—')}${o.matricula_criador ? ' · ' + esc(o.matricula_criador) : ''}</small></td>`],
-    ['c-mot', 'O que aconteceu', true, o => `<td class="c-mot" data-l="Motivo"><span class="mi">${motivoIcon(o.motivo, 16)}</span> <b>${esc(o.motivo)}</b><small class="desc">${esc(o.descricao_motivo || '')}</small></td>`],
+    ['c-mot', 'O que aconteceu', true, o => `<td class="c-mot" data-l="Motivo">${tipoChip(o, 16)} <b>${esc(o.motivo)}</b><small class="desc">${esc(o.descricao_motivo || '')}</small></td>`],
     ['c-sin c-apoio', 'Sinais', !opts.compact, o => `<td class="c-sin c-apoio" data-l="Sinais">${sinaisCob(o).map(x => `<i class="sig ${x[1]}">${esc(x[0])}</i>`).join('')}</td>`],
     ['c-fluig c-apoio', 'Nº Fluig', !opts.compact && !opts.queue, o => `<td class="c-fluig c-apoio mono" data-l="Nº Fluig">${o.numero_socorro ? esc(o.numero_socorro) : '<span class="dash">—</span>'}</td>`],
     ['c-age', 'Há', true, o => `<td class="c-age" data-l="Há"><span class="age ${idadeClasse(o)}">${ago(o.criado_em)}</span></td>`],
@@ -1915,30 +2182,6 @@ function eventItem(e) {
 
 /* ------------------------- Telas ------------------------- */
 function cobrancaLista() { return oldestFirst(state.occs.filter(o => o.cobravel)); }
-function qaDashboard() {
-  const all = state.occs, p = perfil(); const c = s => all.filter(o => o.status === s).length;
-  const kpi = (label, n, s, cls) => `<button class="kpi ${cls || ''}" data-action="qaKpi" data-s="${s}"><b>${n}</b><span>${label}</span></button>`;
-  const mine = myQueue(), cobr = cobrancaLista();
-  const outras = oldestFirst(all.filter(o => o.status !== 'encerrada' && !inQueue(o, p)));
-  const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  const recentes = all.filter(o => o.data >= since);
-  return `<div class="kpis">${kpi('Aguardando Manutenção', c('aguardando_manutencao'), 'aguardando_manutencao', 'amber')}${kpi('Aguardando lançamento', c('aguardando_lancamento'), 'aguardando_lancamento', 'blue')}
-    ${kpi('Correção solicitada', c('correcao_solicitada'), 'correcao_solicitada', 'orange')}${kpi('Aguardando Qualidade', c('aguardando_qualidade'), 'aguardando_qualidade', 'teal')}
-    ${kpi('Finalizadas', c('encerrada'), 'encerrada', 'green')}${kpi('Total', all.length, '', 'total')}</div>
-    <div class="grid2"><div class="col">
-      ${p === 'qualidade' ? `<section class="panel"><header><h2>Para cobrar a Manutenção <small>parece socorro, sem lançamento</small></h2><span class="count ${cobr.length ? 'alert' : ''}">${cobr.length}</span></header>
-        ${qaTable(cobr.slice(0, 5), { compact: true, empty: 'Nada para cobrar no momento.' })}
-        ${cobr.length > 5 ? `<footer><button class="link" data-action="qaNav" data-v="cobranca">Ver as ${cobr.length} ocorrências</button></footer>` : ''}</section>` : ''}
-      <section class="panel"><header><h2>Minha fila <small>${ROLE_LABEL[p]}</small></h2><span class="count">${mine.length}</span></header>
-        ${qaTable(mine.slice(0, 6), { compact: true, empty: p === 'qualidade' ? 'Nada pronto para finalizar.' : 'Nada aguardando a sua equipe. Tudo em dia.' })}
-        ${mine.length > 6 ? `<footer><button class="link" data-action="qaNav" data-v="pendencias">Ver as ${mine.length} ocorrências</button></footer>` : ''}</section>
-      <section class="panel"><header><h2>Em andamento nas outras etapas</h2></header>${qaTable(outras.slice(0, 5), { compact: true, empty: 'Nenhuma outra ocorrência em andamento.' })}</section>
-    </div><div class="col">
-      <section class="panel"><header><h2>Motivos <small>últimos 30 dias</small></h2></header><div class="pad">${bars(countBy(recentes, o => o.motivo).slice(0, 8))}</div></section>
-      <section class="panel"><header><h2>Atividade recente</h2></header><ol class="events">${qaEvents(8).map(eventItem).join('') || '<div class="empty small"><span>—</span>Sem atividade.</div>'}</ol></section>
-    </div></div>`;
-}
-
 /** Cobrança: ocorrências que parecem socorro e a Manutenção ainda não lançou (mesma lista da aba "Cobrança Manutenção"). */
 async function enviarEmailCobranca(protocolos) {
   if (state.busy) return; state.busy = true; render();
@@ -1975,7 +2218,7 @@ function qaCobranca() {
   const linhas = lista.map(o => `<tr tabindex="0" role="button" data-action="qaOpen" data-id="${esc(o.protocolo)}">
     <td class="chk"><input type="checkbox" aria-label="Incluir ${esc(o.protocolo)}" data-action="qaCobToggle" data-id="${esc(o.protocolo)}" ${off[o.protocolo] ? '' : 'checked'}></td>
     <td data-l="Protocolo"><b class="mono">${esc(o.protocolo)}</b><small>${fmtDate(o.data)} ${esc(o.hora)}</small></td><td data-l="Filial">${esc(o.filial)}</td><td data-l="Veículo">${esc(o.veiculo)}</td>
-    <td data-l="Motivo"><span class="mi">${motivoIcon(o.motivo, 16)}</span> ${esc(o.motivo)}</td>
+    <td data-l="Motivo">${tipoChip(o, 16)} ${esc(o.motivo)}</td>
     <td data-l="Pendente"><span class="age ${Date.now() - new Date(o.criado_em) > 4 * 3600000 ? 'late' : ''}">${ago(o.criado_em)}</span></td>
     <td data-l="E-mail">${Number(o.cobrancas || 0) ? `${o.cobrancas}× · ${ago(o.cobrado_em)}` : '—'}</td>
     <td data-l="Status">${pill(o.status, true, o)}</td></tr>`).join('');
@@ -1992,66 +2235,156 @@ function qaCobranca() {
       : `<div class="empty"><span>${ic('circle-check', 32)}</span>Nada para cobrar. Tudo que parece socorro já foi lançado.</div>`}</section>`;
 }
 
+function qaAbaDefs() {
+  const p = perfil(), aberta = o => o.status !== 'encerrada', minha = o => aberta(o) && inQueue(o, p);
+  return [['fazer', 'Minha vez', minha], ['andamento', 'Em andamento', o => aberta(o) && !minha(o)], ['final', 'Finalizadas', o => !aberta(o)], ['todas', 'Todas', () => true]];
+}
+function stPill(o) {
+  if (o.status === 'encerrada') return o.veredito === 'sim' ? '<span class="st yes"><i></i>Foi socorro</span>' : '<span class="st no"><i></i>Não foi socorro</span>';
+  const t = aguardaRetorno(o) ? 'E-mail enviado' : o.status === 'correcao_solicitada' ? 'Correção pedida' : o.status === 'aguardando_manutencao' ? 'Aguardando Manutenção' : o.status === 'aguardando_lancamento' ? 'Aguardando lançamento' : 'Aguardando Qualidade';
+  return `<span class="st ${inQueue(o, perfil()) ? 'mine' : ''}"><i></i>${t}</span>`;
+}
+function ocTable(list, vazio) {
+  if (!list.length) return `<div class="empty"><span>${ic('inbox', 32)}</span>${vazio}</div>`;
+  const rows = list.map(o => {
+    const aberta = o.status !== 'encerrada', parece = aberta && o.cobravel;
+    return `<tr class="${o.protocolo === state.qa.detail ? 'sel' : ''} ${aberta && idadeClasse(o) === 'late' ? 'u-late' : ''}" tabindex="0" role="button" data-action="qaOpen" data-id="${esc(o.protocolo)}">
+      <td class="c-veic" data-l="Veículo"><b class="veic">${esc(o.veiculo)}</b><small class="mono">${fmtDate(o.data)} · ${esc(hhmm(o.hora))}</small></td>
+      <td class="c-fil c-apoio" data-l="Filial"><b>${esc(o.filial || '—')}</b><small class="who">${ic('user', 12)} ${esc(o.criado_por || '—')}${o.matricula_criador ? ' · ' + esc(o.matricula_criador) : ''}</small></td>
+      <td class="c-mot" data-l="Problema">${tipoChip(o, 16)} <b>${esc(o.motivo)}</b>${parece ? ' <em class="ps">parece socorro</em>' : ''}<small class="desc">${esc(o.descricao_motivo || '')}</small></td>
+      <td class="c-st" data-l="Situação">${stPill(o)}${!aberta && o.veredito === 'sim' && o.numero_socorro ? `<small class="sub">Fluig ${esc(o.numero_socorro)}</small>` : ''}</td>
+      <td class="c-age ${aberta ? '' : 'fin'}" data-l="Há"><span class="age ${aberta ? idadeClasse(o) : ''}">${aberta ? ago(o.criado_em) : fmtDate(o.data)}</span></td></tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table class="tbl wtbl oc"><thead><tr><th>Veículo</th><th class="c-apoio">Filial · quem registrou</th><th>Problema</th><th>Situação</th><th>Há</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
 function qaFiltersPanel() {
   const f = state.qa.f;
-  const sel = (key, label, opts) => `<label class="fl"><span>${label}</span><select data-filter="${key}"><option value="">${key === 'status' ? 'Em aberto (padrão)' : 'Todos'}</option>${opts.map(o => { const v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return `<option value="${esc(v)}" ${f[key] === v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select></label>`;
-  const setores = uniqueSorted([].concat(state.listas.setores || [], state.occs.map(o => o.setor)));
+  const sel = (key, label, opts) => `<label class="fl"><span>${label}</span><select data-filter="${key}"><option value="">Todos</option>${opts.map(o => { const v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o; return `<option value="${esc(v)}" ${f[key] === v ? 'selected' : ''}>${esc(t)}</option>`; }).join('')}</select></label>`;
   const linhas = uniqueSorted([].concat(state.listas.linhas || [], state.occs.map(o => o.linha)));
-  const statusOpts = [['todas', 'Todas (inclui finalizadas)']].concat(Object.keys(STATUS).map(k => [k, STATUS[k].qa]));
   return `<div class="filters"><label class="fl"><span>De</span><input type="date" data-filter="from" value="${esc(f.from)}"></label><label class="fl"><span>Até</span><input type="date" data-filter="to" value="${esc(f.to)}"></label>
-    ${perfil() === 'qualidade' ? sel('filial', 'Filial', uniqueSorted([].concat(state.listas.filiais || [], state.occs.map(o => o.filial)))) : ''}${sel('status', 'Status', statusOpts)}${sel('linha', 'Linha', linhas)}${sel('motivo', 'Motivo', MOTIVOS.map(m => m.v))}
+    ${sel('linha', 'Linha', linhas)}${sel('motivo', 'Motivo', MOTIVOS.map(m => m.v))}
     ${sel('impacto', 'Impacto no horário', [['sim', 'Sim'], ['nao', 'Não']])}${sel('subst', 'Substituição', [['sim', 'Sim'], ['nao', 'Não']])}
     <div class="fl end"><button class="btn btn-ghost btn-sm" data-action="qaClear">Limpar filtros</button></div></div>`;
 }
 function qaResults() {
-  const list = sortRecent(qaFilter(state.occs, state.qa.f)); const lim = state.qa.limit;
-  const f = state.qa.f, ocultas = (!f.status && !(f.q || '').trim()) ? state.occs.filter(o => o.status === 'encerrada').length : 0;
-  return `<div class="res-head"><b>${list.length}</b> ${list.length === 1 ? 'ocorrência' : 'ocorrências'}${f.status || (f.q || '').trim() ? '' : ' em aberto'}${ocultas ? ` <small class="muted">· ${ocultas} finalizadas ocultas — <a href="#" data-action="qaVerFinalizadas">ver finalizadas</a></small>` : ''}</div>${qaTable(list.slice(0, lim))}
+  const f = state.qa.f, q = (f.q || '').trim(), lim = state.qa.limit;
+  const todos = qaFilter(state.occs, f), list = (!q && f.aba === 'fazer') ? oldestFirst(todos) : sortRecent(todos);
+  const vazio = q ? 'Nenhuma ocorrência com essa busca.' : { fazer: 'Nada esperando por você. Tudo em dia.', andamento: 'Nenhuma ocorrência em andamento.', final: 'Nenhuma ocorrência finalizada.', todas: 'Nenhuma ocorrência encontrada.' }[f.aba];
+  return `<div class="res-head"><b>${list.length}</b> ${list.length === 1 ? 'ocorrência' : 'ocorrências'}${q ? ' <small class="muted">· buscando em todas as abas</small>' : ''}</div>${ocTable(list.slice(0, lim), vazio)}
     ${list.length > lim ? `<div class="more"><button class="btn btn-ghost" data-action="qaMore">Mostrar mais (${list.length - lim})</button></div>` : ''}`;
 }
+
+/* ------------------------- PANORAMA (tela inicial: tudo num olhar) ------------------------- */
+function ymKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+const ETAPAS = [
+  ['aguardando_manutencao', 'Manutenção avaliar', 'wrench'], ['aguardando_lancamento', 'Lançar no Fluig', 'send'],
+  ['aguardando_qualidade', 'Veredito da Qualidade', 'badge-check'], ['correcao_solicitada', 'Correção (Transportes)', 'pencil']];
+function panorama(list, opt) {
+  opt = opt || {}; const p = perfil(), now = new Date(), cur = ymKey(now);
+  const ant = ymKey(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+  const go = (f, v) => opt.ro ? '' : `data-action="inGo" data-f="${f}" data-v="${esc(v)}" role="button" tabindex="0"`;
+  const abertas = list.filter(o => o.status !== 'encerrada');
+  const dMes = list.filter(o => String(o.data).slice(0, 7) === cur), dAnt = list.filter(o => String(o.data).slice(0, 7) === ant);
+  const finMes = dMes.filter(o => o.status === 'encerrada'), socMes = finMes.filter(o => o.veredito === 'sim').length;
+  const pct = finMes.length ? Math.round(socMes / finMes.length * 100) : 0;
+  const atrasadas = abertas.filter(o => idadeClasse(o) === 'late');
+  const corte = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10), r90 = list.filter(o => String(o.data) >= corte);
+  const st = qaStats(r90.length ? r90 : list);
+  // 1) etapas do fluxo
+  const etapas = ETAPAS.filter(e => !(opt.ro && e[0] === 'correcao_solicitada' && false)).map(e => {
+    const n = abertas.filter(o => o.status === e[0]).length, minha = n && abertas.some(o => o.status === e[0] && inQueue(o, p));
+    return `<div class="et ${minha ? 'mine' : ''} ${n ? '' : 'zero'}" ${n ? go('st', e[0]) : ''}><span class="et-i">${ic(e[2], 18)}</span><b>${n}</b><small>${e[1]}</small>${minha ? '<em>sua vez</em>' : ''}</div>`;
+  }).join('<i class="et-ar">›</i>');
+  const fluxo = `<section class="pn pn-flow"><h3>Onde estão as ocorrências abertas <small>${abertas.length} no total</small></h3><div class="etp">${etapas}<i class="et-ar">›</i><div class="et ok" ${go('aba', 'final')}><span class="et-i">${ic('circle-check', 18)}</span><b>${finMes.length}</b><small>Finalizadas no mês</small></div></div></section>`;
+  // 2) KPIs do mês
+  const delta = dAnt.length ? Math.round((dMes.length - dAnt.length) / dAnt.length * 100) : null;
+  const kpis = `<section class="pn-kpis">
+    <div class="pk" ${go('aba', 'todas')}><span>Ocorrências no mês</span><b>${dMes.length}</b><small>${delta === null ? 'sem mês anterior' : (delta > 0 ? '▲ +' : delta < 0 ? '▼ ' : '■ ') + delta + '% vs mês anterior'}</small></div>
+    <div class="pk ring-k" ${go('ver', 'sim')}><div class="ring" style="--p:${pct}"><b>${finMes.length ? pct + '%' : '—'}</b></div><div><span>Foram socorro</span><small>${socMes} de ${finMes.length} avaliadas no mês</small></div></div>
+    <div class="pk ${atrasadas.length ? 'bad' : 'good'}" ${go('late', '1')}><span>Abertas há mais de 24h</span><b>${atrasadas.length}</b><small>${atrasadas.length ? 'precisam de atenção' : 'tudo em dia ✓'}</small></div>
+    <div class="pk"><span>Tempo até finalizar</span><b>${st.media}</b><small>média dos últimos 90 dias</small></div></section>`;
+  // 3) tendência 12 meses
+  const meses = []; for (let i = 11; i >= 0; i--) meses.push(ymKey(new Date(now.getFullYear(), now.getMonth() - i, 1)));
+  const serie = meses.map(m => { const l = list.filter(o => String(o.data).slice(0, 7) === m); return { m, n: l.length, s: l.filter(o => o.veredito === 'sim').length }; });
+  const mx = Math.max(1, ...serie.map(x => x.n));
+  const tend = `<section class="pn pn-trend"><h3>Últimos 12 meses <span class="legend"><i class="l1"></i>Ocorrências <i class="l2"></i>Foram socorro</span></h3>
+    <div class="sp12">${serie.map(x => `<div class="${x.m === cur ? 'now' : ''}" title="${MESES[+x.m.slice(5, 7) - 1]}/${x.m.slice(0, 4)}: ${x.n} ocorrências, ${x.s} socorros"><em>${x.n || ''}</em><i style="height:${Math.round(x.n / mx * 100)}%"><u style="height:${x.n ? Math.round(x.s / x.n * 100) : 0}%"></u></i><span>${MESES[+x.m.slice(5, 7) - 1]}</span></div>`).join('')}</div></section>`;
+  // 4) tipos de problema (90 dias)
+  const tc = {}; r90.forEach(o => { const t = tipoDe(o); const e = tc[t[0]] = tc[t[0]] || { t, n: 0 }; e.n++; });
+  const tipos = Object.values(tc).sort((a, b) => b.n - a.n).slice(0, 6);
+  const tmx = Math.max(1, ...tipos.map(x => x.n));
+  const tipoHtml = `<section class="pn pn-tipos"><h3>Tipos de problema <small>últimos 90 dias</small></h3>${tipos.length ? tipos.map(x => `<div class="tr" ${go('tipo', x.t[0])}><span class="tp t-${x.t[0]}">${ic(x.t[1], 16)}</span><span class="tr-n">${esc(x.t[2])}</span><div class="tr-b"><i style="width:${Math.round(x.n / tmx * 100)}%"></i></div><b>${x.n}</b></div>`).join('') : '<p class="muted tiny">Sem ocorrências no período.</p>'}</section>`;
+  // 5) filiais (90 dias)
+  const fc = {}; r90.forEach(o => { if (o.filial) fc[o.filial] = (fc[o.filial] || 0) + 1; });
+  const fl = Object.entries(fc).sort((a, b) => b[1] - a[1]).slice(0, 6), fmx = Math.max(1, ...fl.map(x => x[1]));
+  const filHtml = (!state.user.filial && fl.length > 1) ? `<section class="pn pn-fil"><h3>Por filial <small>últimos 90 dias</small></h3>${fl.map(x => `<div class="tr" ${go('filial', x[0])}><span class="tr-n w">${esc(x[0])}</span><div class="tr-b"><i style="width:${Math.round(x[1] / fmx * 100)}%"></i></div><b>${x[1]}</b></div>`).join('')}</section>` : '';
+  // 6) atenção agora
+  const minhas = oldestFirst(abertas.filter(o => inQueue(o, p))), outras = oldestFirst(abertas.filter(o => !inQueue(o, p)));
+  const aten = minhas.concat(outras).slice(0, 5);
+  const atenHtml = `<section class="pn pn-aten"><h3>${minhas.length ? 'Esperando por você' : 'Mais antigas em aberto'} <small>${minhas.length ? minhas.length + ' na sua vez' : ''}</small></h3>${aten.length ? aten.map(o => `<button class="ar ${idadeClasse(o) ? 'u-' + idadeClasse(o) : ''}" data-action="qaOpen" data-id="${esc(o.protocolo)}">${tipoChip(o, 16)}<span class="ar-v"><b>${esc(o.veiculo || '—')}</b><small>${esc(o.filial || '')}${o.cobravel ? ' · parece socorro' : ''}</small></span><span class="ar-s">${stPill(o)}</span><span class="ar-t">há ${ago(o.criado_em)}</span></button>`).join('') : `<div class="empty small"><span>${ic('circle-check', 26)}</span>Nada em aberto. Tudo em dia.</div>`}</section>`;
+  // 7) veículos que mais voltam (90 dias)
+  const vm = {}; r90.forEach(o => { const k = normVeic(o.veiculo); if (!k || !/\d/.test(k)) return; const e = vm[k] = vm[k] || { n: 0, nome: o.veiculo, s: 0 }; e.n++; if (o.veredito === 'sim') e.s++; });
+  const vl = Object.entries(vm).filter(x => x[1].n >= 2).sort((a, b) => b[1].n - a[1].n).slice(0, 5);
+  const vHtml = `<section class="pn pn-veic"><h3>Veículos que mais voltam <small>90 dias</small></h3>${vl.length ? vl.map(x => `<div class="tr" ${go('veic', x[0])}><span class="tr-n w"><b>${esc(x[1].nome)}</b></span><span class="vv">${x[1].s} socorro${x[1].s === 1 ? '' : 's'}</span><b class="hotn">${x[1].n}×</b></div>`).join('') : '<p class="muted tiny">Nenhum veículo se repetiu. ✓</p>'}</section>`;
+  return `<div class="pano">${fluxo}${kpis}<div class="pn-row"><div class="c-trend">${tend}</div><div class="c-tipos">${tipoHtml}</div></div>
+    <div class="pn-row r3"><div>${atenHtml}</div><div>${vHtml}</div>${filHtml ? `<div>${filHtml}</div>` : ''}</div></div>`;
+}
+function qaInicio() {
+  const ev = qaEvents(4);
+  return `${panorama(state.occs)}${ev.length ? `<section class="pn pn-ev"><h3>Atividade recente <button class="lnk" data-action="qaNav" data-v="historico">Ver tudo</button></h3><ol class="events">${ev.map(eventItem).join('')}</ol></section>` : ''}`;
+}
+function qaResumo(base) {
+  const defs = qaAbaDefs(), f = state.qa.f, p = perfil();
+  const get = k => base.filter(defs.find(a => a[0] === k)[2]);
+  const minha = get('fazer'), and = get('andamento'), fin = get('final');
+  const mes = new Date().toISOString().slice(0, 7);
+  const finMes = fin.filter(o => String(o.data).slice(0, 7) === mes), socMes = finMes.filter(o => o.veredito === 'sim').length;
+  const parece = p === 'qualidade' ? minha.filter(o => o.cobravel).length + and.filter(o => o.cobravel).length : 0;
+  const antiga = minha.length ? oldestFirst(minha)[0] : null;
+  const comOutro = p === 'qualidade' ? and.filter(o => o.status === 'aguardando_manutencao' || o.status === 'aguardando_lancamento').length : p === 'manutencao' ? and.filter(o => o.status === 'aguardando_qualidade').length : 0;
+  const anos = uniqueSorted(base.map(o => String(o.data).slice(0, 4)));
+  const card = (k, ic_, tit, n, hint, cls) => `<button role="tab" class="rc ${cls || ''} ${f.aba === k ? 'on' : ''}" data-action="qaAba" data-v="${k}"><span class="rc-t">${ic(ic_, 16)} ${tit}</span><b>${n}</b><small>${hint}</small></button>`;
+  const meses = []; for (let i = 5; i >= 0; i--) { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); meses.push(d.toISOString().slice(0, 7)); }
+  const serie = meses.map(m => { const l = base.filter(o => String(o.data).slice(0, 7) === m); return { m, n: l.length, s: l.filter(o => o.veredito === 'sim').length }; });
+  const mx = Math.max(1, ...serie.map(x => x.n));
+  const nome = String(state.user.nome || '').split(' ')[0];
+  const escopo = state.user.filial ? 'Filial ' + state.user.filial : 'Todas as filiais';
+  return `<div class="rsm-wrap"><div class="rsm-hello"><b>Olá, ${esc(nome)}</b><span>${ROLE_LABEL[p] || ''} · ${esc(escopo)}</span></div>
+    <div class="rsm" role="tablist">
+      ${card('fazer', 'siren', 'Minha vez', minha.length, minha.length ? 'mais antiga há ' + ago(antiga.criado_em) + (parece ? ` · ${parece} com cara de socorro` : '') : 'Tudo em dia ✓', minha.length ? 'hot' : 'ok')}
+      ${card('andamento', 'hourglass', 'Em andamento', and.length, comOutro ? comOutro + (p === 'qualidade' ? ' com a Manutenção' : ' com a Qualidade') : 'em outras etapas')}
+      ${card('final', 'badge-check', 'Finalizadas', fin.length, finMes.length ? `${finMes.length} no mês · ${Math.round(socMes / finMes.length * 100)}% socorro` : 'nenhuma neste mês')}
+      ${card('todas', 'clipboard-list', 'Todas', base.length, anos.length ? (anos.length > 1 ? 'de ' + anos[0] + ' a ' + anos[anos.length - 1] : 'em ' + anos[0]) : '')}
+      <div class="rc spark" aria-hidden="true"><span class="rc-t">${ic('trending-up', 16)} Últimos 6 meses</span><div class="sp">${serie.map(x => `<div title="${MESES[+x.m.slice(5, 7) - 1]}: ${x.n} ocorrências, ${x.s} socorros"><i style="height:${Math.round(x.n / mx * 100)}%"><u style="height:${x.n ? Math.round(x.s / x.n * 100) : 0}%"></u></i><em>${MESES[+x.m.slice(5, 7) - 1]}</em></div>`).join('')}</div></div>
+    </div></div>`;
+}
+function qaChips(f) {
+  const t = [];
+  if (f.ver) t.push({ sim: 'Foram socorro', nao: 'Não foram socorro', aberto: 'Em aberto' }[f.ver]);
+  if (f.veic) t.push('Veículo ' + f.veic);
+  if (f.st) t.push((ETAPAS.find(e => e[0] === f.st) || [0, f.st])[1]);
+  if (f.tipo) t.push((TIPOS.find(x => x[0] === f.tipo) || [0, 0, f.tipo])[2]);
+  if (f.late) t.push('Abertas há mais de 24h');
+  if (f.motivo) t.push(f.motivo);
+  if (f.from && f.to && f.from.slice(0, 4) === f.to.slice(0, 4)) t.push(f.from.slice(5, 7) === '01' && f.to.slice(5, 7) === '12' ? f.from.slice(0, 4) : MESES[+f.from.slice(5, 7) - 1] + '/' + f.from.slice(0, 4));
+  if (!t.length) return '';
+  return `<div class="chips-on"><span>Mostrando:</span>${t.map(x => `<em>${esc(x)}</em>`).join('')}<button class="lnk" data-action="qaLimpaChips">${ic('x', 14)} Limpar</button></div>`;
+}
 function qaOcorrencias() {
-  const n = qaActiveFilterCount();
-  return `<section class="panel"><div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="qa-q" data-filter="q" value="${esc(state.qa.f.q)}" placeholder="Buscar protocolo, veículo, motorista, nº do socorro, local…" autocomplete="off"></div>
-    <button class="btn btn-ghost" data-action="qaToggleFilters">${ic('sliders-horizontal', 16)} Filtros${n ? ` <span class="badge">${n}</span>` : ''}</button>
-    <button class="btn btn-ghost" data-action="qaExport">${ic('download', 16)} Exportar CSV</button></div>
-    ${state.qa.showFilters ? qaFiltersPanel() : ''}<div id="qa-results">${qaResults()}</div></section>`;
-}
-function filaAbas() {
-  const occ = state.occs, wait = o => o.status === 'aguardando_manutencao' || o.status === 'aguardando_lancamento';
-  if (perfil() === 'qualidade') return [
-    ['pronto', 'Pronto para o veredito', occ.filter(o => o.pode_finalizar)],
-    ['aguarda', 'Aguardando a Manutenção', occ.filter(o => wait(o) && !o.pode_finalizar)],
-    ['correcao', 'Correção solicitada', occ.filter(o => o.status === 'correcao_solicitada')]];
-  return [
-    ['analise', 'Aguardando análise', occ.filter(o => o.status === 'aguardando_manutencao')],
-    ['lancamento', 'Aguardando lançamento', occ.filter(o => o.status === 'aguardando_lancamento')],
-    ['correcao', 'Correção solicitada', occ.filter(o => o.status === 'correcao_solicitada')]];
-}
-function filaAbaAtual(abas) { const t = state.qa.filaTab; return abas.find(a => a[0] === t) || abas.find(a => a[2].length) || abas[0]; }
-function textoOcorrencia(o) { return normTxt([o.protocolo, o.veiculo, o.motorista, o.linha, o.motivo, o.descricao_motivo, o.filial, o.local_especifico, o.numero_socorro].join(' ')); }
-function filaResultados() {
-  const aba = filaAbaAtual(filaAbas()), q = normTxt(state.qa.filaQ || '').trim();
-  const lista = oldestFirst(aba[2]).filter(o => !q || textoOcorrencia(o).includes(q));
-  const vazio = q ? 'Nenhuma ocorrência com essa busca.' : { analise: 'Nada aguardando análise. Tudo em dia.', lancamento: 'Nenhum lançamento pendente.', correcao: 'Nenhuma correção pendente.', pronto: 'Nada pronto para o veredito.', aguarda: 'Nada aguardando a Manutenção.' }[aba[0]];
-  return qaTable(lista, { queue: true, empty: vazio });
-}
-function qaPendencias() {
-  const abas = filaAbas(), atual = filaAbaAtual(abas);
-  const guia = { manutencao: 'Abra uma ocorrência, diga se foi socorro e faça o lançamento no Fluig.', qualidade: 'Registre o veredito final (foi socorro ou não) com o nº do Fluig.' }[perfil()];
-  return `<section class="panel fila"><div class="ftabs" role="tablist">${abas.map(a => `<button role="tab" class="ftab ${a[0] === atual[0] ? 'on' : ''}" data-action="qaFilaTab" data-v="${a[0]}">${esc(a[1])} <b>${a[2].length}</b></button>`).join('')}</div>
-    <div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="fila-q" data-fila="q" value="${esc(state.qa.filaQ || '')}" placeholder="Buscar veículo, protocolo, linha, motorista…" autocomplete="off"></div><span class="grow"></span><small class="muted guia">${esc(guia)}</small></div>
-    <div id="fila-results">${filaResultados()}</div></section>`;
+  const f = state.qa.f, n = qaActiveFilterCount();
+  const base = state.occs.filter(o => !f.filial || o.filial === f.filial);
+  const filiais = (state.user && state.user.filial) ? [] : uniqueSorted([].concat(state.listas.filiais || [], state.occs.map(o => o.filial)));
+  return `<section class="panel oc"><div class="oc-top"><div class="ocs" role="tablist">${qaAbaDefs().map(a => `<button role="tab" class="${a[0] === f.aba ? 'on' : ''} ${a[0] === 'fazer' ? 'mine' : ''}" data-action="qaAba" data-v="${a[0]}">${esc(a[1])}<b>${base.filter(a[2]).length}</b></button>`).join('')}</div></div>
+    <div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="qa-q" data-filter="q" value="${esc(f.q)}" placeholder="Buscar veículo, protocolo, motorista, filial, quem registrou…" autocomplete="off"></div>
+    ${filiais.length > 1 ? `<select class="sel-filial" data-filter="filial" aria-label="Filial"><option value="">Todas as filiais</option>${filiais.map(x => `<option value="${esc(x)}" ${f.filial === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : ''}
+    <button class="btn btn-ghost" data-action="qaToggleFilters" title="Mais filtros">${ic('sliders-horizontal', 16)}<span class="lbl-d"> Filtros</span>${n ? ` <span class="badge">${n}</span>` : ''}</button>
+    <button class="btn btn-ghost" data-action="qaExport" title="Baixar lista (.csv)">${ic('download', 16)}<span class="lbl-d"> Baixar</span></button></div>
+    ${qaChips(f)}${state.qa.showFilters ? qaFiltersPanel() : ''}<div id="qa-results">${qaResults()}</div></section>`;
 }
 function qaHistorico() {
   const ev = qaEvents(150); if (!ev.length) return `<div class="empty"><span>${ic('history', 32)}</span>Ainda não há atividade registrada.</div>`;
   const groups = {}; ev.forEach(e => { const d = fmtDate(String(e.ts).slice(0, 10)); (groups[d] = groups[d] || []).push(e); });
   return `<section class="panel">${Object.keys(groups).map(d => `<div class="day"><h3>${d}</h3><ol class="events">${groups[d].map(eventItem).join('')}</ol></div>`).join('')}</section>`;
-}
-function relRange() {
-  const r = state.qa.rel;
-  if (!r.from) r.from = new Date(Date.now() - 29 * 864e5).toISOString().slice(0, 10);
-  if (!r.to) r.to = todayISO();
-  return r;
 }
 function qaStats(list) {
   const n = list.length, pc = fn => n ? Math.round(list.filter(fn).length / n * 100) + '%' : '—';
@@ -2062,19 +2395,6 @@ function qaStats(list) {
     socorro: (() => { const r = list.filter(o => o.manut_socorro); return r.length ? Math.round(r.filter(o => o.manut_socorro === 'sim').length / r.length * 100) + '%' : '—'; })(),
     media: media === null ? '—' : media < 1 ? Math.round(media * 60) + ' min' : media.toFixed(1).replace('.', ',') + ' h' };
 }
-function qaRelatorios() {
-  const r = relRange(); const list = state.occs.filter(o => o.data >= r.from && o.data <= r.to); const s = qaStats(list);
-  const stat = (l, v) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
-  return `<section class="panel"><div class="toolbar"><label class="fl inline"><span>De</span><input type="date" data-rel="from" value="${esc(r.from)}"></label>
-    <label class="fl inline"><span>Até</span><input type="date" data-rel="to" value="${esc(r.to)}"></label><span class="grow"></span>
-    <button class="btn btn-primary" data-action="qaExportRel">${ic('download', 16)} Exportar período (.csv)</button></div>
-    <div class="stats">${stat('Ocorrências', s.n)}${stat('Com passageiros', s.pass)}${stat('Com baldeio', s.bald)}${stat('Impacto no horário', s.imp)}${stat('Com substituição', s.subst)}${stat('Com remoção', s.rem)}${stat('Confirmados como socorro', s.socorro)}${stat('Tempo até finalizar', s.media)}</div></section>
-    <div class="grid2"><div class="col"><section class="panel"><header><h2>Por motivo</h2></header><div class="pad">${bars(countBy(list, o => o.motivo))}</div></section>
-      <section class="panel"><header><h2>Por setor</h2></header><div class="pad">${bars(countBy(list, o => o.setor))}</div></section></div>
-    <div class="col"><section class="panel"><header><h2>Linhas com mais ocorrências</h2></header><div class="pad">${bars(countBy(list, o => o.linha).slice(0, 8))}</div></section>
-      <section class="panel"><header><h2>Veículos reincidentes <small>mais ocorrências</small></h2></header><div class="pad">${bars(countBy(list, o => o.veiculo).slice(0, 8))}</div></section></div></div>`;
-}
-
 /* ------------------------- Indicadores (mês a mês, anual, por filial, reincidência) ------------------------- */
 const MESES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 function pctTxt(a, b, dec) { return b ? (a / b * 100).toFixed(dec == null ? 1 : dec).replace('.', ',') + '%' : '—'; }
@@ -2099,101 +2419,86 @@ function qaIndicadores() {
   if (I.loading && !I.rows) return '<div class="skel big"></div><div class="skel big"></div><div class="skel"></div>';
   if (I.erro) return `<section class="panel"><div class="empty"><span>${ic('triangle-alert', 32)}</span>${esc(I.erro)}<div style="margin-top:12px"><button class="btn btn-primary" data-action="indReload">Tentar de novo</button></div></div></section>`;
   if (!I.rows) return '<div class="skel big"></div>';
-  const todas = I.rows, q = perfil() === 'qualidade' || perfil() === 'manutencao';
+  const todas = I.rows;
   const anos = uniqueSorted(todas.map(r => r[0].slice(0, 4))).reverse();
   const anoSel = I.ano === 'todos' ? 'todos' : (anos.includes(I.ano) ? I.ano : (anos[0] || String(new Date().getFullYear())));
   const filiais = uniqueSorted(todas.map(r => r[1]));
-  const fSel = q && I.filial && filiais.includes(I.filial) ? I.filial : '';
+  const fSel = I.filial && filiais.includes(I.filial) ? I.filial : '';
+  I.cur = { ano: anoSel, filial: fSel };
   const base = todas.filter(r => !fSel || r[1] === fSel);
   const noAno = a => base.filter(r => r[0].slice(0, 4) === a);
-  const per = anoSel === 'todos' ? base : noAno(anoSel);
-  const ant = anoSel === 'todos' ? [] : noAno(String(+anoSel - 1));
-  const soc = l => l.filter(r => r[4] === 's').length, aval = l => l.filter(r => r[4] === 's' || r[4] === 'n').length;
-  const abertas = l => l.filter(r => r[6] !== 'encerrada').length, parecem = l => l.filter(r => r[5] && r[6] !== 'encerrada').length;
-  const escopo = (fSel || 'todas as filiais'), rotulo = anoSel === 'todos' ? 'todos os anos' : anoSel;
-  const kpi = (t, v, sub, tone) => `<div class="ikpi ${tone || ''}"><span>${t}</span><b>${v}</b><small>${sub || ''}</small></div>`;
-
-  // filtros
+  const per = anoSel === 'todos' ? base : noAno(anoSel), ant = anoSel === 'todos' ? [] : noAno(String(+anoSel - 1));
+  const soc = l => l.filter(r => r[4] === 's').length, aval = l => l.filter(r => r[4] === 's' || r[4] === 'n').length, abertas = l => l.filter(r => r[6] !== 'encerrada').length;
+  const escopo = fSel || 'todas as filiais', rotulo = anoSel === 'todos' ? 'todos os anos' : anoSel;
   const sel = (key, label, opts, cur) => `<label class="fl inline"><span>${label}</span><select data-ind="${key}">${opts.map(o => `<option value="${esc(o[0])}" ${o[0] === cur ? 'selected' : ''}>${esc(o[1])}</option>`).join('')}</select></label>`;
-  const filtros = `<div class="toolbar">${sel('ano', 'Ano', [['todos', 'Todos os anos']].concat(anos.map(a => [a, a])), anoSel)}
-    ${q ? sel('filial', 'Filial', [['', 'Todas (consolidado)']].concat(filiais.map(f => [f, f])), fSel) : ''}
-    <span class="grow"></span><small class="muted">${per.length} ocorrências em ${esc(rotulo)} · ${esc(escopo)}</small>
-    <button class="btn btn-ghost btn-sm" data-action="indReload">${ic('refresh-cw', 16)} Atualizar</button></div>`;
+  const kpi = (t, v, sub, k, cls) => `<button type="button" class="ikpi ${cls || ''}" data-action="indGo" data-k="${k}" title="Ver essas ocorrências"><span>${t}</span><b>${v}</b><small>${sub || '&nbsp;'}</small></button>`;
 
-  // KPIs
-  const kpis = `<div class="ikpis">
-    ${kpi('Ocorrências', per.length, anoSel === 'todos' ? '' : `vs ${+anoSel - 1}: ${ant.length} ${deltaTxt(per.length, ant.length)}`)}
-    ${kpi('Foram socorro', soc(per), anoSel === 'todos' ? '' : `vs ${+anoSel - 1}: ${soc(ant)} ${deltaTxt(soc(per), soc(ant))}`, 'tq')}
-    ${kpi('% socorro', pctTxt(soc(per), aval(per)), `${soc(per)} de ${aval(per)} avaliadas`, 'tq')}
-    ${kpi('% socorro do total', pctTxt(soc(per), per.length), 'sobre todas as ocorrências')}
-    ${kpi('Não foi socorro', aval(per) - soc(per), pctTxt(aval(per) - soc(per), aval(per)) + ' das avaliadas')}
-    ${kpi('Em aberto', abertas(per), `${parecem(per)} parecem socorro`, parecem(per) ? 'warn' : '')}</div>`;
+  const topo = `<section class="panel"><div class="toolbar">${sel('ano', 'Ano', [['todos', 'Todos os anos']].concat(anos.map(a => [a, a])), anoSel)}
+    ${filiais.length > 1 ? sel('filial', 'Filial', [['', 'Todas']].concat(filiais.map(f => [f, f])), fSel) : ''}
+    <span class="grow"></span><button class="btn btn-ghost btn-sm" data-action="indExport" title="Baixar as ocorrências deste filtro">${ic('download', 16)}<span class="lbl-d"> Baixar planilha</span></button>
+    <button class="btn btn-ghost btn-sm" data-action="indReload" title="Atualizar">${ic('refresh-cw', 16)}</button></div>
+    <div class="ikpis">${kpi('Ocorrências', per.length, anoSel === 'todos' ? '' : deltaTxt(per.length, ant.length) + ' vs ' + (+anoSel - 1), 'todas', 'k-all')}${kpi('Foram socorro', soc(per), pctTxt(soc(per), aval(per)) + ' das avaliadas', 'sim', 'k-yes')}${kpi('Não foram socorro', aval(per) - soc(per), '', 'nao', 'k-no')}${kpi('Em aberto', abertas(per), abertas(per) ? 'ver pendentes' : '', 'aberto', abertas(per) ? 'k-open' : '')}</div></section>`;
 
-  // mês a mês (ano escolhido x ano anterior)
+  // mês a mês
   let mensal = '';
   if (anoSel !== 'todos') {
     const mes = (l, m) => l.filter(r => +r[0].slice(5, 7) === m + 1);
     const cols = MESES.map((n, m) => { const a = mes(per, m), b = mes(ant, m); return { n, tot: a.length, soc: soc(a), av: aval(a), prev: b.length }; });
-    const mx = Math.max(1, ...cols.map(c => Math.max(c.tot, c.prev)));
-    mensal = `<section class="panel"><header><h2>Mês a mês <small>${esc(anoSel)} · ${esc(escopo)}</small></h2><span class="legend"><i class="l1"></i>Ocorrências <i class="l2"></i>Foram socorro <i class="l3"></i>${+anoSel - 1}</span></header>
-      <div class="pad"><div class="mchart">${cols.map(c => `<div class="mc" title="${c.n}: ${c.tot} ocorrências, ${c.soc} socorros (${+anoSel - 1}: ${c.prev})"><div class="mb"><i class="b3" style="height:${Math.round(c.prev / mx * 100)}%"></i><i class="b1" style="height:${Math.round(c.tot / mx * 100)}%"><em>${c.tot || ''}</em></i><i class="b2" style="height:${Math.round(c.soc / mx * 100)}%"></i></div><span>${c.n}</span></div>`).join('')}</div></div>
-      <div class="itw"><table class="itbl"><thead><tr><th>Mês</th><th>Ocorrências</th><th>Foram socorro</th><th>% socorro</th><th>${+anoSel - 1}</th><th>Variação</th></tr></thead><tbody>
+    const mx = Math.max(1, ...cols.map(c => c.tot));
+    mensal = `<section class="panel"><header><h2>Mês a mês <small>${esc(anoSel)} · ${esc(escopo)}</small></h2><span class="legend"><i class="l1"></i>Ocorrências <i class="l2"></i>Foram socorro</span></header>
+      <div class="pad"><div class="mchart">${cols.map(c => `<div class="mc" data-action="indGo" data-k="mes" data-m="${cols.indexOf(c)}" title="${c.n}: ${c.tot} ocorrências, ${c.soc} socorros"><div class="mb"><i class="b1" style="height:${Math.round(c.tot / mx * 100)}%"><em>${c.tot || ''}</em></i><i class="b2" style="height:${Math.round(c.soc / mx * 100)}%"></i></div><span>${c.n}</span></div>`).join('')}</div></div>
+      <details class="more-det"><summary>Ver tabela e comparar com ${+anoSel - 1}</summary><div class="itw"><table class="itbl"><thead><tr><th>Mês</th><th>Ocorrências</th><th>Socorros</th><th>% socorro</th><th>${+anoSel - 1}</th><th>Variação</th></tr></thead><tbody>
         ${cols.map(c => `<tr><td>${c.n}</td><td>${c.tot}</td><td>${c.soc}</td><td>${pctTxt(c.soc, c.av)}</td><td>${c.prev}</td><td>${deltaTxt(c.tot, c.prev)}</td></tr>`).join('')}
-        <tr class="tot"><td>${esc(anoSel)}</td><td>${per.length}</td><td>${soc(per)}</td><td>${pctTxt(soc(per), aval(per))}</td><td>${ant.length}</td><td>${deltaTxt(per.length, ant.length)}</td></tr></tbody></table></div></section>`;
+        <tr class="tot"><td>${esc(anoSel)}</td><td>${per.length}</td><td>${soc(per)}</td><td>${pctTxt(soc(per), aval(per))}</td><td>${ant.length}</td><td>${deltaTxt(per.length, ant.length)}</td></tr></tbody></table></div></details></section>`;
   }
 
-  // anual
-  const linhasAnos = anos.slice().reverse().map((a, i, arr) => { const l = noAno(a), pv = i ? noAno(arr[i - 1]) : null; return `<tr class="${a === anoSel ? 'cur' : ''}"><td>${a}</td><td>${l.length}</td><td>${soc(l)}</td><td>${pctTxt(soc(l), aval(l))}</td><td>${pctTxt(soc(l), l.length)}</td><td>${pv ? deltaTxt(l.length, pv.length) : '<span class="dl">—</span>'}</td></tr>`; });
-  const anual = `<section class="panel"><header><h2>Ano a ano <small>${esc(escopo)}</small></h2></header><div class="itw"><table class="itbl"><thead><tr><th>Ano</th><th>Ocorrências</th><th>Foram socorro</th><th>% socorro (avaliadas)</th><th>% socorro (total)</th><th>Variação</th></tr></thead><tbody>${linhasAnos.join('') || '<tr><td colspan="6">Sem dados.</td></tr>'}</tbody></table></div></section>`;
+  // por filial + ano a ano
+  const baseAno = anoSel === 'todos' ? todas : noAno(anoSel);
+  const listaF = fSel ? [] : filiais.map(f => ({ f, l: baseAno.filter(r => r[1] === f) })).filter(x => x.l.length).sort((a, b) => b.l.length - a.l.length);
+  const mt = I.metrica === 'soc' ? 'soc' : 'tot', val = l => mt === 'soc' ? soc(l) : l.length;
+  const mxc = Math.max(1, ...listaF.flatMap(x => MESES.map((_, m) => val(x.l.filter(r => +r[0].slice(5, 7) === m + 1)))));
+  const heat = n => n ? `style="background:rgba(14,143,137,${(0.10 + 0.55 * n / mxc).toFixed(2)})"` : '';
+  const linhaMes = (nome, l, cls) => `<tr class="${cls || ''}"><td>${esc(nome)}</td>${MESES.map((_, m) => { const n = val(l.filter(r => +r[0].slice(5, 7) === m + 1)); return `<td class="hm" ${cls ? '' : heat(n)}>${n || ''}</td>`; }).join('')}<td><b>${val(l)}</b></td></tr>`;
+  const porFilial = listaF.length > 1 ? `<section class="panel"><header><h2>Por filial <small>${esc(rotulo)}</small></h2></header><div class="itw"><table class="itbl"><thead><tr><th>Filial</th><th>Ocorrências</th><th>% do total</th><th>Socorros</th><th>% socorro</th></tr></thead><tbody>
+      ${listaF.map(x => `<tr class="clk" data-action="indGo" data-k="filial" data-v="${esc(x.f)}" title="Ver ocorrências desta filial"><td>${esc(x.f)}</td><td>${x.l.length}</td><td>${pctTxt(x.l.length, baseAno.length)}</td><td>${soc(x.l)}</td><td>${pctTxt(soc(x.l), aval(x.l))}</td></tr>`).join('')}
+      <tr class="tot"><td>Todas</td><td>${baseAno.length}</td><td>100%</td><td>${soc(baseAno)}</td><td>${pctTxt(soc(baseAno), aval(baseAno))}</td></tr></tbody></table></div>
+      ${anoSel === 'todos' ? '' : `<details class="more-det"><summary>Ver mês a mês por filial</summary><div class="pad">${sel('metrica', 'Mostrar', [['tot', 'Ocorrências'], ['soc', 'Foram socorro']], mt)}</div><div class="itw"><table class="itbl hmt"><thead><tr><th>Filial</th>${MESES.map(m => `<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>${listaF.map(x => linhaMes(x.f, x.l)).join('')}${linhaMes('Todas', baseAno, 'tot')}</tbody></table></div></details>`}</section>` : '';
+  const anosAsc = anos.slice().reverse();
+  const anual = `<section class="panel"><header><h2>Ano a ano <small>${esc(escopo)}</small></h2></header><div class="itw"><table class="itbl"><thead><tr><th>Ano</th><th>Ocorrências</th><th>Socorros</th><th>% socorro</th><th>Variação</th></tr></thead><tbody>${anosAsc.map((a, i) => { const l = noAno(a), pv = i ? noAno(anosAsc[i - 1]) : null; return `<tr class="${a === anoSel ? 'cur' : ''}"><td>${a}</td><td>${l.length}</td><td>${soc(l)}</td><td>${pctTxt(soc(l), aval(l))}</td><td>${pv ? deltaTxt(l.length, pv.length) : '<span class="dl">—</span>'}</td></tr>`; }).join('') || '<tr><td colspan="5">Sem dados.</td></tr>'}</tbody></table></div></section>`;
+  const dupla = porFilial ? `<div class="grid2">${porFilial}${anual}</div>` : anual;
 
-  // por negócio (filial)
-  let negocio = '';
-  if (q) {
-    const mt = I.metrica === 'soc' ? 'soc' : 'tot', val = l => mt === 'soc' ? soc(l) : l.length;
-    const baseAno = anoSel === 'todos' ? todas : noAno(anoSel);
-    const lista = filiais.map(f => ({ f, l: baseAno.filter(r => r[1] === f) })).filter(x => x.l.length).sort((a, b) => b.l.length - a.l.length);
-    const mxc = Math.max(1, ...lista.flatMap(x => MESES.map((_, m) => val(x.l.filter(r => +r[0].slice(5, 7) === m + 1)))));
-    const heat = n => n ? `style="background:rgba(0,162,154,${(0.12 + 0.6 * n / mxc).toFixed(2)})"` : '';
-    const linhaMes = (nome, l, cls) => `<tr class="${cls || ''}"><td>${esc(nome)}</td>${MESES.map((_, m) => { const n = val(l.filter(r => +r[0].slice(5, 7) === m + 1)); return `<td class="hm" ${cls ? '' : heat(n)}>${n || ''}</td>`; }).join('')}<td><b>${val(l)}</b></td></tr>`;
-    negocio = `<section class="panel"><header><h2>Por negócio (filial) <small>${esc(rotulo)}</small></h2></header><div class="itw"><table class="itbl"><thead><tr><th>Filial</th><th>Ocorrências</th><th>% do total</th><th>Foram socorro</th><th>% socorro</th><th>Em aberto</th></tr></thead><tbody>
-      ${lista.map(x => `<tr><td>${esc(x.f)}</td><td>${x.l.length}</td><td>${pctTxt(x.l.length, baseAno.length)}</td><td>${soc(x.l)}</td><td>${pctTxt(soc(x.l), aval(x.l))}</td><td>${abertas(x.l)}</td></tr>`).join('')}
-      <tr class="tot"><td>Todos</td><td>${baseAno.length}</td><td>100%</td><td>${soc(baseAno)}</td><td>${pctTxt(soc(baseAno), aval(baseAno))}</td><td>${abertas(baseAno)}</td></tr></tbody></table></div>
-      <header class="sub"><h2>Filial × mês <small>${esc(rotulo)}</small></h2>${sel('metrica', 'Mostrar', [['tot', 'Ocorrências'], ['soc', 'Foram socorro']], mt)}</header>
-      <div class="itw"><table class="itbl hmt"><thead><tr><th>Filial</th>${MESES.map(m => `<th>${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>
-      ${lista.map(x => linhaMes(x.f, x.l)).join('')}${linhaMes('Todos', baseAno, 'tot')}</tbody></table></div>
-      ${anoSel === 'todos' ? '<p class="tiny muted pad">Com "Todos os anos" os meses somam todos os anos juntos. Escolha um ano para ver mês a mês.</p>' : ''}</section>`;
-  }
-
-  // veículos com muitos socorros / ocorrências
+  // veículos que mais aparecem (ocorrências e socorros) + problema mais comum
   const vm = {};
-  per.forEach(r => { const k = normVeic(r[2]); if (!k || !/\d/.test(k) || k.length > 12) return; const o = vm[k] = vm[k] || { k, nomes: {}, tot: 0, soc: 0, mot: {}, ult: '' }; o.nomes[r[2]] = (o.nomes[r[2]] || 0) + 1; o.tot++; if (r[4] === 's') o.soc++; if (r[3]) o.mot[r[3]] = (o.mot[r[3]] || 0) + 1; if (r[0] > o.ult) o.ult = r[0]; });
-  const vlist = Object.values(vm).map(o => ({ ...o, nome: Object.entries(o.nomes).sort((a, b) => b[1] - a[1])[0][0], motivo: (Object.entries(o.mot).sort((a, b) => b[1] - a[1])[0] || ['—'])[0] }));
-  const porSoc = vlist.filter(o => o.soc >= 2).sort((a, b) => b.soc - a.soc || b.tot - a.tot).slice(0, 15);
-  const porOcc = vlist.filter(o => o.tot >= 2).sort((a, b) => b.tot - a.tot || b.soc - a.soc).slice(0, 15);
-  const nivel = n => n >= 5 ? 'crit' : n >= 3 ? 'alto' : '';
-  const vtab = (arr, vazio) => arr.length ? `<div class="itw"><table class="itbl"><thead><tr><th>Veículo</th><th>Ocorrências</th><th>Socorros</th><th>% socorro</th><th>Problema mais comum</th><th>Última</th></tr></thead><tbody>
-      ${arr.map(o => `<tr><td><span class="plate-s">${esc(o.nome)}</span></td><td><span class="rc ${nivel(o.tot)}">${o.tot}</span></td><td><span class="rc ${nivel(o.soc)}">${o.soc}</span></td><td>${pctTxt(o.soc, o.tot, 0)}</td><td>${esc(o.motivo)}</td><td>${fmtDate(o.ult)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty small"><span>${ic('circle-check', 24)}</span>${vazio}</div>`;
-  const veic = `<div class="stackp"><section class="panel"><header><h2>Veículos com mais socorros <small>${esc(rotulo)} · 2 ou mais</small></h2></header>${vtab(porSoc, 'Nenhum veículo com 2 ou mais socorros.')}</section>
-    <section class="panel"><header><h2>Veículos que mais dão problema <small>${esc(rotulo)} · 2 ou mais ocorrências</small></h2></header>${vtab(porOcc, 'Nenhum veículo reincidente.')}</section></div>`;
+  per.forEach(r => {
+    const k = normVeic(r[2]); if (!k || !/\d/.test(k) || k.length > 12) return;
+    const o = vm[k] = vm[k] || { nomes: {}, tot: 0, soc: 0, pr: {}, ult: '' };
+    o.nomes[r[2]] = (o.nomes[r[2]] || 0) + 1; o.tot++; if (r[4] === 's') o.soc++;
+    const pk = normProb(r[7]) || normProb(r[3]); if (pk) { const e = o.pr[pk] = o.pr[pk] || { n: 0, t: r[7] || r[3] }; e.n++; }
+    if (r[0] > o.ult) o.ult = r[0];
+  });
+  const vlist = Object.values(vm).filter(o => o.tot >= 2).map(o => { const pr = Object.values(o.pr).sort((a, b) => b.n - a.n)[0]; return Object.assign({}, o, { nome: Object.entries(o.nomes).sort((a, b) => b[1] - a[1])[0][0], prob: pr ? pr.t : '—', pn: pr ? pr.n : 0 }); })
+    .sort((a, b) => b.soc - a.soc || b.tot - a.tot).slice(0, 12);
+  const hot = n => n >= 3 ? `<b class="hot">${n}</b>` : n;
+  const veic = `<section class="panel"><header><h2>Veículos que mais voltam <small>${esc(rotulo)} · 2 ou mais ocorrências</small></h2></header>${vlist.length ? `<div class="itw"><table class="itbl"><thead><tr><th>Veículo</th><th>Ocorrências</th><th>Socorros</th><th>Problema mais comum</th><th>Última</th></tr></thead><tbody>
+    ${vlist.map(o => `<tr class="clk" data-action="indGo" data-k="veic" data-v="${esc(normVeic(o.nome))}" title="Ver ocorrências deste veículo"><td><b>${esc(o.nome)}</b></td><td>${hot(o.tot)}</td><td>${hot(o.soc)}</td><td class="wrap">${esc(o.prob)}${o.pn >= 2 ? ` <small class="muted">(${o.pn}×)</small>` : ''}</td><td>${fmtDate(o.ult)}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty small"><span>${ic('circle-check', 24)}</span>Nenhum veículo repetiu ocorrência neste período.</div>`}</section>`;
 
-  // problemas parecidos
-  const mot = countBy(per, r => r[3]);
+  // problemas mais comuns
+  const mot = countBy(per, r => r[3]).slice(0, 6);
   const pm = {};
-  per.forEach(r => { const k = normProb(r[7]); if (k.length < 4) return; const o = pm[k] = pm[k] || { n: 0, soc: 0, nomes: {} }; o.n++; if (r[4] === 's') o.soc++; o.nomes[r[7]] = (o.nomes[r[7]] || 0) + 1; });
-  const probs = Object.values(pm).filter(o => o.n >= 2).map(o => ({ ...o, nome: Object.entries(o.nomes).sort((a, b) => b[1] - a[1])[0][0] })).sort((a, b) => b.n - a.n).slice(0, 12);
-  const rep = {};
-  per.forEach(r => { const v = normVeic(r[2]), k = normProb(r[7] || r[3]); if (!v || k.length < 4) return; const key = v + '|' + k; const o = rep[key] = rep[key] || { v: r[2], t: r[7] || r[3], n: 0, soc: 0 }; o.n++; if (r[4] === 's') o.soc++; });
-  const repet = Object.values(rep).filter(o => o.n >= 2).sort((a, b) => b.n - a.n).slice(0, 12);
-  const prob = `<div class="grid2"><div class="col"><section class="panel"><header><h2>Motivos mais frequentes <small>${esc(rotulo)}</small></h2></header><div class="itw"><table class="itbl"><thead><tr><th>Motivo</th><th>Ocorrências</th><th>% do total</th></tr></thead><tbody>
-      ${mot.map(m => `<tr><td>${esc(m[0])}</td><td>${m[1]}</td><td>${pctTxt(m[1], per.length)}</td></tr>`).join('') || '<tr><td colspan="3">Sem dados.</td></tr>'}</tbody></table></div></section>
-      <section class="panel"><header><h2>Problemas que se repetem <small>mesma descrição, 2 ou mais vezes</small></h2></header>${probs.length ? `<div class="pad">${bars(probs.map(o => [o.nome, o.n]))}</div>` : `<div class="empty small"><span>${ic('circle-check', 24)}</span>Nenhuma descrição repetida.</div>`}</section></div>
-    <div class="col"><section class="panel"><header><h2>Mesmo veículo, mesmo problema <small>reincidência</small></h2></header>${repet.length ? `<div class="itw"><table class="itbl"><thead><tr><th>Veículo</th><th>Problema</th><th>Vezes</th><th>Socorros</th></tr></thead><tbody>${repet.map(o => `<tr><td><span class="plate-s">${esc(o.v)}</span></td><td>${esc(o.t)}</td><td><span class="rc ${nivel(o.n)}">${o.n}</span></td><td>${o.soc}</td></tr>`).join('')}</tbody></table></div>` : `<div class="empty small"><span>${ic('circle-check', 24)}</span>Nenhum veículo repetiu o mesmo problema.</div>`}</section></div></div>`;
+  per.forEach(r => { const k = normProb(r[7]); if (k.length < 4) return; const o = pm[k] = pm[k] || { n: 0, nomes: {} }; o.n++; o.nomes[r[7]] = (o.nomes[r[7]] || 0) + 1; });
+  const probs = Object.values(pm).filter(o => o.n >= 2).map(o => [Object.entries(o.nomes).sort((a, b) => b[1] - a[1])[0][0], o.n]).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const prob = `<div class="grid2"><section class="panel"><header><h2>Motivos mais frequentes</h2></header><div class="pad">${bars(mot)}</div></section>
+    <section class="panel"><header><h2>Problemas que se repetem <small>mesma descrição</small></h2></header><div class="pad">${probs.length ? bars(probs) : '<div class="empty small"><span>—</span>Nenhuma descrição se repetiu.</div>'}</div></section></div>`;
 
-  return `<section class="panel">${filtros}${kpis}</section>${mensal}${anual}${negocio}${veic}${prob}
-    <p class="tiny muted pad">"Foram socorro" conta só as ocorrências com veredito final da Qualidade. "% socorro" considera as ocorrências já avaliadas. Dados de todos os anos, direto da planilha.</p>`;
+  // impacto nas viagens (dados completos das ocorrências carregadas)
+  const lst = state.occs.filter(o => (anoSel === 'todos' || String(o.data).slice(0, 4) === anoSel) && (!fSel || o.filial === fSel));
+  const st = lst.length ? qaStats(lst) : null;
+  const imp = st ? `<section class="panel"><header><h2>Impacto nas viagens <small>${esc(rotulo)} · ${esc(escopo)}</small></h2></header><div class="stats">${[['Com passageiros', st.pass], ['Com baldeio', st.bald], ['Atraso no horário', st.imp], ['Substituição de veículo', st.subst], ['Remoção / reboque', st.rem], ['Tempo até finalizar', st.media]].map(x => `<div class="stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div></section>` : '';
+
+  return `${topo}${mensal}${dupla}${veic}${prob}${imp}<p class="tiny muted pad">"Foram socorro" conta só as ocorrências com veredito final da Qualidade. "% socorro" considera as já avaliadas.</p>`;
 }
 
-const CAD_TABS = [['veiculos', 'Veículos', 'bus', 'veículo']];
+const CAD_TABS = [['veiculos', 'Veículos', 'bus', 'veículo'], ['logins', 'Logins', 'users', 'login']];
 function cadItems() {
   const c = state.qa.cad, q = normTxt(c.q).trim();
   const lista = (state.listas[c.tab] || []).filter(x => !q || normTxt(x).includes(q));
@@ -2201,7 +2506,55 @@ function cadItems() {
   return lista.slice(0, 400).map(x => `<div class="cad-item"><span>${esc(x)}</span><button class="icon-btn sm" data-action="cadDel" data-v="${esc(x)}" aria-label="Remover ${esc(x)}">${ic('trash-2', 16)}</button></div>`).join('')
     + (lista.length > 400 ? `<p class="tiny muted pk-more">Mostrando 400 de ${lista.length}. Use a busca.</p>` : '');
 }
+/* ---------- Cadastros › Logins (quem pode usar o sistema) ---------- */
+const PERFIS = [['transportes', 'Transportes'], ['manutencao', 'Manutenção'], ['qualidade', 'Qualidade']];
+function usState() { return state.qa.us || (state.qa.us = { rows: null, loading: false, erro: '', q: '', edit: null }); }
+async function carregarUsuarios(force) {
+  const U = usState(); if (U.loading || (U.rows && !force)) return;
+  U.loading = true; U.erro = ''; render();
+  const r = await API.call('usuarios');
+  U.loading = false;
+  if (r.ok) U.rows = r.data.usuarios || []; else if (r.code === 'AUTH') return doLogout(r.message); else U.erro = r.message || 'Não foi possível carregar os logins.';
+  if (state.qa.view === 'cadastros') render();
+}
+function usFiltrados() {
+  const U = usState(), q = normTxt(U.q || '').trim();
+  return (U.rows || []).filter(u => !q || normTxt([u.matricula, u.nome, u.filial, u.perfil].join(' ')).includes(q));
+}
+function usLista() {
+  const U = usState(), l = usFiltrados();
+  if (!l.length) return `<div class="empty small"><span>${ic('users', 28)}</span>${U.q ? 'Nada encontrado.' : 'Nenhum login cadastrado.'}</div>`;
+  const pl = p => (PERFIS.find(x => x[0] === p) || [0, 'Sem perfil'])[1];
+  return l.map(u => `<div class="ul ${u.ativo ? '' : 'off'}"><div class="ul-id"><b>${esc(u.matricula)}</b><small>${esc(u.nome)}</small></div>
+    <span class="ul-pf pf-${u.perfil || 'x'}">${esc(pl(u.perfil))}</span><span class="ul-fl">${esc(u.filial || (u.perfil === 'qualidade' ? 'Todas' : u.perfil === 'manutencao' ? 'Todas (central)' : '—'))}</span>
+    <span class="ul-st"><span>${u.ativo ? '<i class="dot on"></i>Ativo' : '<i class="dot"></i>Inativo'}</span>${u.temSenha ? '' : '<small>1º acesso</small>'}</span>
+    <span class="ul-ac"><button class="icon-btn sm" data-action="usEdit" data-v="${esc(u.matricula)}" title="Editar" aria-label="Editar">${ic('pencil', 16)}</button>
+    <button class="icon-btn sm" data-action="usSenha" data-v="${esc(u.matricula)}" title="Zerar senha (volta ao primeiro acesso)" aria-label="Zerar senha">${ic('key-round', 16)}</button></span></div>`).join('');
+}
+function usForm() {
+  const U = usState(), e = U.edit; if (!e) return '';
+  const filiais = uniqueSorted([].concat(state.listas.filiais || [], state.occs.map(o => o.filial), (U.rows || []).map(u => u.filial)));
+  return `<div class="us-form"><h3>${e.novo ? 'Novo login' : 'Editar ' + esc(e.matricula)}</h3><div class="us-grid">
+    <label class="fl"><span>Usuário (login)</span><input class="inp" data-us="matricula" value="${esc(e.matricula)}" ${e.novo ? '' : 'disabled'} placeholder="Ex.: varginha.transportes" autocapitalize="off" autocomplete="off"></label>
+    <label class="fl"><span>Nome de exibição</span><input class="inp" data-us="nome" value="${esc(e.nome)}" placeholder="Ex.: Transportes Varginha" autocomplete="off"></label>
+    <label class="fl"><span>Perfil</span><select class="inp" data-us="perfil">${PERFIS.map(x => `<option value="${x[0]}" ${e.perfil === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('')}</select></label>
+    <label class="fl"><span>Filial ${e.perfil === 'qualidade' ? '<em>(vazio = todas)</em>' : e.perfil === 'manutencao' ? '<em>(vazio = todas)</em>' : ''}</span><input class="inp" data-us="filial" list="us-filiais" value="${esc(e.filial)}" placeholder="Ex.: Varginha" autocomplete="off"><datalist id="us-filiais">${filiais.map(f => `<option value="${esc(f)}">`).join('')}</datalist></label>
+    <label class="ck"><input type="checkbox" data-us="ativo" ${e.ativo ? 'checked' : ''}> Acesso ativo</label></div>
+    <p class="tiny muted">${e.novo ? 'No primeiro acesso a pessoa digita o próprio usuário como senha e cria uma senha nova.' : 'Para trocar a senha, use o botão da chave na lista (volta ao primeiro acesso).'}</p>
+    <div class="us-act"><button class="btn btn-ghost" data-action="usCancel">Cancelar</button><button class="btn btn-primary" data-action="usSalvar" ${state.busy ? 'disabled' : ''}>${ic('check', 18)} Salvar</button></div></div>`;
+}
+function qaLogins() {
+  const U = usState();
+  if (U.loading && !U.rows) return '<div class="skel big"></div>';
+  if (U.erro) return `<div class="empty"><span>${ic('triangle-alert', 28)}</span>${esc(U.erro)}<div style="margin-top:12px"><button class="btn btn-primary" data-action="usReload">Tentar de novo</button></div></div>`;
+  const rows = U.rows || [], at = rows.filter(u => u.ativo).length;
+  return `<div class="us-top"><div class="us-sum"><b>${rows.length}</b> logins · <b>${at}</b> ativos</div>
+    <div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="us-q" data-us="q" value="${esc(U.q)}" placeholder="Buscar usuário, nome ou filial…" autocomplete="off"></div>
+    <button class="btn btn-primary" data-action="usNovo">${ic('user-plus', 16)}<span class="lbl-d"> Novo login</span></button></div></div>
+    ${usForm()}<div id="us-list" class="us-list">${usLista()}</div>`;
+}
 function qaCadastros() {
+  if (state.qa.cad.tab === 'logins') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div>${qaLogins()}</section>`;
   const c = state.qa.cad, tab = CAD_TABS.find(t => t[0] === c.tab), total = (state.listas[c.tab] || []).length;
   return `<section class="panel">
     <div class="seg-tabs">${CAD_TABS.map(t => `<button class="${c.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span><b>${(state.listas[t[0]] || []).length}</b></button>`).join('')}</div>
@@ -2216,16 +2569,17 @@ function qaCadastros() {
 }
 
 function renderQualidade() {
+  if (['dashboard', 'pendencias', 'relatorios'].includes(state.qa.view)) state.qa.view = 'inicio';
   const v = state.qa.view, pend = myQueue().length, cobrar = perfil() === 'qualidade' ? state.occs.filter(o => o.cobravel).length : 0;
-  const navBtn = (n, cls) => `<button class="${cls} ${v === n[0] ? 'on' : ''}" data-action="qaNav" data-v="${n[0]}"><span class="ti">${ic(n[1], 20)}</span><em>${n[2]}</em>${n[0] === 'pendencias' && pend ? `<i class="nb">${pend}</i>` : ''}${n[0] === 'cobranca' && cobrar ? `<i class="nb">${cobrar}</i>` : ''}</button>`;
-  const content = state.loadingData ? '<div class="skel big"></div><div class="skel big"></div><div class="skel"></div>' : v === 'dashboard' ? qaDashboard() : v === 'ocorrencias' ? qaOcorrencias() : v === 'pendencias' ? qaPendencias() : v === 'historico' ? qaHistorico() : v === 'cadastros' ? qaCadastros() : v === 'cobranca' ? qaCobranca() : v === 'indicadores' ? qaIndicadores() : qaRelatorios();
+  const navBtn = (n, cls) => `<button class="${cls} ${v === n[0] ? 'on' : ''}" data-action="qaNav" data-v="${n[0]}"><span class="ti">${ic(n[1], 20)}</span><em>${n[2]}</em>${n[0] === 'ocorrencias' && pend ? `<i class="nb">${pend}</i>` : ''}${n[0] === 'cobranca' && cobrar ? `<i class="nb">${cobrar}</i>` : ''}</button>`;
+  const content = state.loadingData ? '<div class="skel big"></div><div class="skel big"></div><div class="skel"></div>' : v === 'inicio' ? qaInicio() : v === 'ocorrencias' ? qaOcorrencias() : v === 'historico' ? qaHistorico() : v === 'cadastros' ? qaCadastros() : v === 'cobranca' ? qaCobranca() : qaIndicadores();
   const sync = state.lastSync ? `Atualizado há ${ago(new Date(state.lastSync).toISOString())}` : '';
   return `<div class="wc"><header class="wc-top"><div class="wc-brand">${LOGO}</div>
       <nav class="wc-tabs" aria-label="Seções">${qaNavItems().map(n => navBtn(n, 'nav')).join('')}</nav>
       <div class="wc-user"><small class="muted sync">${sync}</small><button class="btn btn-ghost btn-sm ${state.syncing ? 'spin' : ''}" data-action="refreshNow" title="Atualizar agora">${ic('refresh-cw', 16)}<span class="lbl-d"> Atualizar</span></button>
         <div class="wc-who"><span class="avatar-sm">${esc(initials(state.user.nome))}</span><div><b>${esc(state.user.nome)}</b><small>${ROLE_LABEL[state.user.perfil]}${state.user.filial ? ' · ' + esc(state.user.filial) : ''}</small></div></div>
         <button class="icon-btn" data-action="logout" title="Sair" aria-label="Sair">${ic('log-out', 18)}</button></div></header>
-    <main class="wc-main"><h1 class="wc-title"><span class="wt-ic">${ic((qaNavItems().find(n => n[0] === v) || [0, 'wrench'])[1], 24)}</span>${QA_TITLES[v]}</h1><div class="qa-content wc-content">${content}</div></main>
+    <main class="wc-main"><div class="qa-content wc-content">${content}</div></main>
     <nav class="qa-bottom">${qaNavItems().map(n => navBtn(n, 'bn')).join('')}</nav></div>`;
 }
 
@@ -2311,7 +2665,7 @@ function resumoHtml(o) {
   const local = [o.local_especifico, o.bairro, o.cidade].filter(Boolean).join(' · ');
   const kv = (l, v) => v ? `<div><dt>${l}</dt><dd>${esc(v)}</dd></div>` : '';
   return `<section class="resumo"><div class="rs-top"><b class="rs-veic">${esc(o.veiculo)}</b>${o.filial ? `<span class="rs-fil">${esc(o.filial)}</span>` : ''}<span class="age ${idadeClasse(o)}">há ${ago(o.criado_em)}</span></div>
-    <p class="rs-mot"><span class="mi">${motivoIcon(o.motivo, 18)}</span> <b>${esc(o.motivo)}</b>${o.descricao_motivo ? ' — ' + esc(o.descricao_motivo) : ''}</p>
+    <p class="rs-mot">${tipoChip(o, 18)} <b>${esc(o.motivo)}</b>${o.descricao_motivo ? ' — ' + esc(o.descricao_motivo) : ''}</p>
     <div class="rs-chips">${sinaisCob(o).map(x => `<i class="sig ${x[1]}">${esc(x[0])}</i>`).join('')}</div>
     <dl class="rs-grid">${kv('Quando', fmtDate(o.data) + ' às ' + o.hora)}${kv('Linha', o.linha)}${kv('Motorista', o.motorista)}${kv('Onde', local)}${o.houve_substituicao === 'sim' ? kv('Substituto', [o.veiculo_substituto, o.motorista_substituto === MESMO_MOTORISTA ? 'mesmo motorista' : o.motorista_substituto].filter(Boolean).join(' · ')) : ''}</dl></section>`;
 }
@@ -2364,13 +2718,14 @@ function qaRefreshResults() {
   const el = document.getElementById('qa-results'); if (el) el.innerHTML = qaResults();
 }
 function qaOnInput(t) {
+  if (t.dataset.us) { const U = usState(), k = t.dataset.us, v = t.type === 'checkbox' ? t.checked : t.value; if (k === 'q') { U.q = v; const l = document.getElementById('us-list'); if (l) l.innerHTML = usLista(); } else if (U.edit) { U.edit[k] = v; if (k === 'perfil') render(); } return; }
   if (t.dataset.cad) { state.qa.cad[t.dataset.cad] = t.value; if (t.dataset.cad === 'q') { const l = document.getElementById('cad-list'); if (l) l.innerHTML = cadItems(); } return; }
   if (t.dataset.qa) { state.qa.drafts[t.dataset.qa] = t.value; return; }
-  if (t.dataset.fila) { state.qa.filaQ = t.value; const r = document.getElementById('fila-results'); if (r) r.innerHTML = filaResultados(); return; }
   if (t.dataset.filter && t.type !== 'date') { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 100; qaRefreshResults(); }
 }
 function qaOnChange(t) {
   if (t.dataset.qa) { state.qa.drafts[t.dataset.qa] = t.value; return; }
+  if (t.dataset.filter === 'filial') { state.qa.f.filial = t.value; state.qa.limit = 100; render(); return; }
   if (t.dataset.filter) { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 100; qaRefreshResults(); const b = document.querySelector('[data-action="qaToggleFilters"]'); if (b) b.innerHTML = ic('sliders-horizontal', 16) + ' Filtros' + (qaActiveFilterCount() ? ` <span class="badge">${qaActiveFilterCount()}</span>` : ''); return; }
   if (t.dataset.ind) { state.qa.ind[t.dataset.ind] = t.value; render(); return; }
   if (t.dataset.rel) { state.qa.rel[t.dataset.rel] = t.value; render(); }
@@ -2417,7 +2772,28 @@ function exportCsv(list, nome) {
 
 /* ------------------------- Ações ------------------------- */
 Object.assign(ACTIONS, {
-  cadTab(ds) { state.qa.cad.tab = ds.v; state.qa.cad.q = ''; state.qa.cad.draft = ''; render(); },
+  cadTab(ds) { state.qa.cad.tab = ds.v; state.qa.cad.q = ''; state.qa.cad.draft = ''; render(); if (ds.v === 'logins') carregarUsuarios(); },
+  usReload() { carregarUsuarios(true); },
+  usNovo() { usState().edit = { novo: true, matricula: '', nome: '', perfil: 'transportes', filial: '', ativo: true }; render(); },
+  usEdit(ds) { const u = (usState().rows || []).find(x => x.matricula === ds.v); if (u) { usState().edit = { novo: false, matricula: u.matricula, nome: u.nome, perfil: u.perfil || 'transportes', filial: u.filial || '', ativo: u.ativo }; render(); window.scrollTo && window.scrollTo(0, 0); } },
+  usCancel() { usState().edit = null; render(); },
+  async usSalvar() {
+    const U = usState(), e = U.edit; if (!e || state.busy) return;
+    if (!e.matricula.trim()) return toast('Informe o usuário (login).', 'error');
+    if (e.perfil === 'transportes' && !e.filial.trim()) return toast('Transportes precisa de uma filial.', 'error');
+    state.busy = true; render();
+    const r = await API.call('usuarioSalvar', { matricula: e.matricula.trim(), nome: e.nome.trim(), perfil: e.perfil, filial: e.filial.trim(), ativo: e.ativo, novo: e.novo });
+    state.busy = false;
+    if (r.ok) { U.rows = r.data.usuarios; U.edit = null; toast('Login salvo.'); }
+    else if (r.code === 'AUTH') return doLogout(r.message); else toast(r.message || 'Não foi possível salvar.', 'error');
+    render();
+  },
+  async usSenha(ds) {
+    if (!window.confirm('Zerar a senha de ' + ds.v + '? No próximo acesso a pessoa entra com o próprio usuário como senha e cria uma nova.')) return;
+    const r = await API.call('usuarioSenha', { matricula: ds.v });
+    if (r.ok) { usState().rows = r.data.usuarios; toast('Senha zerada. Primeiro acesso liberado.'); } else toast(r.message || 'Não foi possível zerar.', 'error');
+    render();
+  },
   async cadAdd() {
     const c = state.qa.cad;
     const itens = String(c.draft || '').split(/[\n;]+/).map(x => x.trim()).filter(Boolean);
@@ -2444,16 +2820,36 @@ Object.assign(ACTIONS, {
     else toast(r.message || 'Não foi possível remover.', 'error');
     render();
   },
-  qaNav(ds) { state.qa.view = ds.v; state.qa.detail = null; render(); if (ds.v === 'indicadores') carregarIndicadores(); window.scrollTo && window.scrollTo(0, 0); },
-  qaKpi(ds) { state.qa.f = qaEmptyFilters(); state.qa.f.status = ds.s; state.qa.view = 'ocorrencias'; state.qa.showFilters = !!ds.s; state.qa.limit = 100; render(); },
+  indGo(ds) {
+    const c = state.qa.ind.cur || {}, f = qaEmptyFilters(); f.aba = 'todas';
+    if (c.ano && c.ano !== 'todos') { f.from = c.ano + '-01-01'; f.to = c.ano + '-12-31'; }
+    if (c.filial) f.filial = c.filial;
+    const k = ds.k;
+    if (k === 'sim' || k === 'nao' || k === 'aberto') f.ver = k;
+    if (k === 'aberto') f.aba = 'andamento';
+    if (k === 'mes' && c.ano && c.ano !== 'todos') { const m = +ds.m + 1, mm = String(m).padStart(2, '0'); f.from = `${c.ano}-${mm}-01`; f.to = `${c.ano}-${mm}-31`; }
+    if (k === 'veic') f.veic = ds.v;
+    if (k === 'filial') f.filial = ds.v;
+    state.qa.f = f; state.qa.view = 'ocorrencias'; state.qa.detail = null; state.qa.showFilters = false; render(); window.scrollTo && window.scrollTo(0, 0);
+  },
+  inGo(ds) {
+    const f = qaEmptyFilters(); f.aba = 'todas'; const k = ds.f, v = ds.v;
+    if (k === 'aba') { f.aba = v; if (v === 'final') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } else if (v === 'todas') { const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; } }
+    else if (k === 'ver') { f.ver = v; const d = new Date(); f.from = ymKey(d) + '-01'; f.to = ymKey(d) + '-31'; }
+    else if (k === 'st') { f.st = v; f.aba = 'andamento'; }
+    else if (k === 'late') { f.late = '1'; f.aba = 'andamento'; }
+    else f[k] = v;
+    state.qa.f = f; state.qa.view = 'ocorrencias'; state.qa.detail = null; state.qa.showFilters = false; render(); window.scrollTo && window.scrollTo(0, 0);
+  },
+  qaLimpaChips() { const f = state.qa.f; f.ver = ''; f.veic = ''; f.st = ''; f.tipo = ''; f.late = ''; f.motivo = ''; f.from = ''; f.to = ''; f.aba = 'fazer'; render(); },
+  qaNav(ds) { state.qa.view = ds.v; state.qa.detail = null; render(); if (ds.v === 'cadastros' && state.qa.cad.tab === 'logins') carregarUsuarios(); if (ds.v === 'indicadores') carregarIndicadores(); window.scrollTo && window.scrollTo(0, 0); },
+  qaAba(ds) { state.qa.f.aba = ds.v; state.qa.limit = 100; render(); },
   qaToggleFilters() { state.qa.showFilters = !state.qa.showFilters; render(); },
-  qaVerFinalizadas() { state.qa.f.status = 'encerrada'; state.qa.limit = 100; state.qa.showFilters = true; render(); },
   indReload() { state.qa.ind.rows = null; carregarIndicadores(true); },
-  qaClear() { state.qa.f = qaEmptyFilters(); state.qa.limit = 100; render(); },
+  qaClear() { const a = state.qa.f.aba, fi = state.qa.f.filial; state.qa.f = qaEmptyFilters(); state.qa.f.aba = a; state.qa.f.filial = fi; state.qa.limit = 100; render(); },
   qaMore() { state.qa.limit += 100; qaRefreshResults(); },
   qaExport() { exportCsv(sortRecent(qaFilter(state.occs, state.qa.f)), 'univale-ocorrencias'); },
-  qaExportRel() { const r = relRange(); exportCsv(sortRecent(state.occs.filter(o => o.data >= r.from && o.data <= r.to)), 'univale-relatorio'); },
-  qaFilaTab(ds) { state.qa.filaTab = ds.v; render(); },
+  indExport() { const c = state.qa.ind.cur || {}; exportCsv(sortRecent(state.occs.filter(o => (!c.ano || c.ano === 'todos' || String(o.data).slice(0, 4) === c.ano) && (!c.filial || o.filial === c.filial))), 'univale-ocorrencias-' + (c.ano || 'todos')); },
   qaOpen(ds) { const o = findOcc(ds.id); if (!o) return; state.qa.detail = o.protocolo; state.modal = null; qaResetDrafts(o); renderOverlays(); },
   qaCorrecaoOpen() { state.qa.drafts.correcao = ''; state.modal = { type: 'correcao', id: state.qa.detail }; renderOverlays(); },
   qaCorrecaoSend() {

@@ -1617,6 +1617,16 @@ html[data-tema=dark] .btn-primary:disabled{background:#181C1B}
 html[data-tema=dark] .btn-ghost{border:1.5px solid #303938;background:#1E3835}
 html[data-tema=dark] .btn-ghost:hover:not(:disabled){color:#B3F4F1}
 html[data-tema=dark] .inp{border:1.5px solid #303938;background:#1E3835}
+html[data-tema=dark] .kp{border-top:4px solid #3C4E4F}
+html[data-tema=dark] .kp.warn{border-top-color:#FFB020}
+html[data-tema=dark] .kp.bad{border-top-color:#F0384D}
+html[data-tema=dark] .kp.ok{border-top-color:#2BB673}
+html[data-tema=dark] .kp-fx i.f0{background:#5B7371}
+html[data-tema=dark] .kp-fx i.f1{background:#F5C451}
+html[data-tema=dark] .kp-fx i.f2{background:#F08A3C}
+html[data-tema=dark] .kp-fx i.f3{background:#F0384D}
+html[data-tema=dark] .kp .kp-fx i.f0,html[data-tema=dark] .kp-b i.f0{background:#5B7371}
+
 /* ==DARK-END== */
 </style>
 </head>
@@ -1631,9 +1641,9 @@ html[data-tema=dark] .inp{border:1.5px solid #303938;background:#1E3835}
    cole em API_URL o endereço do Web App (termina com /exec).
    ========================================================= */
 'use strict';
-const CODE_VERSAO = '2026-12-08f';
+const CODE_VERSAO = '2026-12-08g';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxtU-AD7DhwJf2kY7IHLMsEUUs8MkjMEnMDQxGv0_QxEIc-Goq1UnipMJbkEM9ggBfd/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1196,7 +1195,7 @@ button.kp{cursor:pointer}button.kp:hover{box-shadow:0 2px 4px rgba(12,43,42,.1),
 .kp-t2 td{text-align:right;padding:9px 12px;border-top:1px solid #EAF0F0}
 .kp-t2 tbody tr{cursor:pointer}.kp-t2 tbody tr:hover td{background:#F4FAF9}
 .kp-t2 td.bad{color:#C42B1C;font-weight:800}.kp-t2 td.zero{color:#9AA9AB}
-.tr-bar.tp{grid-template-columns:minmax(110px,1.2fr) minmax(0,1fr) 28px 34px}
+.tr-bar.tpb{grid-template-columns:minmax(110px,1.2fr) minmax(0,1fr) 28px 34px}
 .tr-bar .dl{font:700 12px var(--f-body);font-style:normal;text-align:right}.tr-bar .dl.up{color:#C42B1C}.tr-bar .dl.down{color:#12804F}.tr-bar .dl.eq{color:#8A9A9C}
 button.tr-bar.rv{background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;border-radius:8px}button.tr-bar.rv:hover{background:#F4FAF9}
 @media (max-width:1250px){.kp-grid{grid-template-columns:1fr 1fr}.kp-grid>:first-child{grid-column:1/-1}}
@@ -1217,6 +1216,12 @@ body.has-detail .kp-row{grid-template-columns:repeat(2,minmax(0,1fr))}body.has-d
 .kp-b .kp-fx{position:absolute;right:14px;top:30px;width:50%;height:48px;margin:0;gap:6px}
 .kp-fx span{font-size:10px}
 @media (max-width:700px){.kp-b small{max-width:none}.kp-b .kp-fx{position:static;width:100%;margin-top:4px}}
+.ac-t{width:100%;border-collapse:collapse;font-size:14px}.ac-t th{text-align:left;font-size:12px;font-weight:700;color:#6B7C7E;padding:8px 12px}
+.ac-t td{padding:9px 12px;border-top:1px solid #EAF0F0;vertical-align:top}.ac-t td small{display:block;color:#6B7C7E;font-size:12px}
+.ac-q{white-space:nowrap;color:#3B4F51}.ac-d{color:#5A6D6F;font-size:13px}
+.tone-red{background:#FDE8E8;color:#B42318}.tone-red i{background:#B42318}
+.ac-h{font:700 15px var(--f-body);margin:16px 4px 8px;color:#47605F}
+@media (max-width:700px){.ac-t th:nth-child(3),.ac-t td:nth-child(3),.ac-t th:nth-child(5),.ac-t td:nth-child(5){display:none}}
 /* ==DARK-START== tema escuro (gerado a partir das cores claras da folha de estilo) */
 html[data-tema=dark]{color-scheme:dark;--ink:#E6F1EF;--ink-2:#B9CFCC;--mute:#93ADAA;--line:#2A4240;--line-2:#223735;--mint:#0D1716;--mint-2:#193230;--white:#fff;
 --amber:#F2C15A;--amber-bg:#3A2B08;--blue:#7DB8EE;--blue-bg:#13304A;--orange:#F5A06B;--orange-bg:#3D2110;--green:#5EDB9F;--green-bg:#0F3320;--gray:#A5BBB8;--gray-bg:#223130;--dk-2:#4FD8D0;
@@ -1573,6 +1578,13 @@ html[data-tema=dark] .tr-bar .dl.up{color:#E97367}
 html[data-tema=dark] .tr-bar .dl.down{color:#88EEC1}
 html[data-tema=dark] .tr-bar .dl.eq{color:#A1AEB0}
 html[data-tema=dark] button.tr-bar.rv:hover{background:#20322F}
+html[data-tema=dark] .ac-t th{color:#A1AEAF}
+html[data-tema=dark] .ac-t td{border-top:1px solid #364242}
+html[data-tema=dark] .ac-t td small{color:#A1AEAF}
+html[data-tema=dark] .ac-q{color:#B4C6C8}
+html[data-tema=dark] .ac-d{color:#9FB0B1}
+html[data-tema=dark] .tone-red{background:#3B1313;color:#E97067}
+html[data-tema=dark] .ac-h{color:#A5BCBB}
 /* ==DARK-END== */
 </style>
 </head>
@@ -1587,9 +1599,9 @@ html[data-tema=dark] button.tr-bar.rv:hover{background:#20322F}
    cole em API_URL o endereço do Web App (termina com /exec).
    ========================================================= */
 'use strict';
-const CODE_VERSAO = '2026-12-08e';
+const CODE_VERSAO = '2026-12-08f';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbxIgMZK5GF1UwhiAZ_EEmClFuLbfgkhtq-Z0BZr9STRxn2zOLYOyzS_7NsnzWMmXrA9/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -2559,7 +2571,7 @@ const ACTIONS = {
     state.loginMat = m.trim();   // não perde a matrícula digitada se errar a senha
     if (!m.trim() || !p.trim()) { state.loginError = 'Informe usuário e senha.'; return render(); }
     state.loginBusy = true; state.loginError = ''; render();
-    const r = await API.call('login', { matricula: m.trim(), senha: p.trim() });
+    const r = await API.call('login', { matricula: m.trim(), senha: p.trim(), dispositivo: dispositivoInfo() });
     state.loginBusy = false;
     if (!r.ok) { state.loginError = r.message || 'Não foi possível entrar.'; return render(); }
     lsSet('univale_last_matricula', m.trim());
@@ -3065,7 +3077,7 @@ function kpiStrip(list) {
   const porTipo = (ini, fim) => { const m = {}; list.filter(o => { const t = new Date(o.criado_em).getTime(); return t >= now - fim * DIA && t < now - ini * DIA; }).forEach(o => { const t = tipoDe(o); (m[t[0]] = m[t[0]] || { n: 0, t, o }).n++; }); return m; };
   const tm = porTipo(0, 30), ta = porTipo(30, 60), tops = Object.values(tm).sort((a, b) => b.n - a.n).slice(0, 5), mxT = tops.length ? tops[0].n : 1;
   const painelTipo = `<section class="panel oc kp-pn"><header class="tr-h"><h2>O que mais acontece</h2><small class="muted">30 dias · vs 30 anteriores</small></header>
-    <div class="tr-bars">${tops.map(x => { const d = x.n - ((ta[x.t[0]] || {}).n || 0); return `<div class="tr-bar tp"><span class="tr-bl">${tipoChip(x.o, 14)} ${esc(x.t[2])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x.n / mxT * 100))}%"></i></span><b>${x.n}</b><em class="dl ${d > 0 ? 'up' : d < 0 ? 'down' : 'eq'}">${d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '='}</em></div>`; }).join('') || '<p class="muted tr-none">Nenhuma ocorrência nos últimos 30 dias.</p>'}</div></section>`;
+    <div class="tr-bars">${tops.map(x => { const d = x.n - ((ta[x.t[0]] || {}).n || 0); return `<div class="tr-bar tpb"><span class="tr-bl">${tipoChip(x.o, 14)} ${esc(x.t[2])}</span><span class="tr-bt"><i style="width:${Math.max(6, Math.round(x.n / mxT * 100))}%"></i></span><b>${x.n}</b><em class="dl ${d > 0 ? 'up' : d < 0 ? 'down' : 'eq'}">${d > 0 ? '▲' + d : d < 0 ? '▼' + (-d) : '='}</em></div>`; }).join('') || '<p class="muted tr-none">Nenhuma ocorrência nos últimos 30 dias.</p>'}</div></section>`;
   const porV = {}; list.filter(o => o.veiculo && new Date(o.criado_em).getTime() >= now - 90 * DIA).forEach(o => { porV[o.veiculo] = (porV[o.veiculo] || 0) + 1; });
   const reinc = Object.entries(porV).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 6);
   const painelVeic = `<section class="panel oc kp-pn"><header class="tr-h"><h2>Veículos que voltam</h2><small class="muted">2 ou mais em 90 dias</small></header>
@@ -3248,6 +3260,49 @@ function cadItems() {
 }
 /* ---------- Cadastros › Logins (quem pode usar o sistema) ---------- */
 const PERFIS = [['transportes', 'Transportes'], ['manutencao', 'Manutenção'], ['qualidade', 'Qualidade']];
+function dispositivoInfo() {
+  const ua = navigator.userAgent || '';
+  const tipo = /iPad|Tablet/i.test(ua) ? 'Tablet' : /Mobi|Android|iPhone/i.test(ua) ? 'Celular' : 'Computador';
+  const so = /Windows/i.test(ua) ? 'Windows' : /Android/i.test(ua) ? 'Android' : /iPhone|iPad|iOS/i.test(ua) ? 'iOS' : /Mac OS/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : '';
+  const nav = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : '';
+  return [tipo, so, nav].filter(Boolean).join(' · ');
+}
+/* ---------- Cadastros › Atividade (log): acessos ao sistema ---------- */
+function acState() { return state.qa.ac || (state.qa.ac = { rows: null, loading: false, erro: '', q: '', ev: '' }); }
+async function carregarAcessos(force) {
+  const A = acState(); if (A.loading || (A.rows && !force)) return;
+  A.loading = true; A.erro = ''; render();
+  const r = await API.call('acessos');
+  A.loading = false;
+  if (r.ok) A.rows = r.data.acessos || []; else if (r.code === 'AUTH') return doLogout(r.message); else A.erro = /desconhecida/i.test(r.message || '') ? 'O Code.gs publicado está desatualizado. Cole o Code.gs novo no Apps Script e crie uma nova versão da implantação.' : (r.message || 'Não foi possível carregar os acessos.');
+  if (state.qa.view === 'cadastros') render();
+}
+const EV_TONE = { 'Entrou': 'green', 'Primeiro acesso': 'blue', 'Definiu a senha': 'blue', 'Falhou': 'red', 'Bloqueado': 'red', 'Senha temporária gerada': 'amber', 'Login criado': 'amber', 'Login alterado': 'amber' };
+function acFiltrados() {
+  const A = acState(), q = normTxt(A.q || '').trim();
+  return (A.rows || []).filter(r => (!A.ev || (A.ev === 'falhas' ? (r.evento === 'Falhou' || r.evento === 'Bloqueado') : A.ev === 'entradas' ? (r.evento === 'Entrou' || r.evento === 'Primeiro acesso') : true)) && (!q || normTxt([r.matricula, r.nome, r.filial, r.perfil, r.evento, r.detalhe].join(' ')).includes(q)));
+}
+function acLista() {
+  const l = acFiltrados(); if (!l.length) return `<div class="empty small"><span>${ic('history', 28)}</span>${acState().q || acState().ev ? 'Nada encontrado.' : 'Nenhum acesso registrado ainda.'}</div>`;
+  return `<div class="kp-tw"><table class="ac-t"><thead><tr><th>Quando</th><th>Usuário</th><th>Perfil</th><th>Evento</th><th>Detalhe</th></tr></thead><tbody>${l.slice(0, 300).map(r => {
+    const d = new Date(r.ts); const quando = isNaN(d) ? esc(r.ts) : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    return `<tr><td class="ac-q">${quando}</td><td><b>${esc(r.nome || r.matricula)}</b><small>${esc(r.matricula)}${r.filial ? ' · ' + esc(r.filial) : ''}</small></td><td>${esc(ROLE_LABEL[r.perfil] || r.perfil || '—')}</td><td><span class="pill tone-${EV_TONE[r.evento] || 'gray'}"><i></i>${esc(r.evento)}</span></td><td class="ac-d">${esc(r.detalhe)}</td></tr>`;
+  }).join('')}</tbody></table></div>${l.length > 300 ? `<p class="tiny muted pk-more">Mostrando 300 de ${l.length}. Use a busca.</p>` : ''}`;
+}
+function qaAcessos() {
+  const A = acState();
+  if (A.loading && !A.rows) return '<div class="skel big"></div>';
+  if (A.erro) return `<div class="empty"><span>${ic('triangle-alert', 28)}</span>${esc(A.erro)}<div style="margin-top:12px"><button class="btn btn-primary" data-action="acReload">Tentar de novo</button></div></div>`;
+  const rows = A.rows || [], hoje = new Date().toISOString().slice(0, 10);
+  const ent = rows.filter(r => r.evento === 'Entrou' || r.evento === 'Primeiro acesso'), falhas = rows.filter(r => r.evento === 'Falhou' || r.evento === 'Bloqueado');
+  const hojeN = ent.filter(r => String(r.ts).slice(0, 10) === hoje).length, pessoasHoje = new Set(ent.filter(r => String(r.ts).slice(0, 10) === hoje).map(r => r.matricula)).size;
+  const chip = (id, t, n) => `<button class="ftab ${A.ev === id ? 'on' : ''}" data-action="acEv" data-v="${id}">${t} <b>${n}</b></button>`;
+  return `<div class="us-top"><div class="us-sum"><b>${hojeN}</b> entradas hoje · <b>${pessoasHoje}</b> pessoas · <b>${falhas.length}</b> tentativas recusadas</div>
+    <div class="toolbar"><div class="search"><span>${ic('search', 16)}</span><input id="ac-q" data-ac="q" value="${esc(A.q)}" placeholder="Buscar usuário, filial ou evento…" autocomplete="off"></div>
+    <button class="btn btn-ghost btn-sm" data-action="acReload" title="Atualizar">${ic('refresh-cw', 16)}<span class="lbl-d"> Atualizar</span></button></div>
+    <div class="tr-tabs" style="padding:8px 0 4px">${chip('', 'Tudo', rows.length)}${chip('entradas', 'Entradas', ent.length)}${chip('falhas', 'Recusadas', falhas.length)}</div></div>
+    <div id="ac-list">${acLista()}</div>`;
+}
 function usState() { return state.qa.us || (state.qa.us = { rows: null, loading: false, erro: '', q: '', edit: null }); }
 async function carregarUsuarios(force) {
   const U = usState(); if (U.loading || (U.rows && !force)) return;
@@ -3311,7 +3366,7 @@ function qaLogins() {
     ${usTempBox()}${usForm()}<div id="us-list" class="us-list">${usLista()}</div>`;
 }
 function qaCadastros() {
-  if (state.qa.cad.tab === 'atividade') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div></section>${qaHistorico()}`;
+  if (state.qa.cad.tab === 'atividade') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div>${qaAcessos()}</section><h3 class="ac-h">Andamento das ocorrências</h3>${qaHistorico()}`;
   if (state.qa.cad.tab === 'logins') return `<section class="panel"><div class="seg-tabs">${CAD_TABS.map(t => `<button class="${state.qa.cad.tab === t[0] ? 'on' : ''}" data-action="cadTab" data-v="${t[0]}">${ic(t[2], 18)}<span>${t[1]}</span></button>`).join('')}</div>${qaLogins()}</section>`;
   const c = state.qa.cad, tab = CAD_TABS.find(t => t[0] === c.tab), total = (state.listas[c.tab] || []).length;
   return `<section class="panel">
@@ -3487,6 +3542,7 @@ function qaOnInput(t) {
     if (k === 'perfil' || k === 'filial') { usSugere(e); if (k === 'perfil') render(); else { const m = document.querySelector('[data-us=matricula]'), n = document.querySelector('[data-us=nome]'); if (m && !e.mUser) m.value = e.matricula; else if (m && e.novo && !e.mUser) m.value = e.matricula; if (n && !e.mNome) n.value = e.nome; } }
     return;
   }
+  if (t.dataset.ac) { const A = acState(); A.q = t.value; const l = document.getElementById('ac-list'); if (l) l.innerHTML = acLista(); return; }
   if (t.dataset.cad) { state.qa.cad[t.dataset.cad] = t.value; if (t.dataset.cad === 'q') { const l = document.getElementById('cad-list'); if (l) l.innerHTML = cadItems(); } return; }
   if (t.dataset.qa) { state.qa.drafts[t.dataset.qa] = t.value; return; }
   if (t.dataset.filter && t.type !== 'date') { state.qa.f[t.dataset.filter] = t.value; state.qa.limit = 50; clearTimeout(window.__qT); window.__qT = setTimeout(qaRefreshResults, 140); }
@@ -3540,7 +3596,9 @@ function exportCsv(list, nome) {
 
 /* ------------------------- Ações ------------------------- */
 Object.assign(ACTIONS, {
-  cadTab(ds) { state.qa.cad.tab = ds.v; state.qa.cad.q = ''; state.qa.cad.draft = ''; render(); if (ds.v === 'logins') carregarUsuarios(); },
+  acReload() { carregarAcessos(true); },
+  acEv(ds) { acState().ev = ds.v || ''; render(); },
+  cadTab(ds) { state.qa.cad.tab = ds.v; state.qa.cad.q = ''; state.qa.cad.draft = ''; render(); if (ds.v === 'logins') carregarUsuarios(); if (ds.v === 'atividade') carregarAcessos(true); },
   usReload() { carregarUsuarios(true); },
   usPar() { usState().edit = { novo: true, par: true, filial: '', t: true, m: true, matricula: '', nome: '', perfil: 'transportes', ativo: true }; render(); },
   usNovo() { usState().edit = { novo: true, matricula: '', nome: '', perfil: 'transportes', filial: '', ativo: true }; render(); },

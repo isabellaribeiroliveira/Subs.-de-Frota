@@ -1255,6 +1255,19 @@ body{background:#E6EDEC}
 .auth-card{box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .mb .b1,.legend .l1{background:var(--bar-n,#B8C7C9)}.sp12 i{background:var(--bar-n,#CFDBDC)}.sp12 .now i{background:var(--bar-now,#9FC9C6)}
 .wcard{border-radius:14px;box-shadow:0 1px 0 rgba(10,21,19,.06),0 14px 40px rgba(10,21,19,.1)}.wmain{border-radius:14px}
+/* ajustes pós-revisão: números do quadro em fonte normal; vars do painel lateral; campos dentro da caixa */
+.led{font-family:var(--f-body),'IBM Plex Sans',Arial,sans-serif;font-weight:700;letter-spacing:-.02em;-webkit-text-stroke:0;text-shadow:none;line-height:1}
+.led::after,.led-s::after{display:none}
+.led-b{font-size:96px;-webkit-text-stroke:0}.led-s{font-size:44px;-webkit-text-stroke:0}
+@media (max-width:700px){.led-b{font-size:76px;-webkit-text-stroke-width:0}.led-s{font-size:34px;-webkit-text-stroke-width:0}}
+.scrim,.drawer,.sheet{--ln:#E3E9EB;--tx:#1F2D2E;--mu:#6B7C7E;--ac:#0E8F89;--acd:#0A6D68}
+html[data-tema=dark] .scrim,html[data-tema=dark] .drawer,html[data-tema=dark] .sheet{--ln:#2A4240;--tx:#E6F1EF;--mu:#93ADAA;--ac:#1ED0C8;--acd:#4FD8D0}
+.drawer .act .inp-w,.drawer .act .check-w{width:calc(100% - 32px)}
+.drawer .act .btn-white:disabled{background:#BBCBCD;color:#fff;opacity:1}
+/* luzinha sem pontinhos; a cor do número mostra se está melhor (verde), pior (vermelho) ou neutro (âmbar) */
+.led{color:#FFB020;text-shadow:0 0 6px rgba(255,176,32,.55),0 0 20px rgba(255,176,32,.35)}
+.pior .led,.bd-mini.pior .led{color:#FF6B5B;text-shadow:0 0 6px rgba(255,107,91,.6),0 0 20px rgba(255,107,91,.4)}
+.melhor .led,.bd-mini.melhor .led{color:#3DDC97;text-shadow:0 0 6px rgba(61,220,151,.55),0 0 20px rgba(61,220,151,.35)}
 /* ==DARK-START== tema escuro (gerado a partir das cores claras da folha de estilo) */
 html[data-tema=dark]{color-scheme:dark;--ink:#E6F1EF;--ink-2:#B9CFCC;--mute:#93ADAA;--line:#2A4240;--line-2:#223735;--mint:#0D1716;--mint-2:#193230;--white:#fff;
 --amber:#F2C15A;--amber-bg:#3A2B08;--blue:#7DB8EE;--blue-bg:#13304A;--orange:#F5A06B;--orange-bg:#3D2110;--green:#5EDB9F;--green-bg:#0F3320;--gray:#A5BBB8;--gray-bg:#223130;--dk-2:#4FD8D0;--bar-n:#4A6967;--bar-now:#2F8F89;
@@ -1617,6 +1630,10 @@ html[data-tema=dark] .btn-primary:disabled{background:#181C1B}
 html[data-tema=dark] .btn-ghost{border:1.5px solid #303938;background:#1E3835}
 html[data-tema=dark] .btn-ghost:hover:not(:disabled){color:#B3F4F1}
 html[data-tema=dark] .inp{border:1.5px solid #303938;background:#1E3835}
+html[data-tema=dark] .drawer .act .btn-white:disabled{background:#16191A}
+html[data-tema=dark] .drawer .act .duo button.on,html[data-tema=dark] .drawer .act .check-w.on{background:#13A89F;border-color:#13A89F;color:#fff}
+html[data-tema=dark] .drawer .act .btn-white{background:#13A89F;color:#fff}
+html[data-tema=dark] .drawer .act .btn-white:disabled{background:#2C4543;color:#7F9795}
 html[data-tema=dark] .kp{border-top:4px solid #3C4E4F}
 html[data-tema=dark] .kp.warn{border-top-color:#FFB020}
 html[data-tema=dark] .kp.bad{border-top-color:#F0384D}
@@ -1643,7 +1660,7 @@ html[data-tema=dark] .kp .kp-fx i.f0,html[data-tema=dark] .kp-b i.f0{background:
 'use strict';
 const CODE_VERSAO = '2026-12-08g';
 const CFG = {
-  API_URL: 'https://script.google.com/macros/s/AKfycbzzK-aQhgwWVxqKDOEr0xYmIE5d6bbfsIJYwTX1mgfdLB_4_kNY1Ena-NL8vvHNzvA/exec',
+  API_URL: '',
   REFRESH_MS: 45000,     // atualização automática dos dados (ms)
   MAX_ANEXO_MB: 6,       // tamanho máximo de cada anexo
   MAX_ANEXOS: 5          // anexos por ocorrência
@@ -3045,14 +3062,17 @@ function painelDestino(list) {
   const dPct = pctMes !== null && pctAnt !== null ? delta(pctMes - pctAnt, (pctMes - pctAnt) + ' pontos acima de ' + mesAnt + ' (' + pctAnt + '%)', (pctAnt - pctMes) + ' pontos abaixo de ' + mesAnt + ' (' + pctAnt + '%)', 'igual a ' + mesAnt + ' (' + pctAnt + '%)') : (pctMes !== null ? `<em class="dl eq">${mesAnt} sem finalizadas para comparar</em>` : '');
   const mini = (num, txt, act, cls, dl) => `<button type="button" class="bd-mini ${cls || ''}" ${act}><span class="led led-s">${num}</span><small>${txt}</small>${dl || ''}</button>`;
   const go = (f, v) => `data-action="inGo" data-f="${f}" data-v="${v}"`;
-  const minis = mini(dMes.length, 'ocorrências em ' + mes, go('aba', 'todas'), '', dCnt)
-    + mini(pctMes !== null ? pctMes + '%' : '—', pctMes !== null ? 'foram socorro, entre as ' + finMes.length + ' finalizadas em ' + mes : 'nenhuma finalizada em ' + mes + ' ainda', go('ver', 'sim'), '', dPct)
-    + mini(atras, 'abertas há mais de 24h', go('late', '1'), atras ? 'bad' : '');
+  const tom = d => d === null || d === undefined || d === 0 ? '' : d > 0 ? 'pior' : 'melhor';   /* mais ocorrências / mais socorro = piora; menos = melhora */
+  const dCntN = list.length && (antAte || dMes.length) ? dMes.length - antAte : null, dPctN = pctMes !== null && pctAnt !== null ? pctMes - pctAnt : null;
+  const minis = mini(dMes.length, 'ocorrências em ' + mes, go('aba', 'todas'), tom(dCntN), dCnt)
+    + mini(pctMes !== null ? pctMes + '%' : '—', pctMes !== null ? 'foram socorro, entre as ' + finMes.length + ' finalizadas em ' + mes : 'nenhuma finalizada em ' + mes + ' ainda', go('ver', 'sim'), tom(dPctN), dPct)
+    + mini(atras, 'abertas há mais de 24h', go('late', '1'), atras ? 'pior' : 'melhor');
+  const tomBig = !minhas.length ? 'melhor' : (idadeClasse(minhas[0]) === 'late' ? 'pior' : '');
   let dia = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); dia = dia.charAt(0).toUpperCase() + dia.slice(1);
   return `<section class="board" aria-label="Resumo">
     <div class="bd-top"><b>${saudacao()}, ${esc(String(state.user.nome || '').split(' ')[0])}</b><span>${esc(dia)}</span></div>
     <div class="bd-main">
-      <button type="button" class="bd-big" ${go('fazer', '1')}><span class="led led-b">${minhas.length}</span><span class="bd-cap"><b>${legenda}</b><small>${velha}</small></span></button>
+      <button type="button" class="bd-big ${tomBig}" ${go('fazer', '1')}><span class="led led-b">${minhas.length}</span><span class="bd-cap"><b>${legenda}</b><small>${velha}</small></span></button>
       <div class="bd-minis">${minis}</div>
     </div><div class="bd-stripe"></div></section>`;
 }
@@ -3101,7 +3121,7 @@ function kpiStrip(list) {
 
   const card = (cls, titulo, valor, sub, extra, attr) => `<${attr ? 'button type="button"' : 'div'} class="kp ${cls || ''}" ${attr || ''}><span class="kp-t">${titulo}</span>${valor !== null ? `<b class="kp-v">${valor}</b>` : ''}<small>${sub}</small>${extra || ''}</${attr ? 'button' : 'div'}>`;
   const cards = [];
-  cards.push(card(semFluig.length ? 'bad' : 'ok', 'Socorros sem Fluig', semFluig.length, semFluig.length ? 'parecem socorro e ninguém lançou · a mais antiga há ' + ago(velhaSF.criado_em) : 'nenhum socorro esperando lançamento', '', 'data-action="qaNav" data-v="cobranca"'));
+  cards.push(card(semFluig.length ? 'bad' : 'ok', 'Ocorrências sem avaliação', semFluig.length, semFluig.length ? 'parecem socorro e ainda sem lançamento no Fluig · a mais antiga há ' + ago(velhaSF.criado_em) : 'nenhuma ocorrência esperando avaliação', '', 'data-action="qaNav" data-v="cobranca"'));
   cards.push(card((parados ? 'warn' : 'ok') + ' kp-b', 'Abertas por tempo parado', abertas.length, parados ? parados + ' com mais de 1 dia' : 'nenhuma parada há mais de 1 dia', `<div class="kp-fx">${faixas.map((f, i) => `<div title="${f.t}: ${f.n}"><i class="f${i}" style="height:${Math.max(3, Math.round(f.n / mxF * 16))}px"></i><b>${f.n}</b><span>${f.t.replace('mais de ', '> ').replace(' dias', ' d').replace(' dia', ' d')}</span></div>`).join('')}</div>`, go('late', '1')));
   { const r0 = respW(list, 0, 90), r1 = respW(list, 90, 180), dr = (r0 !== null && r1 !== null && r1 > 0) ? Math.round((r0 - r1) / r1 * 100) : null;
     cards.push(card('', p === 'qualidade' ? 'Resposta da Manutenção' : 'Meu tempo de resposta', fmtDur(r0), 'tempo típico (mediana) · 90 dias', dr === null ? '' : `<em class="dl ${dr > 5 ? 'up' : dr < -5 ? 'down' : 'eq'}">${dr > 5 ? '▲ ' + dr + '% mais lento' : dr < -5 ? '▼ ' + (-dr) + '% mais rápido' : '= igual'} que nos 90 dias anteriores</em>`)); }
@@ -3532,7 +3552,7 @@ function perguntasHtml(o) {
 }
 function qaDrawer(o) {
   return `<div data-ov="drawer:${o.protocolo}" class="scrim right" data-action="closeOverlay" data-self="1"><aside class="drawer" role="dialog" aria-label="Ocorrência ${esc(o.protocolo)}">
-    <header class="drawer-head"><div><small class="os">${ic('wrench', 13)} ORDEM DE SERVIÇO</small><h2>${esc(o.protocolo)}</h2><small class="muted">registrada por <b>${esc(o.criado_por || '—')}</b>${o.matricula_criador ? ' (' + esc(o.matricula_criador) + ')' : ''} · <b>${esc(o.filial || '—')}</b></small></div>
+    <header class="drawer-head"><div><small class="os">${ic('wrench', 13)} OCORRÊNCIA</small><h2>${esc(o.protocolo)}</h2><small class="muted">registrada por <b>${esc(o.criado_por || '—')}</b>${o.matricula_criador ? ' (' + esc(o.matricula_criador) + ')' : ''} · <b>${esc(o.filial || '—')}</b></small></div>
       <div class="dh-r">${pill(o.status, true, o)}<button class="icon-btn" data-action="closeOverlay" aria-label="Fechar">${ic('x', 20)}</button></div></header>
     <div class="drawer-body">
       ${resumoHtml(o)}
